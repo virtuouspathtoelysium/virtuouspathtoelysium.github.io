@@ -1224,7 +1224,11 @@ var DEITIES = {
   bendis:    ['—', 'Bendis', 'Thracian huntress'],
   asklepiadai:['—', 'Machaon & Podaleirios', 'healer heroes'],
   agathos:   ['—', 'Agathos Daimon', 'the good spirit of the house'],
-  panhellenic:['Di Omnes', 'Theoi Pantes', 'all the gods together']
+  panhellenic:['Di Omnes', 'Theoi Pantes', 'all the gods together'],
+  pax:       ['Pax', 'Eirene', 'peace', 'ext'],
+  roma:      ['Roma', 'Thea Rhome', 'the deified city of Rome', 'ext'],
+  venti:     ['Venti / Tempestates', 'Anemoi', 'the winds and storms'],
+  mens:      ['Mens', '—', 'right mind, good judgement', 'ext']
 };
 
 var ROMAN = [
@@ -1357,7 +1361,26 @@ var ROMAN = [
   { m:12, d:22, n:'Lares Permarini', g:['lares'], note:'Dedication of the temple honoring the Lares who protect sailors on the seas.' , wed:1},
   { m:12, d:23, n:'Sigillaria', g:['saturn','lares'], note:'The last day of the Saturnalia and its fair: little figures of clay and wax, sigilla, bought in the porticoes and given to children and to the household — the old substitutes, Macrobius says, for offerings once made in kind to Saturn and the powers below.' },
   { m:12, d:23, n:'Larentalia', g:['larentia','manes'], note:'Funeral offerings and memorial rites honoring Acca Larentia, foster-mother of Romulus and Remus.' },
-  { m:12, d:25, n:'Dies Natalis Solis Invicti', g:['sol'], note:'Birth of the Unconquered Sun following the winter solstice turning point.' }
+  { m:12, d:25, n:'Dies Natalis Solis Invicti', g:['sol'], note:'Birth of the Unconquered Sun following the winter solstice turning point.' },
+  /* ---- Added: imperial, provincial and late (eastern) festivals with attested days ---- */
+  { m:1,  d:3,  n:'Vota — the vows for the emperor and the state', g:['jupiter','juno','minerva','salus'], wed:1, note:'On 3 January the Arval Brothers and the priestly colleges met on the Capitol and undertook the annual vows for the safety of the emperor and the commonwealth, paying the previous year\'s and taking the new. Recorded year after year in the Acts of the Arval Brothers; Pliny, as governor of Bithynia, reports the same vows taken by his province (Letters 10.35, 10.100). The Council in Trullo (692, canon 62) was still forbidding the Vota at Constantinople.' },
+  { m:1,  d:11, n:'Juturna — the temple in the Campus Martius', g:['nymphs'], wed:1, note:'The temple of Juturna, the spring-nymph of the Forum pool, was dedicated on the same day as the first Carmentalia (Ovid, Fasti 1.463-464). Servius (ad Aen. 12.139) says those whose work is with water kept the day.' },
+  { m:1,  d:30, n:'Ara Pacis Augustae — the altar of Augustan Peace', g:['pax'], wed:1, note:'Dedication of the Altar of Augustan Peace in the Campus Martius, 9 BCE; the magistrates, priests and Vestal Virgins offered there every year (Res Gestae 12; Ovid, Fasti 1.709-722; Fasti Praenestini).' },
+  { m:3,  d:20, n:'Pelusia', g:['isis'], wed:1, note:'An Isiac day of the imperial calendar, named from Pelusium at the mouth of the Nile and kept for Isis and her child; listed in the Calendar of 354 (the Calendar of Philocalus).' },
+  { m:4,  d:25, n:'Serapia', g:['osiris'], wed:1, note:'Festival of Serapis, listed in the Calendar of 354; the farmers\' almanacs (menologia rustica) also mark the day sacred to Serapis. Papyri from Oxyrhynchus record payments for the performers at his procession in the later third century.' },
+  { m:5,  d:10, n:'Rosaliae signorum — the roses of the standards (first)', g:[], wed:1, cf:1, note:'In the army calendar from Dura-Europos (Feriale Duranum, c. 225 CE) the legionary standards were garlanded with roses and a supplicatio offered. The entry on 10 May is partly restored and the day is not certain; the second, on 31 May, is secure.' },
+  { m:5,  d:11, n:'Genethlia of Constantinople — the city\'s birthday', g:['fortuna'], wed:1, note:'Constantinople was dedicated on 11 May 330, and its birthday was kept every year with races in the hippodrome, at which a gilded statue of Constantine holding the Tyche (Fortuna) of the city was brought in procession (Chronicon Paschale, s.a. 330). A festival of the eastern capital, observed long after the division of the empire.' },
+  { m:5,  d:12, n:'Mars Ultor — Ludi Martiales', g:['mars'], wed:1, note:'Games for Mars the Avenger, whom Octavian vowed at Philippi; Ovid sets the day on 12 May (Fasti 5.545-598). The army still kept it two centuries later: the Feriale Duranum gives circus races for Mars Ultor and a bull on this day.' },
+  { m:5,  d:31, n:'Rosaliae signorum — the roses of the standards (second)', g:[], wed:1, note:'The second rose-festival of the standards in the Feriale Duranum, with a supplicatio. The Rosalia was kept widely in the provinces, by the army and by burial associations who decked graves with roses; the civilian days varied by town, mostly in May and June, and only the army\'s days are fixed.' },
+  { m:5,  d:1,  n:'Maiuma', g:['liber','venus','maia','mercury'], movable:true, window:'in May', note:'A May water-festival of the eastern provinces and later of Constantinople. Malalas (Chronicle 12) describes it at Antioch as a thirty-day festival of Dionysos and Aphrodite held every three years; Joshua the Stylite puts the night festivities at Edessa in mid-May; John Lydus has Roman merchants at Ostia vowing to Maia and Mercury and pushing one another into the sea. No fixed day survives.' },
+  { m:6,  d:1,  n:'Tempestates — the temple by the Porta Capena', g:['venti'], wed:1, note:'The temple of the Storms, vowed by L. Cornelius Scipio after his fleet was saved off Corsica in 259 BCE (Ovid, Fasti 6.193-194).' },
+  { m:6,  d:4,  n:'Hercules Magnus Custos — Hercules the Great Guardian', g:['hercules'], wed:1, note:'The temple of Hercules the Great Guardian by the Circus Flaminius (Ovid, Fasti 6.209-212).' },
+  { m:6,  d:8,  n:'Mens — the temple on the Capitol', g:['mens'], wed:1, note:'Mens, Right Mind, was given a temple on the Capitol after the defeat at Lake Trasimene, on the advice of the Sibylline Books (Ovid, Fasti 6.241-248; Livy 22.10.10).' },
+  { m:6,  d:29, n:'Quirinus — the temple on the Quirinal', g:['quirinus'], wed:1, note:'Dedication day of the temple of Quirinus on his hill (Ovid, Fasti 6.795-796).' },
+  { m:6,  d:30, n:'Hercules Musarum — Hercules of the Muses', g:['hercules','muses'], wed:1, note:'The temple of Hercules and the Muses in the Circus Flaminius, built by M. Fulvius Nobilior with the statues brought from Ambracia. Ovid closes the Fasti on this day (6.797-812).' },
+  { m:8,  d:1,  n:'Altar of Rome and Augustus at Lugdunum — the council of the Three Gauls', g:['roma','genius'], wed:1, note:'The altar of Roma and Augustus at the confluence below Lugdunum (Lyon) was dedicated on 1 August, 12 BCE, and the delegates of the sixty Gallic peoples met there every year on that day for the provincial cult (Suetonius, Claudius 2.1; Cassius Dio 54.32). The great festival of the western provinces.' },
+  { m:10, d:12, n:'Augustalia — Fortuna Redux', g:['fortuna'], note:'Feriae by decree of the Senate for Augustus\' return from the East in 19 BCE, when the altar of Fortuna Redux was set up at the Porta Capena. Augustus himself names the day Augustalia (Res Gestae 11); the Fasti Amiternini record it as feriae ex senatus consulto. Games (Ludi Augustales) ran from 3 October and ended on this day.' },
+  { m:11, d:24, n:'Brumalia', g:['saturn','ceres','liber'], span:24, cf:1, wed:1, note:'The great winter festival of the eastern Roman capital, lasting twenty-four days, one for each letter of the Greek alphabet: on each night those whose names began with that day\'s letter gave the dinner (Malalas). John Lydus calls it the festival of Kronos and ties it to the turning of the year (De Mensibus 4.158); pigs were offered to Saturn and Ceres and goats to Bacchus. The Council in Trullo (692, canon 62) forbade it, and it is still recorded at the court in the 10th and 11th centuries. The run from 24 November to 17 December is the modern reconstruction from the alphabet count, which is why the days are marked as argued rather than stated.' }
 ];
 
 var ROMAN_MONTHLY = {
@@ -1415,6 +1438,7 @@ var GREEK = [
     {mi:8,d:0,n:'Lesser Mysteries at Agrai',g:['ceres','proserpina'],span:5,note:'Spring preliminary initiations at Agrai along the Ilissos river preparing mystics for the Greater Mysteries.'},
     {mi:8,d:23,n:'Diasia',g:['jupiter'],note:'Great public gathering in honor of Zeus Meilichios (the Kindly/Chthonic); bloodless grain cakes and burnt offerings.'},
     {mi:9,d:6,n:'Elaphebolia',g:['diana'],note:'Festival honoring Artemis the Deer-Huntress, celebrated with stag-shaped cakes made of dough, honey, and sesame.'},
+    {mi:9,d:8,n:'Asklepieia',g:['aesculapius'],note:'Elaphebolion 8. The city\'s sacrifice to Asklepios, on the same day as the Proagon of the City Dionysia (Aeschines 3.67, where a decree of Demosthenes is dated by it).'},
     {mi:9,d:10,n:'City Dionysia',g:['liber'],span:6,note:'The premier dramatic and poetic festival of Athens; premiere of tragedies, comedies, and dithyrambs.'},
     {mi:0,d:0,n:'Galaxia',g:['magnamater','ops'],note:'Elaphebolion. Barley porridge boiled in milk (galaxia) offered to the Mother of the Gods. The month is attested by inscription; the day here is a modern placement.'},
     {mi:9,d:17,n:'Pandia',g:['jupiter'],note:'Post-Dionysia assembly and sacrifices dedicated to Zeus Pandios in the spring light.'},
@@ -2812,6 +2836,10 @@ function openDay(dn) {
     if (f.gods && f.gods.length) {
       h += '<div class="gods">';
       f.gods.forEach(function (g) {
+        if (DEITIES[g] && DEITIES[g][3] === 'ext') {
+          h += '<span class="god" title="' + esc(godTitle(g)) + '">' + esc(godLabel(g)) + '</span>';
+          return;
+        }
         h += '<a class="god god-go" href="gods.html#' + g + '" title="Open ' + esc(godLabel(g)) + ' on the Gods page">' +
           esc(godLabel(g)) + ' <span class="n">&#8599;</span></a>';
       });
