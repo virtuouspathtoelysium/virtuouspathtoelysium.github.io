@@ -1,0 +1,1 @@
+VPE_LIB.register("homeric-hymns","en/23",{"n":"24","p":[["h",[[null,"To Hestia"]]],["p",[[0,"Hestia, you who tend the holy house of the lord Apollo, the Far-shooter at goodly Pytho, with soft oil dripping ever from your locks, come now into this house, come, having one mind "],[4,"with Zeus the all-wise —draw near, and withal bestow grace upon my song."]]]]});

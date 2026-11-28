@@ -1,0 +1,1 @@
+VPE_LIB.register("homeric-hymns","en/12",{"n":"13","p":[["h",[[null,"To Demeter"]]],["p",[[0,"I begin to sing of rich-haired Demeter, awful goddess, of her and of her daughter lovely Persephone."]]],["p",[[null,"Hail, goddess! Keep this city safe, and govern my song."]]]]});

@@ -1,0 +1,1 @@
+VPE_LIB.register("homeric-hymns","en/22",{"n":"23","p":[["h",[[null,"To the Son of Cronos, Most High"]]],["p",[[0,"I will sing of Zeus, chiefest among the gods and greatest, all-seeing, the lord of all, the fulfiller who whispers words of wisdom to Themis as she sits leaning towards him."]]],["p",[[null,"Be gracious, all-seeing Son of Cronos, most excellent and great!"]]]]});

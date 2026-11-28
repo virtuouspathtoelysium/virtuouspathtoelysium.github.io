@@ -1,0 +1,1 @@
+VPE_LIB.register("homeric-hymns","en/15",{"n":"16","p":[["h",[[null,"To Asclepius"]]],["p",[[0,"I begin to sing of Asclepius, son of Apollo and healer of sicknesses. In the Dotian plain fair Coronis, daughter of King Phlegyas, bare him, a great joy to men, a soother of cruel pangs. "],[4,"And so hail to you, lord: in my song I make my prayer to thee!"]]]]});
