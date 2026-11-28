@@ -192,6 +192,8 @@ html[data-theme="day"] .case-n{color:#4a3a22}
 .spine .sp-a{font-size:9px;opacity:.8;max-height:62px;text-transform:uppercase;letter-spacing:.06em}
 .spine .ribbon{position:absolute;bottom:-6px;right:5px;width:6px;height:18px;background:var(--flame);clip-path:polygon(0 0,100% 0,100% 100%,50% 75%,0 100%);opacity:.95}
 .spine.en .band.b2{border-color:var(--flame)}
+.spine .sp-audio{position:absolute;top:2px;right:3px;font-size:10px;color:var(--gilt);opacity:.95}
+.icard .ic-audio{color:#2f6e60;font-size:11.5px}
 
 /* ---------- the card catalogue ---------- */
 .drawer{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
@@ -354,6 +356,15 @@ body.reading main,body.reading footer{visibility:hidden}
 .wb-seg.cur{background:var(--p-acc)}
 .wb-seg:hover{filter:brightness(1.3)}
 .wb-mark{position:absolute;top:-4px;width:3px;height:16px;margin-left:-1px;background:var(--p-ink);border-radius:2px;pointer-events:none;transition:left .25s ease}
+.r-audio{display:flex;align-items:center;gap:8px;padding:6px 12px;border-top:1px solid var(--p-line);background:var(--p-bg);font-family:var(--data);font-size:12px;color:var(--p-dim)}
+.r-audio[hidden]{display:none}
+.r-audio input[type=range]{flex:1;min-width:60px;accent-color:var(--p-acc)}
+.r-audio select{background:var(--p-bg);color:var(--p-ink);border:1px solid var(--p-line);border-radius:4px;padding:3px 4px;font:inherit}
+.r-audio #aPlay svg{width:18px;height:18px}
+.a-time{min-width:42px;text-align:center;font-variant-numeric:tabular-nums}
+.a-follow{display:flex;align-items:center;gap:4px;white-space:nowrap}
+#rListen[aria-pressed="true"]{color:var(--p-acc);border-color:var(--p-acc)}
+.r-flow .speaking{background:color-mix(in srgb,var(--p-acc) 18%,transparent);border-radius:2px;box-shadow:0 0 0 2px color-mix(in srgb,var(--p-acc) 18%,transparent)}
 .r-mt{position:absolute;top:8px;left:50%;transform:translateX(-50%);z-index:5;max-width:calc(100% - 40px);padding:5px 12px;border-radius:999px;
   background:var(--p-bg);border:1px solid var(--p-acc);color:var(--p-ink);font-family:var(--data);font-size:11.5px;box-shadow:0 4px 14px rgba(0,0,0,.25);display:flex;gap:8px;align-items:center}
 .r-mt button{font:inherit;color:var(--p-acc);background:none;border:1px solid var(--p-acc);border-radius:999px;padding:1px 9px;cursor:pointer}
@@ -427,16 +438,36 @@ body.reading main,body.reading footer{visibility:hidden}
 }
 /* Phones: two-row toolbar — [back][title][contents][Aa] over [modes][search][bookmark] */
 @media(max-width:640px){
-  .r-bar{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto auto;grid-template-areas:"back title title toc set" "modes modes find lang mark";gap:6px 6px;padding:6px 8px}
+  .r-bar{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto auto;grid-template-areas:"back title listen toc set" "modes modes find lang mark";gap:6px 6px;padding:6px 8px}
   #rBack{grid-area:back}.r-bar .grow{grid-area:title}#rToc{grid-area:toc}#rSet{grid-area:set}
   .r-modes{grid-area:modes;display:flex}.r-modes button{flex:1;padding:0 4px;font-size:10.5px}
-  #rFind{grid-area:find}#rLang{grid-area:lang}#rMark{grid-area:mark}
+  #rFind{grid-area:find}#rLang{grid-area:lang}#rMark{grid-area:mark}#rListen{grid-area:listen}
+  .r-audio{flex-wrap:wrap;gap:6px;padding:6px 8px}.r-audio input[type=range]{order:9;flex-basis:100%}.a-follow{font-size:11px}
   .r-modes button{padding:0 7px;font-size:10.5px;letter-spacing:.04em;white-space:nowrap}#rFull{display:none}
   .r-foot{grid-template-columns:1fr auto;padding:4px 10px 8px}
   .r-foot .c{grid-column:1 / -1;order:-1;justify-content:space-between}
   .r-foot .c #rLeft{display:none}
 }
 @media(prefers-reduced-motion:reduce){.r-flow{transition:none}.hit{transition:none}}
+
+/* Site footer (shared by every page) */
+/* Footer */
+footer.site-foot{
+  background:var(--ink-1);border-top:1px solid var(--line);
+  padding:35px 16px 45px;text-align:center;color:var(--bone-dim);font-size:13px;
+}
+footer.site-foot .foot-links{display:flex;justify-content:center;gap:18px;margin-bottom:12px;list-style:none;flex-wrap:wrap}
+footer.site-foot .foot-links a{color:var(--bone-dim);font-family:var(--display);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+footer.site-foot .foot-links a:hover{color:var(--flame)}
+/* footer: social icons */
+footer.site-foot .foot-social{display:flex;justify-content:center;gap:12px;list-style:none;margin:0 0 18px;padding:0;flex-wrap:wrap}
+footer.site-foot .foot-social a{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;
+  border:1px solid var(--line);background:var(--ink-2);color:var(--bone-dim);transition:all .15s ease}
+footer.site-foot .foot-social a:hover,footer.site-foot .foot-social a:focus-visible{color:var(--flame);border-color:var(--flame);transform:translateY(-1px)}
+footer.site-foot .foot-social svg{width:18px;height:18px}
+footer.site-foot p{margin:0}
+footer.site-foot a{text-decoration:none}
+footer.site-foot{clear:both}
 </style>
 </head>
 <body>
@@ -621,6 +652,7 @@ body.reading main,body.reading footer{visibility:hidden}
     </div>
     <button class="r-btn" id="rToc" aria-haspopup="dialog" title="Contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span class="lbl-wide">Contents</span></button>
     <button class="r-btn" id="rFind" aria-haspopup="dialog" title="Search this work"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="sr-only">Search this work</span></button>
+    <button class="r-btn" id="rListen" aria-pressed="false" title="Listen (audiobook)" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="7" rx="1.5"/><rect x="17" y="14" width="4" height="7" rx="1.5"/></svg><span class="sr-only">Listen</span></button>
     <button class="r-btn" id="rLang" aria-haspopup="dialog" title="Language and translation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span class="sr-only">Language and translation</span></button>
     <button class="r-btn" id="rSet" aria-haspopup="dialog" title="Display settings"><span aria-hidden="true" style="font-family:var(--body);font-size:15px;text-transform:none">Aa</span><span class="sr-only">Display settings</span></button>
     <button class="r-btn" id="rMark" aria-pressed="false" title="Bookmark this page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg><span class="sr-only">Bookmark this page</span></button>
@@ -691,6 +723,18 @@ body.reading main,body.reading footer{visibility:hidden}
     </aside>
   </div>
 
+  <div class="r-audio" id="rAudio" hidden role="region" aria-label="Audiobook player">
+    <button class="r-btn" id="aPlay" aria-label="Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="aIcon" d="M8 5v14l11-7z" fill="currentColor"/></svg></button>
+    <button class="r-btn sm" id="aBack" aria-label="Back 15 seconds">&#8634;15</button>
+    <button class="r-btn sm" id="aFwd" aria-label="Forward 15 seconds">15&#8635;</button>
+    <span class="a-time" id="aTime">0:00</span>
+    <input type="range" id="aSeek" min="0" max="1000" value="0" aria-label="Position in this book's narration">
+    <span class="a-time" id="aDur">0:00</span>
+    <select id="aRate" aria-label="Narration speed"><option value="0.75">0.75&times;</option><option value="0.9">0.9&times;</option><option value="1" selected>1&times;</option><option value="1.15">1.15&times;</option><option value="1.3">1.3&times;</option><option value="1.5">1.5&times;</option></select>
+    <label class="a-follow"><input type="checkbox" id="aFollow" checked> Turn pages</label>
+    <button class="r-btn sm" id="aClose" aria-label="Close the player">&#10005;</button>
+    <audio id="aEl" preload="metadata"></audio>
+  </div>
   <div class="r-foot">
     <span id="rLoc"></span>
     <span class="c"><span class="booknav" id="rBookNav"><button class="r-btn sm" id="rPrevBook" aria-label="Previous book">&#8249;</button><button class="r-btn sm bk" id="rBookLbl" title="Contents">Book 1 of 1</button><button class="r-btn sm" id="rNextBook" aria-label="Next book">&#8250;</button></span><span id="rLeft"></span></span>
@@ -701,26 +745,30 @@ body.reading main,body.reading footer{visibility:hidden}
   <div class="sr-only" id="rLive" aria-live="polite"></div>
 </section>
 
-<footer>
+<footer class="site-foot">
+  <!-- Social accounts: all named VirtuousPathToElysium. Links to be validated by the site owner.
+       Note: X/Twitter handles are limited to 15 characters, so that handle must be shortened. -->
   <ul class="foot-social" aria-label="Follow us">
       <li><a href="https://www.reddit.com/r/VirtuousPathToElysium/" target="_blank" rel="noopener noreferrer" aria-label="Reddit (opens in a new tab)" title="Reddit"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0zm5.01 4.744c.688 0 1.25.561 1.25 1.249a1.25 1.25 0 0 1-2.498.056l-2.597-.547-.8 3.747c1.824.07 3.48.632 4.674 1.488.308-.309.73-.491 1.207-.491.968 0 1.754.786 1.754 1.754 0 .716-.435 1.333-1.01 1.614a3.111 3.111 0 0 1 .042.52c0 2.694-3.13 4.87-7.004 4.87-3.874 0-7.004-2.176-7.004-4.87 0-.183.015-.366.043-.534A1.748 1.748 0 0 1 4.028 12c0-.968.786-1.754 1.754-1.754.463 0 .898.196 1.207.49 1.207-.883 2.878-1.43 4.744-1.487l.885-4.182a.342.342 0 0 1 .14-.197.35.35 0 0 1 .238-.042l2.906.617a1.214 1.214 0 0 1 1.108-.701zM9.25 12C8.561 12 8 12.562 8 13.25c0 .687.561 1.248 1.25 1.248.687 0 1.248-.561 1.248-1.249 0-.688-.561-1.249-1.249-1.249zm5.5 0c-.687 0-1.248.561-1.248 1.25 0 .687.561 1.248 1.249 1.248.688 0 1.249-.561 1.249-1.249 0-.687-.562-1.249-1.25-1.249zm-5.466 3.99a.327.327 0 0 0-.231.094.33.33 0 0 0 0 .463c.842.842 2.484.913 2.961.913.477 0 2.105-.056 2.961-.913a.361.361 0 0 0 .029-.463.33.33 0 0 0-.464 0c-.547.533-1.684.73-2.512.73-.828 0-1.979-.196-2.512-.73a.326.326 0 0 0-.232-.095z"/></svg></a></li>
       <li><a href="https://www.instagram.com/virtuouspathtoelysium/" target="_blank" rel="noopener noreferrer" aria-label="Instagram (opens in a new tab)" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.4"/><circle cx="17.6" cy="6.4" r="1.15" fill="currentColor" stroke="none"/></svg></a></li>
-      <li><a href="https://www.facebook.com/VirtuousPathToElysium" target="_blank" rel="noopener noreferrer" aria-label="Facebook (opens in a new tab)" title="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 0C5.373 0 0 5.373 0 12c0 5.99 4.388 10.954 10.125 11.854V15.47H7.078V12h3.047V9.356c0-3.007 1.792-4.668 4.533-4.668 1.312 0 2.686.234 2.686.234v2.953H15.83c-1.491 0-1.956.925-1.956 1.874V12h3.328l-.532 3.47h-2.796v8.385C19.612 22.954 24 17.99 24 12c0-6.627-5.373-12-12-12z"/></svg></a></li>
-      <li><a href="https://twitter.com/VirtuousPathToElysium" target="_blank" rel="noopener noreferrer" aria-label="Twitter (opens in a new tab)" title="Twitter"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/></svg></a></li>
+      <li><a href="https://www.facebook.com/profile.php?id=61593561655269" target="_blank" rel="noopener noreferrer" aria-label="Facebook (opens in a new tab)" title="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 0C5.373 0 0 5.373 0 12c0 5.99 4.388 10.954 10.125 11.854V15.47H7.078V12h3.047V9.356c0-3.007 1.792-4.668 4.533-4.668 1.312 0 2.686.234 2.686.234v2.953H15.83c-1.491 0-1.956.925-1.956 1.874V12h3.328l-.532 3.47h-2.796v8.385C19.612 22.954 24 17.99 24 12c0-6.627-5.373-12-12-12z"/></svg></a></li>
       <li><a href="https://x.com/VirtuousPathToElysium" target="_blank" rel="noopener noreferrer" aria-label="X (opens in a new tab)" title="X"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg></a></li>
       <li><a href="https://www.tiktok.com/@virtuouspathtoelysium" target="_blank" rel="noopener noreferrer" aria-label="TikTok (opens in a new tab)" title="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></a></li>
       <li><a href="https://www.youtube.com/@VirtuousPathToElysium" target="_blank" rel="noopener noreferrer" aria-label="YouTube (opens in a new tab)" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a></li>
   </ul>
+
   <ul class="foot-links">
     <li><a href="index.html">Home</a></li>
     <li><a href="gods.html">The Gods</a></li>
     <li><a href="Calendar-Fasti.html">Sacred Fasti</a></li>
+    <li><a href="festivals.html">Festivals</a></li>
     <li><a href="about.html">About &amp; Doctrine</a></li>
     <li><a href="ritus.html">Ritus</a></li>
     <li><a href="library.html">Library</a></li>
+    <li><a href="OtherOrganizations.html">Other Organizations</a></li>
   </ul>
+
   <p>&copy; 2026 The Virtuous Path to Elysium &bull; Cultus Deorum Romanorum &amp; Hellenic Traditions</p>
-  <p style="margin-top:6px;font-size:12px">Texts digitised by the Perseus Digital Library, Tufts University (CC BY-SA), and The Latin Library; translations public domain.</p>
 </footer>
 
 <script type="application/json" id="catalog">
@@ -843,6 +891,7 @@ CATALOG.forEach(function (w) {
 function matches(w) {
   if (F.cul !== 'all' && w.culture !== F.cul) return false;
   if (F.shelf && w.shelf !== F.shelf) return false;
+  if (F.audio && !w.audio) return false;
   if (F.lang && workLangs(w).indexOf(F.lang) < 0 && !(MT_LANGS.indexOf(F.lang) >= 0 && workLangs(w).indexOf('en') >= 0)) return false;
   if (F.q) {
     var words = norm(F.q).split(/\s+/).filter(Boolean);
@@ -866,6 +915,7 @@ function trSummary(w) {
   return 'tr. ' + t.translator + (t.year ? ', ' + t.year : '') + (cov ? ' (' + cov + ')' : '') + (w.translations.length > 1 ? ' + ' + (w.translations.length - 1) + ' more' : '');
 }
 
+function hours(s) { var m = Math.round(s / 60); return m < 60 ? m + ' min' : Math.floor(m / 60) + ' h ' + (m % 60 ? (m % 60) + ' min' : ''); }
 /* ---------- a spine on the shelf ---------- */
 function spineAuthor(a) {
   a = a.replace(/ \(.*\)$/, '');
@@ -881,13 +931,14 @@ function spine(w) {
   var longest = Math.max.apply(null, w.title.en.split(/\s+/).map(function (x) { return x.length; }));
   var height = Math.round(clamp(Math.max(160 + w.title.en.length * 1.4, 96 + longest * 8.6) + (h % 18), 160, 212));
   var tone = h % 3, hasEn = workLangs(w).indexOf('en') >= 0;
-  var label = fullTitle(w) + ', ' + CUL[w.culture] + ', ' + w.parts + (hasEn ? ', with English translation' : ', original text only');
+  var label = fullTitle(w) + ', ' + CUL[w.culture] + ', ' + w.parts + (hasEn ? ', with English translation' : ', original text only') + (w.audio ? ', with audiobook' : '');
   return '<li class="sp-slot"><button class="spine ' + w.culture + ' t' + tone + (hasEn ? ' en' : '') + '" data-det="' + w.id + '" style="--w:' + width + 'px;--h:' + height + 'px" aria-label="' + esc(label) + '">' +
     '<span class="band b1" aria-hidden="true"></span>' +
     '<span class="sp-t" aria-hidden="true">' + esc(w.title.en) + '</span>' +
     '<span class="sp-a" aria-hidden="true">' + esc(spineAuthor(w.author.en)) + '</span>' +
     '<span class="band b2" aria-hidden="true"></span>' +
     (hasEn ? '<span class="ribbon" aria-hidden="true"></span>' : '') +
+    (w.audio ? '<span class="sp-audio" aria-hidden="true">&#9835;</span>' : '') +
     '</button></li>';
 }
 function renderShelves(list) {
@@ -919,6 +970,7 @@ function card(w) {
     '<dl class="ic-dl"><div><dt>Date</dt><dd>' + esc(w.date) + '</dd></div><div><dt>Extent</dt><dd>' + esc(w.parts) + '</dd></div>' +
     '<div><dt>English</dt><dd>' + esc(trSummary(w)) + '</dd></div></dl>' +
     '<div class="langs" aria-label="Languages">' + langs + '</div>' +
+    (w.audio ? '<div class="ic-audio">&#9835; Audiobook · ' + esc(hours(w.audio.secs)) + (w.audio.has.length < w.books.length ? ' · ' + w.audio.has.length + ' of ' + w.books.length + ' parts' : '') + '</div>' : '') +
     (pos ? '<div class="resume">Your place: ' + esc(pos.cite || 'saved') + '</div>' : '') +
     '<div class="acts"><button class="btn primary" data-read="' + w.id + '">' + (pos ? 'Continue' : 'Read') + '</button>' +
     '<button class="btn" data-det="' + w.id + '">Catalogue card</button></div>' +
@@ -934,11 +986,12 @@ function renderLib() {
       : 'Nothing on the shelves matches. Try fewer words, or clear the filters.';
     g.innerHTML = '<div class="empty-state">' + note + '</div>';
   } else g.innerHTML = F.view === 'cards' ? list.map(card).join('') : renderShelves(list);
-  var cnt = list.length + ' of ' + CATALOG.length + ' works' + (F.q || F.cul !== 'all' || F.shelf || F.lang ? ' match' : ' on the shelves');
+  var cnt = list.length + ' of ' + CATALOG.length + ' works' + (F.q || F.cul !== 'all' || F.shelf || F.lang || F.audio ? ' match' : ' on the shelves');
   if (F.lang && MT_LANGS.indexOf(F.lang) >= 0) {
     var nh = list.filter(function (w) { return workLangs(w).indexOf(F.lang) >= 0; }).length;
     cnt = nh + ' with a published ' + langName(F.lang) + ' translation' + (list.length - nh ? ' · ' + (list.length - nh) + ' more readable through machine translation from the English' + ((LANG_PLAN[F.lang] || {}).mt ? '' : ' (not offered by browsers for ' + langName(F.lang) + ' yet)') : '');
   }
+  if (F.audio) cnt += ' · audiobooks only';
   $('count').textContent = cnt;
   document.querySelectorAll('[data-view]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.view === F.view); });
 }
@@ -948,6 +1001,14 @@ function renderFilters() {
     var n = CATALOG.filter(function (w) { return w.shelf === s[0]; }).length; if (!n) return;
     var o = document.createElement('option'); o.value = s[0]; o.textContent = s[1] + ' — ' + s[2] + ' (' + n + ')'; sel.appendChild(o);
   });
+  var nAud = CATALOG.filter(function (w) { return w.audio; }).length;
+  if (nAud) {
+    var ab = document.createElement('button'); ab.className = 'drawer-btn'; ab.id = 'audChip'; ab.setAttribute('aria-pressed', 'false');
+    ab.innerHTML = '<span>&#9835; Audiobooks</span><span class="n">' + nAud + '</span>';
+    ab.title = 'Works with an English audiobook';
+    $('shelfSel').parentNode.insertBefore(ab, $('shelfSel').previousElementSibling);
+    ab.addEventListener('click', function () { F.audio = !F.audio; ab.setAttribute('aria-pressed', !!F.audio); renderLib(); });
+  }
   $('langChips').innerHTML = '<button class="drawer-btn" data-lang="" aria-pressed="true"><span>Any language</span></button>' + LANG_ORDER.map(function (c) {
     var n = CATALOG.filter(function (w) { return workLangs(w).indexOf(c) >= 0; }).length;
     var mt = MT_LANGS.indexOf(c) >= 0;
@@ -1042,6 +1103,11 @@ function openDetails(id) {
     h += '<p class="warn" style="margin-top:10px">No public-domain English translation of this work is available in the digital sources this library draws on yet' +
       (w.excluded && w.excluded.length ? '. Left out: ' + w.excluded.map(esc).join('; ') : '') + '.</p>';
   }
+  if (w.audio) {
+    h += '<h3>Audiobook</h3><p class="src">' + esc(hours(w.audio.secs)) + ' of English narration' + (w.audio.has.length < w.books.length ? ' (' + esc(rangesOf(w, w.audio.has)) + ')' : '') +
+      ', reading ' + esc(w.audio.reader) + '’s translation. Spoken by a synthetic voice (' + esc(w.audio.voice) + '), with the names of gods, people and places in restored ancient ' + (w.culture === 'greek' ? 'Greek' : 'Latin') +
+      ' pronunciation and everything else in American English. Press the headphones in the reader; the pages turn with the voice.</p>';
+  }
   if (workLangs(w).indexOf('en') >= 0) {
     var mtl = MT_LANGS.filter(function (c) { return (LANG_PLAN[c] || {}).mt && workLangs(w).indexOf(c) < 0; });
     h += '<h3>Machine translation</h3><p class="src">In the reader (the globe button), the English can be machine-translated in your browser into ' + mtl.map(langName).join(', ') + '. Needs Chrome or Edge on a computer; it is not a published translation.</p>';
@@ -1103,6 +1169,24 @@ function loadBook(w, ed, bi) {
   });
 }
 function stored(w, ed, bi) { return STORE[w + '.' + ed + '/' + bi] || null; }
+var ASTORE = {}, AWAIT = {};
+window.VPE_LIB.audio = function (w, e, d) {
+  var k = w + '.' + e; ASTORE[k] = d;
+  (AWAIT[k] || []).forEach(function (p) { p.res(d); }); delete AWAIT[k];
+};
+function loadTiming(w, ed, bi) {
+  var k = w + '.' + ed + '/' + bi;
+  if (ASTORE[k]) return Promise.resolve(ASTORE[k]);
+  return new Promise(function (res, rej) {
+    (AWAIT[k] = AWAIT[k] || []).push({ res: res, rej: rej });
+    if (document.querySelector('script[data-a="' + k + '"]')) return;
+    var sc = document.createElement('script');
+    sc.src = 'texts/' + encodeURIComponent(w) + '/audio/' + encodeURIComponent(ed) + '/' + bi + '.js';
+    sc.async = true; sc.dataset.a = k;
+    sc.onerror = function () { sc.remove(); var l = AWAIT[k] || []; delete AWAIT[k]; l.forEach(function (p) { p.rej(new Error('timing')); }); };
+    document.head.appendChild(sc);
+  });
+}
 
 /* ============================================================
    Reader
@@ -1124,6 +1208,7 @@ function englishFor(bi) {
 }
 function trFor(bi) {
   if (!R.w || !R.w.translations.length) return null;
+  if (AU.on && R.w.audio && R.w.audio.has.indexOf(bi) >= 0) return R.w.audio.ed;
   if (MT.lang) { var en = englishFor(bi); if (en) return en; }
   var pref = trMeta(R.trEd);
   if (pref && pref.has.indexOf(bi) >= 0) return pref.ed;
@@ -1169,14 +1254,14 @@ function transHTML(tb) {
   if (!tb) return '<p class="muted">No public-domain translation of this part is in the library; showing the original.</p>' + '<div lang="' + origLang() + '">' + origHTML(R.ob, 0, R.ob.u.length) + '</div>';
   var h = '', cur = 0, first = true;
   tb.p.forEach(function (p) {
-    if (p[0] === 'h') { h += '<div class="hd">' + esc(p[1][0][1]) + '</div>'; first = true; return; }
+    if (p[0] === 'h') { h += '<div class="hd" data-ps="' + p[1][0][2] + '">' + esc(p[1][0][1]) + '</div>'; first = true; return; }
     if (p[0] === 'v') {
       h += '<div class="stz">';
-      p[1].forEach(function (s) { if (s[0] != null) cur = s[0]; h += '<div class="tl" data-u="' + cur + '">' + citeTag(s[0]) + inline(s[1]) + '</div>'; });
+      p[1].forEach(function (s) { if (s[0] != null) cur = s[0]; h += '<div class="tl" data-u="' + cur + '" data-ps="' + s[2] + '">' + citeTag(s[0]) + inline(s[1]) + '</div>'; });
       h += '</div>'; return;
     }
     h += '<p' + (first ? ' class="first"' : '') + '>';
-    p[1].forEach(function (s) { if (s[0] != null) cur = s[0]; h += '<span data-u="' + cur + '">' + citeTag(s[0]) + inline(s[1]) + '</span>'; });
+    p[1].forEach(function (s) { if (s[0] != null) cur = s[0]; h += '<span data-u="' + cur + '" data-ps="' + s[2] + '">' + citeTag(s[0]) + inline(s[1]) + '</span>'; });
     h += '</p>'; first = false;
   });
   return '<div lang="' + trLang() + '">' + h + '</div>';
@@ -1189,7 +1274,7 @@ function buildRows(ob, tb) {
   function close(end) { if (cur) { cur.i1 = Math.max(end, cur.i0); rows.push(cur); cur = null; } }
   function open(i0) { cur = { i0: i0, heads: heads, parts: [] }; heads = []; }
   tb.p.forEach(function (p) {
-    if (p[0] === 'h') { heads.push(p[1][0][1]); return; }
+    if (p[0] === 'h') { heads.push(p[1][0]); return; }
     var part = null;
     p[1].forEach(function (s) {
       var i = s[0];
@@ -1229,13 +1314,13 @@ function rowsHTML(ob, tb) {
   if (!tb) return '<p class="muted">No public-domain translation of this part is in the library; showing the original.</p><div lang="' + origLang() + '">' + origHTML(ob, 0, ob.u.length) + '</div>';
   var ol = origLang();
   return buildRows(ob, tb).map(function (r) {
-    var t = r.heads.map(function (x) { return '<div class="hd">' + esc(x) + '</div>'; }).join('');
+    var t = r.heads.map(function (x) { return '<div class="hd" data-ps="' + x[2] + '">' + esc(x[1]) + '</div>'; }).join('');
     var cur = r.i0;
     r.parts.forEach(function (p) {
       if (p.t === 'v') {
-        t += '<div class="stz">' + p.segs.map(function (s) { if (s[0] != null) cur = s[0]; return '<div class="tl" data-u="' + cur + '">' + inline(s[1]) + '</div>'; }).join('') + '</div>';
+        t += '<div class="stz">' + p.segs.map(function (s) { if (s[0] != null) cur = s[0]; return '<div class="tl" data-u="' + cur + '" data-ps="' + s[2] + '">' + inline(s[1]) + '</div>'; }).join('') + '</div>';
       } else {
-        t += '<p>' + p.segs.map(function (s) { if (s[0] != null) cur = s[0]; return '<span data-u="' + cur + '">' + inline(s[1]) + '</span>'; }).join('') + '</p>';
+        t += '<p>' + p.segs.map(function (s) { if (s[0] != null) cur = s[0]; return '<span data-u="' + cur + '" data-ps="' + s[2] + '">' + inline(s[1]) + '</span>'; }).join('') + '</p>';
       }
     });
     return '<div class="row"><div class="o" lang="' + ol + '">' + origHTML(ob, r.i0, r.i1) + '</div><div class="t" lang="' + trLang() + '">' + t + '</div></div>';
@@ -1263,6 +1348,7 @@ function renderBook(targetU, targetK) {
   var title = '<div class="bt">' + (R.nb > 1 ? '<span class="bt-k">' + esc(R.w.title.en) + '</span>' : '') + esc(bookName(R.bi)) +
     (R.nb > 1 ? '' : '<small lang="' + ol + '">' + esc(R.w.title.orig) + '</small>') + '</div>';
   var body; tb = displayTB();
+  if (tb) tb = { n: tb.n, p: tb.p.map(function (p, pi) { return [p[0], p[1].map(function (sg, si) { return [sg[0], sg[1], pi + '.' + si]; })]; }) };
   if (MT.lang && R.mtb && mode !== 'orig') title = title.replace(/<\/div>$/, '<div class="mt-note">' + esc(langName(MT.lang)) + ': machine translation made in your browser from the English. Not a published translation.</div></div>');
   if (mode === 'orig' || !R.w.translations.length) body = '<div lang="' + ol + '">' + origHTML(ob, 0, ob.u.length) + '</div>';
   else if (mode === 'trans') body = transHTML(tb);
@@ -1295,7 +1381,7 @@ function layout(targetU, targetK) {
   flow.style.columnGap = g + 'px';
   flow.classList.toggle('stack', colW < 600);
   pages.classList.toggle('spread', spread);
-  var stride = colW + g;
+  var stride = colW + g; R.stride = stride;
   var cols = Math.max(1, Math.round((flow.scrollWidth + g) / stride));
   R.W = W; R.spread = spread;
   R.views = spread ? Math.ceil(cols / 2) : cols;
@@ -1355,6 +1441,7 @@ function gotoBook(bi, targetU, targetK, then) {
     syncModeButtons();
     renderBook(targetU, targetK);
     if (MT.lang) mtRun(); else mtStatus('');
+    audioBook();
     if (then) setTimeout(then, 380);
     // fetch the next book quietly so turning past the last page is instant
     if (bi + 1 < R.nb) setTimeout(function () { if (R.w === w) { loadBook(w.id, w.original.ed, bi + 1).catch(function () {}); var e2 = trFor(bi + 1); if (e2) loadBook(w.id, e2, bi + 1).catch(function () {}); } }, 900);
@@ -1449,6 +1536,7 @@ function openWork(id, at, fromHash) {
   $('rWork').dataset.w = '';
   syncModeButtons();
   fillSettings();
+  audioReset(w);
   MT.job++; R.mtb = null; mtStatus('');
   if (MT.tr && MT.tr.destroy) { try { MT.tr.destroy(); } catch (e) {} }
   MT.tr = null; MT.lang = null;
@@ -1462,6 +1550,7 @@ function closeReader(fromPop) {
   if (!R.open) return;
   closePanels();
   if (document.fullscreenElement) document.exitFullscreen().catch(function () {});
+  audioStop(); $('rAudio').hidden = true; AU.on = false;
   reader.hidden = true; document.body.classList.remove('reading'); R.open = false; R.w = null; R.seq++; MT.job++; mtStatus('');
   if (!fromPop) { if (history.state && history.state.read) history.back(); else history.replaceState(null, '', location.pathname + location.search); }
   renderLib();
@@ -1811,6 +1900,116 @@ $('fRes').addEventListener('click', function (e) {
   jumpTo(bi, u, side);
 });
 
+/* ---------- audiobook: the English narration, following the page ---------- */
+var AU = { on: false, bi: -1, timing: null, cur: null, wantPlay: false, el: null };
+var aEl = $('aEl');
+function fmt(t) { t = Math.max(0, Math.floor(t || 0)); var h = Math.floor(t / 3600), m = Math.floor(t / 60) % 60, x = t % 60; return (h ? h + ':' + (m < 10 ? '0' : '') : '') + m + ':' + (x < 10 ? '0' : '') + x; }
+function audioReset(w) {
+  audioStop(); AU.on = false; AU.bi = -1; AU.timing = null; $('rAudio').hidden = true;
+  var has = !!(w.audio && w.audio.has.length);
+  $('rListen').hidden = !has; $('rListen').setAttribute('aria-pressed', 'false');
+  if (has) $('rListen').title = 'Listen: English audiobook (' + w.audio.voice + ')';
+}
+function audioStop() { try { aEl.pause(); } catch (e) {} if (AU.cur) { AU.cur.classList.remove('speaking'); AU.cur = null; } }
+function audioHas(bi) { return R.w && R.w.audio && R.w.audio.has.indexOf(bi) >= 0; }
+function audioSrc(bi) { return 'texts/' + encodeURIComponent(R.w.id) + '/audio/' + encodeURIComponent(R.w.audio.ed) + '/' + bi + '.mp3'; }
+/* called whenever a book has been rendered */
+function audioBook() {
+  if (!AU.on) return;
+  if (!audioHas(R.bi)) { audioStop(); $('aTime').textContent = 'No narration for this ' + (R.w.bookLabel || 'part').toLowerCase() + ' yet'; return; }
+  if (AU.bi !== R.bi) {
+    AU.bi = R.bi; AU.timing = null;
+    aEl.src = audioSrc(R.bi);
+    aEl.playbackRate = +$('aRate').value;
+    loadTiming(R.w.id, R.w.audio.ed, R.bi).then(function (t) {
+      if (AU.bi !== R.bi) return;
+      AU.timing = t; $('aDur').textContent = fmt(t.d);
+      var saved = lsGet('vpe.lib.audio.' + R.w.id, null);
+      var start = saved && saved.b === R.bi ? saved.t : startOfPage();
+      try { aEl.currentTime = start; } catch (e) { aEl.addEventListener('loadedmetadata', function f() { aEl.removeEventListener('loadedmetadata', f); aEl.currentTime = start; }); }
+      if (AU.wantPlay) aEl.play().catch(function () {});
+    }).catch(function () {});
+  } else {
+    audioTick(true);
+  }
+}
+/* the narration time at which the first passage on the current page begins */
+function startOfPage() {
+  if (!AU.timing) return 0;
+  var els = flow.querySelectorAll('[data-ps]'), fr = flow.getBoundingClientRect();
+  for (var i = 0; i < els.length; i++) {
+    var r = els[i].getClientRects()[0]; if (!r) continue;
+    var c = Math.floor((r.left - fr.left + 2) / R.stride);
+    var v = R.spread ? Math.floor(c / 2) : c;
+    if (v === R.view) {
+      var ps = els[i].dataset.ps.split('.'), t = timeOf(+ps[0], +ps[1]);
+      if (t != null) return t;
+    }
+  }
+  return 0;
+}
+function timeOf(pi, si) {
+  var T = AU.timing.t;
+  for (var i = 0; i < T.length; i++) if (T[i][0] === pi && T[i][1] === si) return T[i][2];
+  return null;
+}
+function audioTick(force) {
+  if (!AU.timing) return;
+  var t = aEl.currentTime, T = AU.timing.t, lo = 0, hi = T.length - 1, k = -1;
+  while (lo <= hi) { var mid = (lo + hi) >> 1; if (T[mid][2] <= t + 0.05) { k = mid; lo = mid + 1; } else hi = mid - 1; }
+  $('aTime').textContent = fmt(t);
+  if (!AU.seeking) $('aSeek').value = Math.round(1000 * t / Math.max(1, AU.timing.d));
+  if (k < 0) return;
+  var sel = '[data-ps="' + T[k][0] + '.' + T[k][1] + '"]';
+  var el = R.mode === 'parallel' ? flow.querySelector('.t ' + sel) || flow.querySelector(sel) : flow.querySelector(sel);
+  if (el !== AU.cur || force) {
+    if (AU.cur) AU.cur.classList.remove('speaking');
+    AU.cur = el;
+    if (el) {
+      el.classList.add('speaking');
+      if ($('aFollow').checked && !aEl.paused) {
+        var r = el.getClientRects()[0], fr = flow.getBoundingClientRect();
+        if (r) {
+          var c = Math.floor((r.left - fr.left + 2) / R.stride), v = R.spread ? Math.floor(c / 2) : c;
+          if (v !== R.view && v >= 0 && v < R.views) go(v);
+        }
+      }
+    }
+  }
+  if (Math.floor(t) % 5 === 0) lsSet('vpe.lib.audio.' + R.w.id, { b: R.bi, t: t });
+}
+aEl.addEventListener('timeupdate', function () { audioTick(false); });
+aEl.addEventListener('play', function () { $('aIcon').setAttribute('d', 'M7 5h4v14H7zM13 5h4v14h-4z'); $('aPlay').setAttribute('aria-label', 'Pause'); });
+aEl.addEventListener('pause', function () { $('aIcon').setAttribute('d', 'M8 5v14l11-7z'); $('aPlay').setAttribute('aria-label', 'Play'); if (R.w) lsSet('vpe.lib.audio.' + R.w.id, { b: R.bi, t: aEl.currentTime }); });
+aEl.addEventListener('ended', function () {
+  lsSet('vpe.lib.audio.' + R.w.id, { b: R.bi + 1, t: 0 });
+  var nb = R.bi + 1; while (nb < R.nb && !audioHas(nb)) nb++;
+  if (nb < R.nb) { AU.wantPlay = true; gotoBook(nb, 0); }
+});
+$('rListen').addEventListener('click', function () {
+  if (!R.w || !R.w.audio) return;
+  AU.on = !AU.on;
+  this.setAttribute('aria-pressed', AU.on);
+  $('rAudio').hidden = !AU.on;
+  if (!AU.on) { audioStop(); relayout(); return; }
+  AU.wantPlay = true;
+  var needEd = R.w.audio.ed;
+  if (R.mode === 'orig') { R.mode = 'parallel'; syncModeButtons(); }
+  if (R.trUse !== needEd && audioHas(R.bi)) { R.trEd = needEd; gotoBook(R.bi, R.curU, R.curK); }
+  else { relayout(); audioBook(); if (AU.timing) aEl.play().catch(function () {}); }
+});
+$('aPlay').addEventListener('click', function () {
+  if (!AU.timing) { AU.wantPlay = true; audioBook(); return; }
+  if (aEl.paused) { AU.wantPlay = true; aEl.play().catch(function () {}); } else { AU.wantPlay = false; aEl.pause(); }
+});
+$('aBack').addEventListener('click', function () { aEl.currentTime = Math.max(0, aEl.currentTime - 15); });
+$('aFwd').addEventListener('click', function () { aEl.currentTime = Math.min(aEl.duration || 1e9, aEl.currentTime + 15); });
+$('aRate').addEventListener('change', function () { aEl.playbackRate = +this.value; lsSet('vpe.lib.arate', +this.value); });
+$('aSeek').addEventListener('input', function () { AU.seeking = true; if (AU.timing) { aEl.currentTime = AU.timing.d * this.value / 1000; } });
+$('aSeek').addEventListener('change', function () { AU.seeking = false; });
+$('aClose').addEventListener('click', function () { $('rListen').click(); });
+(function () { var r = lsGet('vpe.lib.arate', null); if (r) $('aRate').value = String(r); })();
+
 /* ---------- page turning: buttons, keys, taps, swipes, scrubbers ---------- */
 $('rNext').addEventListener('click', next);
 $('rPrev').addEventListener('click', prev);
@@ -1845,6 +2044,7 @@ document.addEventListener('keydown', function (e) {
   else if (k === 'Home') { e.preventDefault(); go(0); }
   else if (k === 'End') { e.preventDefault(); go(R.views - 1); }
   else if (k === ']' && R.bi < R.nb - 1) { e.preventDefault(); gotoBook(R.bi + 1, 0); }
+  else if ((k === 'k' || k === 'K') && AU.on) { e.preventDefault(); $('aPlay').click(); }
   else if (k === '[' && R.bi > 0) { e.preventDefault(); gotoBook(R.bi - 1, 0); }
 });
 var swipe = null, suppress = false;
