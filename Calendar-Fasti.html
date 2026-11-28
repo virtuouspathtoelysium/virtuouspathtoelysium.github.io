@@ -493,6 +493,52 @@ html[data-theme="day"] .modal-in{color-scheme:light}
 a.god.god-go{text-decoration:none;cursor:pointer}
 a.god.god-go:hover{color:var(--flame);border-color:var(--flame)}
 a.god.god-go .n{opacity:.7}
+
+/* Navigation: seven links fit on one row only on wide screens; below that the menu folds behind the toggle (same as the Library page) */
+.nav-link{white-space:nowrap}
+.brand{white-space:nowrap}
+@media(max-width:420px){.brand{white-space:normal}}
+@media(max-width:1440px){
+  .nav-toggle{display:inline-flex}
+  .nav-menu{position:absolute;top:100%;left:0;right:0;background:var(--ink-1);border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;gap:0;padding:8px 12px;display:none;box-shadow:var(--shadow, 0 8px 24px rgba(0,0,0,.35))}
+  .nav-menu.open{display:flex}
+  .nav-menu li{width:100%}
+  .nav-link{display:block;padding:10px 14px;font-size:13px}
+  .navbar .btn-cta{display:none}
+}
+
+/* Site footer (shared by every page) */
+/* Footer */
+footer.site-foot{
+  background:var(--ink-1);border-top:1px solid var(--line);
+  padding:35px 16px 45px;text-align:center;color:var(--bone-dim);font-size:13px;
+}
+footer.site-foot .foot-links{display:flex;justify-content:center;gap:18px;margin-bottom:12px;list-style:none;flex-wrap:wrap}
+footer.site-foot .foot-links a{color:var(--bone-dim);font-family:var(--display);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+footer.site-foot .foot-links a:hover{color:var(--flame)}
+/* footer: social icons */
+footer.site-foot .foot-social{display:flex;justify-content:center;gap:12px;list-style:none;margin:0 0 18px;padding:0;flex-wrap:wrap}
+footer.site-foot .foot-social a{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;
+  border:1px solid var(--line);background:var(--ink-2);color:var(--bone-dim);transition:all .15s ease}
+footer.site-foot .foot-social a:hover,footer.site-foot .foot-social a:focus-visible{color:var(--flame);border-color:var(--flame);transform:translateY(-1px)}
+footer.site-foot .foot-social svg{width:18px;height:18px}
+/* footer: other organizations */
+footer.site-foot .foot-orgs{max-width:980px;margin:26px auto 22px;padding-top:22px;border-top:1px solid var(--line)}
+footer.site-foot .foot-orgs h2{font-family:var(--display);font-size:13px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--bone);margin:0 0 4px;font-weight:600}
+footer.site-foot .foot-orgs .orgs-note{font-size:12px;color:var(--bone-dim);margin:0 0 14px;font-style:italic}
+footer.site-foot .foot-orgs ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;text-align:left}
+footer.site-foot .foot-orgs li{border:1px solid var(--line);border-radius:5px;padding:9px 12px;background:var(--ink-2);display:flex;flex-direction:column;gap:2px}
+footer.site-foot .foot-orgs li a,footer.site-foot .foot-orgs .org-nolink{font-family:var(--display);font-size:13px;color:var(--bone);letter-spacing:.03em}
+footer.site-foot .foot-orgs li a:hover{color:var(--flame)}
+footer.site-foot .foot-orgs .org-sub{font-size:11.5px;color:var(--bone-dim)}
+footer.site-foot .foot-orgs .org-loc{font-family:var(--data, ui-monospace, Menlo, Consolas, monospace);font-size:10.5px;color:var(--flame);letter-spacing:.04em;text-transform:uppercase}
+footer.site-foot .foot-orgs .org-pend{font-size:10.5px;color:var(--bone-dim);font-style:italic}
+@media(max-width:560px){footer.site-foot .foot-orgs ul{grid-template-columns:1fr 1fr}footer.site-foot .foot-orgs li{padding:8px 9px}}
+@media(max-width:380px){footer.site-foot .foot-orgs ul{grid-template-columns:1fr}}
+footer.site-foot p{margin:0}
+footer.site-foot a{text-decoration:none}
+footer.site-foot{clear:both}
 </style>
 </head>
 <body>
@@ -519,11 +565,11 @@ a.god.god-go .n{opacity:.7}
     <ul class="nav-menu" id="navMenu">
       <li><a href="index.html" class="nav-link">Home</a></li>
       <li><a href="gods.html" class="nav-link">The Gods</a></li>
-      <li><a href="Calendar-Fasti.html" class="nav-link active">Sacred Calendar</a></li>
-      <li><a href="festivals.html" class="nav-link">Festivals &amp; Rites</a></li>
+      <li><a href="Calendar-Fasti.html" class="nav-link active" aria-current="page">Sacred Calendar</a></li>
       <li><a href="about.html" class="nav-link">About &amp; Doctrine</a></li>
       <li><a href="ritus.html" class="nav-link">Ritus</a></li>
-      <li><a href="Follower.html" class="nav-link">Become a Cultor</a></li>
+      <li><a href="library.html" class="nav-link">Library</a></li>
+      <li><a href="Follower.html" class="nav-link">Become a Follower</a></li>
     </ul>
     <div class="nav-right">
       <p class="today-line" id="todayLine"></p>
@@ -603,6 +649,51 @@ a.god.god-go .n{opacity:.7}
   </aside>
   <section id="view" aria-live="polite"></section>
 </main>
+
+<footer class="site-foot">
+  <!-- Social accounts: all named VirtuousPathToElysium. Links to be validated by the site owner.
+       Note: X/Twitter handles are limited to 15 characters, so that handle must be shortened. -->
+  <ul class="foot-social" aria-label="Follow us">
+      <li><a href="https://www.reddit.com/r/VirtuousPathToElysium/" target="_blank" rel="noopener noreferrer" aria-label="Reddit (opens in a new tab)" title="Reddit"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0zm5.01 4.744c.688 0 1.25.561 1.25 1.249a1.25 1.25 0 0 1-2.498.056l-2.597-.547-.8 3.747c1.824.07 3.48.632 4.674 1.488.308-.309.73-.491 1.207-.491.968 0 1.754.786 1.754 1.754 0 .716-.435 1.333-1.01 1.614a3.111 3.111 0 0 1 .042.52c0 2.694-3.13 4.87-7.004 4.87-3.874 0-7.004-2.176-7.004-4.87 0-.183.015-.366.043-.534A1.748 1.748 0 0 1 4.028 12c0-.968.786-1.754 1.754-1.754.463 0 .898.196 1.207.49 1.207-.883 2.878-1.43 4.744-1.487l.885-4.182a.342.342 0 0 1 .14-.197.35.35 0 0 1 .238-.042l2.906.617a1.214 1.214 0 0 1 1.108-.701zM9.25 12C8.561 12 8 12.562 8 13.25c0 .687.561 1.248 1.25 1.248.687 0 1.248-.561 1.248-1.249 0-.688-.561-1.249-1.249-1.249zm5.5 0c-.687 0-1.248.561-1.248 1.25 0 .687.561 1.248 1.249 1.248.688 0 1.249-.561 1.249-1.249 0-.687-.562-1.249-1.25-1.249zm-5.466 3.99a.327.327 0 0 0-.231.094.33.33 0 0 0 0 .463c.842.842 2.484.913 2.961.913.477 0 2.105-.056 2.961-.913a.361.361 0 0 0 .029-.463.33.33 0 0 0-.464 0c-.547.533-1.684.73-2.512.73-.828 0-1.979-.196-2.512-.73a.326.326 0 0 0-.232-.095z"/></svg></a></li>
+      <li><a href="https://www.instagram.com/virtuouspathtoelysium/" target="_blank" rel="noopener noreferrer" aria-label="Instagram (opens in a new tab)" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.4"/><circle cx="17.6" cy="6.4" r="1.15" fill="currentColor" stroke="none"/></svg></a></li>
+      <li><a href="https://www.facebook.com/VirtuousPathToElysium" target="_blank" rel="noopener noreferrer" aria-label="Facebook (opens in a new tab)" title="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 0C5.373 0 0 5.373 0 12c0 5.99 4.388 10.954 10.125 11.854V15.47H7.078V12h3.047V9.356c0-3.007 1.792-4.668 4.533-4.668 1.312 0 2.686.234 2.686.234v2.953H15.83c-1.491 0-1.956.925-1.956 1.874V12h3.328l-.532 3.47h-2.796v8.385C19.612 22.954 24 17.99 24 12c0-6.627-5.373-12-12-12z"/></svg></a></li>
+      <li><a href="https://twitter.com/VirtuousPathToElysium" target="_blank" rel="noopener noreferrer" aria-label="Twitter (opens in a new tab)" title="Twitter"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/></svg></a></li>
+      <li><a href="https://x.com/VirtuousPathToElysium" target="_blank" rel="noopener noreferrer" aria-label="X (opens in a new tab)" title="X"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg></a></li>
+      <li><a href="https://www.tiktok.com/@virtuouspathtoelysium" target="_blank" rel="noopener noreferrer" aria-label="TikTok (opens in a new tab)" title="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></a></li>
+      <li><a href="https://www.youtube.com/@VirtuousPathToElysium" target="_blank" rel="noopener noreferrer" aria-label="YouTube (opens in a new tab)" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a></li>
+  </ul>
+
+  <ul class="foot-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="gods.html">The Gods</a></li>
+    <li><a href="Calendar-Fasti.html">Sacred Fasti</a></li>
+    <li><a href="festivals.html">Festivals</a></li>
+    <li><a href="about.html">About &amp; Doctrine</a></li>
+    <li><a href="ritus.html">Ritus</a></li>
+    <li><a href="library.html">Library</a></li>
+    <li><a href="Follower.html">Become a Follower</a></li>
+  </ul>
+
+  <section class="foot-orgs" aria-labelledby="orgsHead">
+    <h2 id="orgsHead">Other Organizations</h2>
+    <p class="orgs-note">Fellow communities reviving the religions of Greece and Rome. Listing is not endorsement; each speaks for itself.</p>
+    <ul>
+      <li><a href="https://www.ysee.gr/" target="_blank" rel="noopener noreferrer">YSEE</a><span class="org-sub">Supreme Council of Ethnic Hellenes</span><span class="org-loc">Greece</span></li>
+      <li><a href="https://tradizioneromana.org/" target="_blank" rel="noopener noreferrer">Pietas</a><span class="org-sub">Comunit&agrave; Gentile</span><span class="org-loc">Rome, Italy</span></li>
+      <li><a href="https://www.labrys.gr/" target="_blank" rel="noopener noreferrer">Labrys</a><span class="org-sub">Religious Community &middot; split from YSEE</span><span class="org-loc">Athens, Greece</span></li>
+      <li><a href="https://templvm.org/" target="_blank" rel="noopener noreferrer">Templvm</a><span class="org-sub">Temple of Iuppiter Perunus</span><span class="org-loc">Poltava, Ukraine</span></li>
+      <li><a href="https://www.hellenion.org/" target="_blank" rel="noopener noreferrer">Hellenion</a><span class="org-sub">Hellenic polytheist church</span><span class="org-loc">USA</span></li>
+      <li><a href="https://www.novaroma.org/" target="_blank" rel="noopener noreferrer">Nova Roma</a><span class="org-sub">International; incorporated in Maine</span><span class="org-loc">USA</span></li>
+      <li><a href="https://www.elaion.org/" target="_blank" rel="noopener noreferrer">Elaion</a><span class="org-sub">Hellenic polytheist organization</span><span class="org-loc">USA</span></li>
+      <li><span class="org-nolink">Reconstrucionismo Hel&ecirc;nico no Brasil</span><span class="org-sub">RHB</span><span class="org-loc">Brazil</span><span class="org-pend">website to be confirmed</span></li>
+      <li><a href="https://www.saturniatellus.com/" target="_blank" rel="noopener noreferrer">Movimento Tradizionale Romano</a><span class="org-sub">Saturnia Tellus</span><span class="org-loc">Italy</span></li>
+      <li><span class="org-nolink">Communitas Populi Romani</span><span class="org-sub">Founded 2013</span><span class="org-loc">Rome, Italy</span><span class="org-pend">website to be confirmed</span></li>
+    </ul>
+  </section>
+
+  <p>&copy; 2026 The Virtuous Path to Elysium &bull; Cultus Deorum Romanorum &amp; Hellenic Traditions</p>
+</footer>
+
 
 <section class="notes">
   <details>
@@ -702,12 +793,6 @@ a.god.god-go .n{opacity:.7}
         for a wedding, and the Kalends are the clearest case: lawful for business, inauspicious for
         marriage. Every <b>NP</b> day, by contrast, bars a wedding, since on the feriae a virgin was
         not to marry (Macrobius, <em>Saturnalia</em> 1.15.21).</p>
-      <p><b>The marriage check is Roman only.</b> No Greek source forbids a wedding on a festival day,
-        so Greek festivals are listed in the checker as observed but never count against a date. Greek
-        custom expressed preferences rather than prohibitions: Athenians favoured the winter month
-        Gamelion, named for weddings (Aristotle, <em>Politics</em> 1335a36&ndash;38); Hesiod advises
-        bringing a bride home on the fourth of the month (<em>Works and Days</em> 800); and Euripides
-        has a wedding set for the full moon (<em>Iphigenia at Aulis</em> 716&ndash;717).</p>
       <p><b>Athens had no such system.</b> Greek festival days closed the courts and the Assembly,
         but no Athenian text forbids a potter or a farmer to work on them, so no Greek day is marked
         here as a day of rest.</p>
@@ -1224,11 +1309,7 @@ var DEITIES = {
   bendis:    ['—', 'Bendis', 'Thracian huntress'],
   asklepiadai:['—', 'Machaon & Podaleirios', 'healer heroes'],
   agathos:   ['—', 'Agathos Daimon', 'the good spirit of the house'],
-  panhellenic:['Di Omnes', 'Theoi Pantes', 'all the gods together'],
-  pax:       ['Pax', 'Eirene', 'peace', 'ext'],
-  roma:      ['Roma', 'Thea Rhome', 'the deified city of Rome', 'ext'],
-  venti:     ['Venti / Tempestates', 'Anemoi', 'the winds and storms'],
-  mens:      ['Mens', '—', 'right mind, good judgement', 'ext']
+  panhellenic:['Di Omnes', 'Theoi Pantes', 'all the gods together']
 };
 
 var ROMAN = [
@@ -1278,7 +1359,7 @@ var ROMAN = [
   { m:4,  d:23, n:'Vinalia Priora', g:['jupiter','venus'], note:'Tasting and blessing of the previous autumn\'s vintage wine, consecrated to Jupiter and Venus.' },
   { m:4,  d:24, n:'Feriae Latinae', g:['jupiter'], span:4, movable:true, window:'announced by the consuls, usually in spring', note:'The oldest common festival of the Latin name, announced each year by the consuls before they left for their provinces and held on the Alban Mount: a pure white heifer sacrificed to Iuppiter Latiaris, the flesh shared among the delegates of the Latin cities, and a truce kept for its duration. Movable by nature — no fixed day exists; placed here by convention in late April.' },
   { m:4,  d:25, n:'Robigalia', g:['robigus','mars'], note:'Procession to the sacred grove of Robigo to offer prayers against wheat rust and mildew before the summer heat.' },
-  { m:4,  d:28, n:'Ludi Florales', g:['flora'], span:6, anchor:'floralia-ludi-florales', wed:1, note:'Games for Flora: theater, dancing, scattering of beans, and release of hares. Lettered C in the fasti, not NP: a festival of games rather than feriae, so it carries no marriage bar.' },
+  { m:4,  d:28, n:'Floralia (Ludi Florales)', g:['flora'], span:6, note:'Joyous floral festival honoring Flora; theater, dancing, scattering of beans, and release of hares.' },
   { m:5,  d:1,  n:'Lares Praestites; Bona Dea; Maia', g:['lares','bonadea','maia'], note:'Spring offerings to the guardian spirits of the state, secret women\'s rites of Bona Dea, and sacrifices to Maia.' },
   { m:5,  d:9,  n:'Lemuria (first)', g:['manes'], note:'Midnight household ritual where the paterfamilias walks barefoot casting black beans to pacify restless ancestral spirits (Lemures).' },
   { m:5,  d:11, n:'Lemuria (second)', g:['manes'], note:'Second nocturnal observance of the Lemuria to purify the home and ward off unsettled spectres.' },
@@ -1361,26 +1442,7 @@ var ROMAN = [
   { m:12, d:22, n:'Lares Permarini', g:['lares'], note:'Dedication of the temple honoring the Lares who protect sailors on the seas.' , wed:1},
   { m:12, d:23, n:'Sigillaria', g:['saturn','lares'], note:'The last day of the Saturnalia and its fair: little figures of clay and wax, sigilla, bought in the porticoes and given to children and to the household — the old substitutes, Macrobius says, for offerings once made in kind to Saturn and the powers below.' },
   { m:12, d:23, n:'Larentalia', g:['larentia','manes'], note:'Funeral offerings and memorial rites honoring Acca Larentia, foster-mother of Romulus and Remus.' },
-  { m:12, d:25, n:'Dies Natalis Solis Invicti', g:['sol'], note:'Birth of the Unconquered Sun following the winter solstice turning point.' },
-  /* ---- Added: imperial, provincial and late (eastern) festivals with attested days ---- */
-  { m:1,  d:3,  n:'Vota — the vows for the emperor and the state', g:['jupiter','juno','minerva','salus'], wed:1, note:'On 3 January the Arval Brothers and the priestly colleges met on the Capitol and undertook the annual vows for the safety of the emperor and the commonwealth, paying the previous year\'s and taking the new. Recorded year after year in the Acts of the Arval Brothers; Pliny, as governor of Bithynia, reports the same vows taken by his province (Letters 10.35, 10.100). The Council in Trullo (692, canon 62) was still forbidding the Vota at Constantinople.' },
-  { m:1,  d:11, n:'Juturna — the temple in the Campus Martius', g:['nymphs'], wed:1, note:'The temple of Juturna, the spring-nymph of the Forum pool, was dedicated on the same day as the first Carmentalia (Ovid, Fasti 1.463-464). Servius (ad Aen. 12.139) says those whose work is with water kept the day.' },
-  { m:1,  d:30, n:'Ara Pacis Augustae — the altar of Augustan Peace', g:['pax'], wed:1, note:'Dedication of the Altar of Augustan Peace in the Campus Martius, 9 BCE; the magistrates, priests and Vestal Virgins offered there every year (Res Gestae 12; Ovid, Fasti 1.709-722; Fasti Praenestini).' },
-  { m:3,  d:20, n:'Pelusia', g:['isis'], wed:1, note:'An Isiac day of the imperial calendar, named from Pelusium at the mouth of the Nile and kept for Isis and her child; listed in the Calendar of 354 (the Calendar of Philocalus).' },
-  { m:4,  d:25, n:'Serapia', g:['osiris'], wed:1, note:'Festival of Serapis, listed in the Calendar of 354; the farmers\' almanacs (menologia rustica) also mark the day sacred to Serapis. Papyri from Oxyrhynchus record payments for the performers at his procession in the later third century.' },
-  { m:5,  d:10, n:'Rosaliae signorum — the roses of the standards (first)', g:[], wed:1, cf:1, note:'In the army calendar from Dura-Europos (Feriale Duranum, c. 225 CE) the legionary standards were garlanded with roses and a supplicatio offered. The entry on 10 May is partly restored and the day is not certain; the second, on 31 May, is secure.' },
-  { m:5,  d:11, n:'Genethlia of Constantinople — the city\'s birthday', g:['fortuna'], wed:1, note:'Constantinople was dedicated on 11 May 330, and its birthday was kept every year with races in the hippodrome, at which a gilded statue of Constantine holding the Tyche (Fortuna) of the city was brought in procession (Chronicon Paschale, s.a. 330). A festival of the eastern capital, observed long after the division of the empire.' },
-  { m:5,  d:12, n:'Mars Ultor — Ludi Martiales', g:['mars'], wed:1, note:'Games for Mars the Avenger, whom Octavian vowed at Philippi; Ovid sets the day on 12 May (Fasti 5.545-598). The army still kept it two centuries later: the Feriale Duranum gives circus races for Mars Ultor and a bull on this day.' },
-  { m:5,  d:31, n:'Rosaliae signorum — the roses of the standards (second)', g:[], wed:1, note:'The second rose-festival of the standards in the Feriale Duranum, with a supplicatio. The Rosalia was kept widely in the provinces, by the army and by burial associations who decked graves with roses; the civilian days varied by town, mostly in May and June, and only the army\'s days are fixed.' },
-  { m:5,  d:1,  n:'Maiuma', g:['liber','venus','maia','mercury'], movable:true, window:'in May', note:'A May water-festival of the eastern provinces and later of Constantinople. Malalas (Chronicle 12) describes it at Antioch as a thirty-day festival of Dionysos and Aphrodite held every three years; Joshua the Stylite puts the night festivities at Edessa in mid-May; John Lydus has Roman merchants at Ostia vowing to Maia and Mercury and pushing one another into the sea. No fixed day survives.' },
-  { m:6,  d:1,  n:'Tempestates — the temple by the Porta Capena', g:['venti'], wed:1, note:'The temple of the Storms, vowed by L. Cornelius Scipio after his fleet was saved off Corsica in 259 BCE (Ovid, Fasti 6.193-194).' },
-  { m:6,  d:4,  n:'Hercules Magnus Custos — Hercules the Great Guardian', g:['hercules'], wed:1, note:'The temple of Hercules the Great Guardian by the Circus Flaminius (Ovid, Fasti 6.209-212).' },
-  { m:6,  d:8,  n:'Mens — the temple on the Capitol', g:['mens'], wed:1, note:'Mens, Right Mind, was given a temple on the Capitol after the defeat at Lake Trasimene, on the advice of the Sibylline Books (Ovid, Fasti 6.241-248; Livy 22.10.10).' },
-  { m:6,  d:29, n:'Quirinus — the temple on the Quirinal', g:['quirinus'], wed:1, note:'Dedication day of the temple of Quirinus on his hill (Ovid, Fasti 6.795-796).' },
-  { m:6,  d:30, n:'Hercules Musarum — Hercules of the Muses', g:['hercules','muses'], wed:1, note:'The temple of Hercules and the Muses in the Circus Flaminius, built by M. Fulvius Nobilior with the statues brought from Ambracia. Ovid closes the Fasti on this day (6.797-812).' },
-  { m:8,  d:1,  n:'Altar of Rome and Augustus at Lugdunum — the council of the Three Gauls', g:['roma','genius'], wed:1, note:'The altar of Roma and Augustus at the confluence below Lugdunum (Lyon) was dedicated on 1 August, 12 BCE, and the delegates of the sixty Gallic peoples met there every year on that day for the provincial cult (Suetonius, Claudius 2.1; Cassius Dio 54.32). The great festival of the western provinces.' },
-  { m:10, d:12, n:'Augustalia — Fortuna Redux', g:['fortuna'], note:'Feriae by decree of the Senate for Augustus\' return from the East in 19 BCE, when the altar of Fortuna Redux was set up at the Porta Capena. Augustus himself names the day Augustalia (Res Gestae 11); the Fasti Amiternini record it as feriae ex senatus consulto. Games (Ludi Augustales) ran from 3 October and ended on this day.' },
-  { m:11, d:24, n:'Brumalia', g:['saturn','ceres','liber'], span:24, cf:1, wed:1, note:'The great winter festival of the eastern Roman capital, lasting twenty-four days, one for each letter of the Greek alphabet: on each night those whose names began with that day\'s letter gave the dinner (Malalas). John Lydus calls it the festival of Kronos and ties it to the turning of the year (De Mensibus 4.158); pigs were offered to Saturn and Ceres and goats to Bacchus. The Council in Trullo (692, canon 62) forbade it, and it is still recorded at the court in the 10th and 11th centuries. The run from 24 November to 17 December is the modern reconstruction from the alphabet count, which is why the days are marked as argued rather than stated.' }
+  { m:12, d:25, n:'Dies Natalis Solis Invicti', g:['sol'], note:'Birth of the Unconquered Sun following the winter solstice turning point.' }
 ];
 
 var ROMAN_MONTHLY = {
@@ -1438,7 +1500,6 @@ var GREEK = [
     {mi:8,d:0,n:'Lesser Mysteries at Agrai',g:['ceres','proserpina'],span:5,note:'Spring preliminary initiations at Agrai along the Ilissos river preparing mystics for the Greater Mysteries.'},
     {mi:8,d:23,n:'Diasia',g:['jupiter'],note:'Great public gathering in honor of Zeus Meilichios (the Kindly/Chthonic); bloodless grain cakes and burnt offerings.'},
     {mi:9,d:6,n:'Elaphebolia',g:['diana'],note:'Festival honoring Artemis the Deer-Huntress, celebrated with stag-shaped cakes made of dough, honey, and sesame.'},
-    {mi:9,d:8,n:'Asklepieia',g:['aesculapius'],note:'Elaphebolion 8. The city\'s sacrifice to Asklepios, on the same day as the Proagon of the City Dionysia (Aeschines 3.67, where a decree of Demosthenes is dated by it).'},
     {mi:9,d:10,n:'City Dionysia',g:['liber'],span:6,note:'The premier dramatic and poetic festival of Athens; premiere of tragedies, comedies, and dithyrambs.'},
     {mi:0,d:0,n:'Galaxia',g:['magnamater','ops'],note:'Elaphebolion. Barley porridge boiled in milk (galaxia) offered to the Mother of the Gods. The month is attested by inscription; the day here is a modern placement.'},
     {mi:9,d:17,n:'Pandia',g:['jupiter'],note:'Post-Dionysia assembly and sacrifices dedicated to Zeus Pandios in the spring light.'},
@@ -1457,7 +1518,6 @@ var GREEK = [
     {mi:12,d:30,last:true,n:'Diisoteria',g:['jupiter','minerva'],note:'The closing day of Skirophorion and of the Athenian year: sacrifice of thanks to Zeus Soter and Athena Soteira in the Piraeus, with a procession and a contest. Kept on the last day of the month whether it runs to twenty-nine days or thirty.'}
   ],
   monthly:[
-    {d:0,n:'Deipnon',g:['Hekate'],note:'three main parts: 1) the meal that was set out at a crossroads, 2) an expiation sacrifice, and 3) purification of the household.'},
     {d:1,n:'Noumenia',g:['panhellenic','apollo','vesta'],note:'The new month: wreaths, incense, and the household gods.'},
     {d:2,n:'Agathos Daimon',g:['agathos'],note:'Libations poured to the Good Spirit of fortune and household health.'},
     {d:3,n:'Athena',g:['minerva'],note:'Monthly honor to Athena on the third day of the lunar cycle.'},
@@ -1887,7 +1947,7 @@ function buildIndex(y0, y1) {
         if (mStart + mLen - 1 >= WIN.first && mStart <= WIN.last) {
           addBlock('roman', ROMAN_MONTH_NAMES[r.m - 1], mStart, mLen, y, {
             sys: 'roman', name: r.n, gods: r.g, note: r.note || '', undated: true,
-            wed: !!r.wed, anchor: r.anchor || '',
+            wed: !!r.wed,
             window: r.window || '', native: 'Roman fasti \u00b7 ' + ROMAN_MONTH_ABL[r.m - 1]
           });
         }
@@ -1899,7 +1959,7 @@ function buildIndex(y0, y1) {
         addFest(dn, {
           sys: 'roman', name: r.n, gods: r.g, note: r.note || '',
           approx: !!r.cf, day: j + 1, span: span, cycle: r.cycle ? r.cycle[0] : 0,
-          wed: !!r.wed, anchor: r.anchor || '',
+          wed: !!r.wed,
           native: 'Roman fasti \u00b7 ' + r.d + ' ' + ROMAN_MONTH_NAMES[r.m - 1]
         });
       }
@@ -1966,17 +2026,9 @@ function buildIndex(y0, y1) {
             if (mm.d > mo.len) continue;
             var dn5 = mo.start + mm.d - 1;
             if (!hasData(dn5)) continue;
-            /* d:0 is the last day of the month before this one (the hene kai nea), so it is
-               labelled with that month's own name and day, not with "<this month> 0". */
-            var nat = cal.name + ' \u00b7 ' + mo.name + ' ' + mm.d;
-            if (mm.d < 1) {
-              var pc = INDEX[dn5] && INDEX[dn5].cal[cal.id];
-              nat = pc ? cal.name + ' \u00b7 ' + pc.name + ' ' + pc.day
-                       : cal.name + ' \u00b7 last day of the month before ' + mo.name;
-            }
             addFest(dn5, {
               sys: cal.id, monthly: true, name: mm.n, gods: mm.g, note: mm.note || '',
-              day: 1, span: 1, native: nat
+              day: 1, span: 1, native: cal.name + ' \u00b7 ' + mo.name + ' ' + mm.d
             });
           }
         }
@@ -2077,7 +2129,6 @@ function festivalSlug(name) {
 }
 
 function festivalAnchor(f) {
-  if (f.anchor) return f.anchor;     /* pinned when a display name changes */
   // Must match the id scheme used by festivals.html:
   //   Roman  -> slug(name)
   //   Greek  -> slug(calendarId + '-' + name)
@@ -2152,10 +2203,7 @@ function evaluateSuitability(dn) {
   var blocking = [], observed = [];
   all.forEach(function (f) {
     var label = f.name + ' (' + (SYS[f.sys] ? SYS[f.sys].name : f.sys) + ')';
-    /* The marriage bar is Roman: it attaches to the feriae (Macrobius, Sat. 1.15.21).
-       No Greek source forbids a wedding on a festival day, so Greek festivals are
-       shown as observed but never counted against the date. */
-    if (f.wed || f.sys !== 'roman') observed.push(label);
+    if (f.wed) observed.push(label);
     else blocking.push(label);
   });
   blocking.forEach(function (label) { issues.push('Festival Day: ' + label); });
@@ -2723,9 +2771,8 @@ function openChecker() {
              '<ul style="margin:6px 0 0;padding-left:18px">';
       evalRes.observed.forEach(function(o) { out += '<li style="margin-bottom:4px">' + esc(o) + '</li>'; });
       out += '</ul><p style="margin:6px 0 0;color:var(--bone-dim);font-size:12px">' +
-             'The marriage prohibition is Roman and attaches only to the feriae (Macrobius, Saturnalia 1.15.21). ' +
-             'Temple anniversaries and games such as the Ludi Florales are festal days but not feriae, and Greek ' +
-             'festivals carried no such prohibition at all.</p></div>';
+             'Temple-dedication anniversaries and days of games are festal days but are not feriae publicae, ' +
+             'so the marriage prohibition does not attach to them (Macrobius, Saturnalia 1.15.21).</p></div>';
     }
 
     out += '<p style="margin:12px 0 0;font-size:11.5px;color:var(--bone-dim);font-family:var(--data)">' +
@@ -2836,10 +2883,6 @@ function openDay(dn) {
     if (f.gods && f.gods.length) {
       h += '<div class="gods">';
       f.gods.forEach(function (g) {
-        if (DEITIES[g] && DEITIES[g][3] === 'ext') {
-          h += '<span class="god" title="' + esc(godTitle(g)) + '">' + esc(godLabel(g)) + '</span>';
-          return;
-        }
         h += '<a class="god god-go" href="gods.html#' + g + '" title="Open ' + esc(godLabel(g)) + ' on the Gods page">' +
           esc(godLabel(g)) + ' <span class="n">&#8599;</span></a>';
       });

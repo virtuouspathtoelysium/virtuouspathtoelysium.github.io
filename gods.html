@@ -220,11 +220,6 @@ h3.sec{
 .fests li{display:flex;gap:1rem;padding:.25rem 0;border-bottom:1px dotted var(--panel-edge)}
 .fests li span:first-child{flex:1}
 .fests li span:last-child{color:var(--ochre);white-space:nowrap;font-size:.92rem}
-.fests li span:last-child{text-align:right}
-.fsub{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-faint);
-  margin:.9rem 0 .1rem;font-weight:600}
-.fcity{display:block;font-style:normal;font-size:.75rem;color:var(--ink-faint);letter-spacing:.02em}
-.fnone{font-size:.9rem;color:var(--ink-faint);font-style:italic;margin:.3rem 0 0}
 
 .offer{background:var(--ink-2);border-left:3px solid var(--ochre);padding:.8rem 1.1rem;margin:.5rem 0 0}
 .roster-intro{color:var(--ink-dim);margin:0 0 1.1rem}
@@ -277,6 +272,54 @@ h3.sec{
   .pr{border:1px solid #999;background:#f7f7f7}
   a{color:#000}
 }
+
+/* Navigation: seven links fit on one row only on wide screens; below that the menu folds behind the toggle (same as the Library page) */
+.nav-link{white-space:nowrap}
+.brand{white-space:nowrap}
+.navbar .nav-in{max-width:1400px}
+@media(max-width:420px){.brand{white-space:normal}}
+@media(max-width:1440px){
+  .nav-in{flex-wrap:nowrap}
+  .nav-toggle{display:inline-flex}
+  .nav-menu{position:absolute;top:100%;left:0;right:0;background:var(--ink-1);border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;gap:0;padding:8px 12px;display:none;box-shadow:var(--shadow, 0 8px 24px rgba(0,0,0,.35))}
+  .nav-menu.open{display:flex}
+  .nav-menu li{width:100%}
+  .nav-link{display:block;padding:10px 14px;font-size:13px}
+  .navbar .btn-cta{display:none}
+}
+
+/* Site footer (shared by every page) */
+/* Footer */
+footer.site-foot{
+  background:var(--ink-1);border-top:1px solid var(--line);
+  padding:35px 16px 45px;text-align:center;color:var(--bone-dim);font-size:13px;
+}
+footer.site-foot .foot-links{display:flex;justify-content:center;gap:18px;margin-bottom:12px;list-style:none;flex-wrap:wrap}
+footer.site-foot .foot-links a{color:var(--bone-dim);font-family:var(--display);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+footer.site-foot .foot-links a:hover{color:var(--flame)}
+/* footer: social icons */
+footer.site-foot .foot-social{display:flex;justify-content:center;gap:12px;list-style:none;margin:0 0 18px;padding:0;flex-wrap:wrap}
+footer.site-foot .foot-social a{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;
+  border:1px solid var(--line);background:var(--ink-2);color:var(--bone-dim);transition:all .15s ease}
+footer.site-foot .foot-social a:hover,footer.site-foot .foot-social a:focus-visible{color:var(--flame);border-color:var(--flame);transform:translateY(-1px)}
+footer.site-foot .foot-social svg{width:18px;height:18px}
+/* footer: other organizations */
+footer.site-foot .foot-orgs{max-width:980px;margin:26px auto 22px;padding-top:22px;border-top:1px solid var(--line)}
+footer.site-foot .foot-orgs h2{font-family:var(--display);font-size:13px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--bone);margin:0 0 4px;font-weight:600}
+footer.site-foot .foot-orgs .orgs-note{font-size:12px;color:var(--bone-dim);margin:0 0 14px;font-style:italic}
+footer.site-foot .foot-orgs ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;text-align:left}
+footer.site-foot .foot-orgs li{border:1px solid var(--line);border-radius:5px;padding:9px 12px;background:var(--ink-2);display:flex;flex-direction:column;gap:2px}
+footer.site-foot .foot-orgs li a,footer.site-foot .foot-orgs .org-nolink{font-family:var(--display);font-size:13px;color:var(--bone);letter-spacing:.03em}
+footer.site-foot .foot-orgs li a:hover{color:var(--flame)}
+footer.site-foot .foot-orgs .org-sub{font-size:11.5px;color:var(--bone-dim)}
+footer.site-foot .foot-orgs .org-loc{font-family:var(--data, ui-monospace, Menlo, Consolas, monospace);font-size:10.5px;color:var(--flame);letter-spacing:.04em;text-transform:uppercase}
+footer.site-foot .foot-orgs .org-pend{font-size:10.5px;color:var(--bone-dim);font-style:italic}
+@media(max-width:560px){footer.site-foot .foot-orgs ul{grid-template-columns:1fr 1fr}footer.site-foot .foot-orgs li{padding:8px 9px}}
+@media(max-width:380px){footer.site-foot .foot-orgs ul{grid-template-columns:1fr}}
+footer.site-foot p{margin:0}
+footer.site-foot a{text-decoration:none}
+footer.site-foot{clear:both}
 </style>
 </head>
 <body>
@@ -303,12 +346,12 @@ h3.sec{
     </a>
     <ul class="nav-menu" id="navMenu">
       <li><a href="index.html" class="nav-link">Home</a></li>
-      <li><a href="gods.html" class="nav-link active">The Gods</a></li>
+      <li><a href="gods.html" class="nav-link active" aria-current="page">The Gods</a></li>
       <li><a href="Calendar-Fasti.html" class="nav-link">Sacred Calendar</a></li>
-      <li><a href="festivals.html" class="nav-link">Festivals &amp; Rites</a></li>
       <li><a href="about.html" class="nav-link">About &amp; Doctrine</a></li>
       <li><a href="ritus.html" class="nav-link">Ritus</a></li>
-      <li><a href="Follower.html" class="nav-link">Become a Cultor</a></li>
+      <li><a href="library.html" class="nav-link">Library</a></li>
+      <li><a href="Follower.html" class="nav-link">Become a Follower</a></li>
     </ul>
     <div class="nav-actions">
       <button class="icon-btn" id="themeBtn" title="Switch Theme" aria-label="Switch Theme">&#9681;</button>
@@ -346,17 +389,48 @@ h3.sec{
 </div>
 
 <!-- Footer -->
-<footer>
-  
+<footer class="site-foot">
+  <!-- Social accounts: all named VirtuousPathToElysium. Links to be validated by the site owner.
+       Note: X/Twitter handles are limited to 15 characters, so that handle must be shortened. -->
+  <ul class="foot-social" aria-label="Follow us">
+      <li><a href="https://www.reddit.com/r/VirtuousPathToElysium/" target="_blank" rel="noopener noreferrer" aria-label="Reddit (opens in a new tab)" title="Reddit"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0zm5.01 4.744c.688 0 1.25.561 1.25 1.249a1.25 1.25 0 0 1-2.498.056l-2.597-.547-.8 3.747c1.824.07 3.48.632 4.674 1.488.308-.309.73-.491 1.207-.491.968 0 1.754.786 1.754 1.754 0 .716-.435 1.333-1.01 1.614a3.111 3.111 0 0 1 .042.52c0 2.694-3.13 4.87-7.004 4.87-3.874 0-7.004-2.176-7.004-4.87 0-.183.015-.366.043-.534A1.748 1.748 0 0 1 4.028 12c0-.968.786-1.754 1.754-1.754.463 0 .898.196 1.207.49 1.207-.883 2.878-1.43 4.744-1.487l.885-4.182a.342.342 0 0 1 .14-.197.35.35 0 0 1 .238-.042l2.906.617a1.214 1.214 0 0 1 1.108-.701zM9.25 12C8.561 12 8 12.562 8 13.25c0 .687.561 1.248 1.25 1.248.687 0 1.248-.561 1.248-1.249 0-.688-.561-1.249-1.249-1.249zm5.5 0c-.687 0-1.248.561-1.248 1.25 0 .687.561 1.248 1.249 1.248.688 0 1.249-.561 1.249-1.249 0-.687-.562-1.249-1.25-1.249zm-5.466 3.99a.327.327 0 0 0-.231.094.33.33 0 0 0 0 .463c.842.842 2.484.913 2.961.913.477 0 2.105-.056 2.961-.913a.361.361 0 0 0 .029-.463.33.33 0 0 0-.464 0c-.547.533-1.684.73-2.512.73-.828 0-1.979-.196-2.512-.73a.326.326 0 0 0-.232-.095z"/></svg></a></li>
+      <li><a href="https://www.instagram.com/virtuouspathtoelysium/" target="_blank" rel="noopener noreferrer" aria-label="Instagram (opens in a new tab)" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.4"/><circle cx="17.6" cy="6.4" r="1.15" fill="currentColor" stroke="none"/></svg></a></li>
+      <li><a href="https://www.facebook.com/VirtuousPathToElysium" target="_blank" rel="noopener noreferrer" aria-label="Facebook (opens in a new tab)" title="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 0C5.373 0 0 5.373 0 12c0 5.99 4.388 10.954 10.125 11.854V15.47H7.078V12h3.047V9.356c0-3.007 1.792-4.668 4.533-4.668 1.312 0 2.686.234 2.686.234v2.953H15.83c-1.491 0-1.956.925-1.956 1.874V12h3.328l-.532 3.47h-2.796v8.385C19.612 22.954 24 17.99 24 12c0-6.627-5.373-12-12-12z"/></svg></a></li>
+      <li><a href="https://twitter.com/VirtuousPathToElysium" target="_blank" rel="noopener noreferrer" aria-label="Twitter (opens in a new tab)" title="Twitter"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/></svg></a></li>
+      <li><a href="https://x.com/VirtuousPathToElysium" target="_blank" rel="noopener noreferrer" aria-label="X (opens in a new tab)" title="X"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg></a></li>
+      <li><a href="https://www.tiktok.com/@virtuouspathtoelysium" target="_blank" rel="noopener noreferrer" aria-label="TikTok (opens in a new tab)" title="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></a></li>
+      <li><a href="https://www.youtube.com/@VirtuousPathToElysium" target="_blank" rel="noopener noreferrer" aria-label="YouTube (opens in a new tab)" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a></li>
+  </ul>
+
   <ul class="foot-links">
     <li><a href="index.html">Home</a></li>
     <li><a href="gods.html">The Gods</a></li>
     <li><a href="Calendar-Fasti.html">Sacred Fasti</a></li>
-    <li><a href="festivals.html">Festivals &amp; Rites</a></li>
+    <li><a href="festivals.html">Festivals</a></li>
     <li><a href="about.html">About &amp; Doctrine</a></li>
     <li><a href="ritus.html">Ritus</a></li>
+    <li><a href="library.html">Library</a></li>
+    <li><a href="Follower.html">Become a Follower</a></li>
   </ul>
-  <p>&copy; 2026 The Virtuous Path to Elysium &bull; Cultus Deorum Romanorum & Hellenic Traditions</p>
+
+  <section class="foot-orgs" aria-labelledby="orgsHead">
+    <h2 id="orgsHead">Other Organizations</h2>
+    <p class="orgs-note">Fellow communities reviving the religions of Greece and Rome. Listing is not endorsement; each speaks for itself.</p>
+    <ul>
+      <li><a href="https://www.ysee.gr/" target="_blank" rel="noopener noreferrer">YSEE</a><span class="org-sub">Supreme Council of Ethnic Hellenes</span><span class="org-loc">Greece</span></li>
+      <li><a href="https://tradizioneromana.org/" target="_blank" rel="noopener noreferrer">Pietas</a><span class="org-sub">Comunit&agrave; Gentile</span><span class="org-loc">Rome, Italy</span></li>
+      <li><a href="https://www.labrys.gr/" target="_blank" rel="noopener noreferrer">Labrys</a><span class="org-sub">Religious Community &middot; split from YSEE</span><span class="org-loc">Athens, Greece</span></li>
+      <li><a href="https://templvm.org/" target="_blank" rel="noopener noreferrer">Templvm</a><span class="org-sub">Temple of Iuppiter Perunus</span><span class="org-loc">Poltava, Ukraine</span></li>
+      <li><a href="https://www.hellenion.org/" target="_blank" rel="noopener noreferrer">Hellenion</a><span class="org-sub">Hellenic polytheist church</span><span class="org-loc">USA</span></li>
+      <li><a href="https://www.novaroma.org/" target="_blank" rel="noopener noreferrer">Nova Roma</a><span class="org-sub">International; incorporated in Maine</span><span class="org-loc">USA</span></li>
+      <li><a href="https://www.elaion.org/" target="_blank" rel="noopener noreferrer">Elaion</a><span class="org-sub">Hellenic polytheist organization</span><span class="org-loc">USA</span></li>
+      <li><span class="org-nolink">Reconstrucionismo Hel&ecirc;nico no Brasil</span><span class="org-sub">RHB</span><span class="org-loc">Brazil</span><span class="org-pend">website to be confirmed</span></li>
+      <li><a href="https://www.saturniatellus.com/" target="_blank" rel="noopener noreferrer">Movimento Tradizionale Romano</a><span class="org-sub">Saturnia Tellus</span><span class="org-loc">Italy</span></li>
+      <li><span class="org-nolink">Communitas Populi Romani</span><span class="org-sub">Founded 2013</span><span class="org-loc">Rome, Italy</span><span class="org-pend">website to be confirmed</span></li>
+    </ul>
+  </section>
+
+  <p>&copy; 2026 The Virtuous Path to Elysium &bull; Cultus Deorum Romanorum &amp; Hellenic Traditions</p>
 </footer>
 
 <script id="data" type="application/json">
@@ -483,29 +557,16 @@ h3.sec{
     ],
     "festivals": [
       {
-        "name": "Kalends of every month",
-        "date": "the 1st",
-        "cal": "roman"
-      },
-      {
-        "name": "Kalendae Ianuariae — Ianus; vota for the year",
-        "date": "1 January",
-        "cal": "roman"
-      },
-      {
         "name": "Agonalia of Janus",
-        "date": "9 January",
-        "cal": "roman"
+        "date": "9 January"
       },
       {
-        "name": "Regifugium",
-        "date": "24 February",
-        "cal": "roman"
+        "name": "Kalends of every month",
+        "date": "the 1st"
       },
       {
         "name": "Dedication of the temple of Janus",
-        "date": "17 August",
-        "cal": "roman"
+        "date": "17 August"
       }
     ],
     "offering": "Wine, incense, and a cake of spelt. Cato prescribes the strues, a layered cake. He receives the first portion of any rite before the god the rite is actually for.",
@@ -521,8 +582,7 @@ h3.sec{
         "Ovid, Fasti 1.65-144",
         "Material: the bifrons head on the Republican as"
       ]
-    },
-    "greekNone": "roman"
+    }
   },
   {
     "id": "jupiter",
@@ -678,273 +738,23 @@ h3.sec{
     "festivals": [
       {
         "name": "Ides of every month",
-        "date": "13th or 15th",
-        "cal": "roman"
-      },
-      {
-        "name": "Kalendae Ianuariae — Ianus; vota for the year",
-        "date": "1 January",
-        "cal": "roman"
-      },
-      {
-        "name": "Vediovis",
-        "date": "7 March",
-        "cal": "roman"
-      },
-      {
-        "name": "Anna Perenna; Idus Martiae",
-        "date": "15 March",
-        "cal": "roman"
+        "date": "13th or 15th"
       },
       {
         "name": "Vinalia Priora",
-        "date": "23 April",
-        "cal": "roman"
-      },
-      {
-        "name": "Feriae Latinae",
-        "date": "movable, announced by the consuls, usually in spring",
-        "cal": "roman"
-      },
-      {
-        "name": "Mercuralia; Idus Maiae",
-        "date": "15 May",
-        "cal": "roman"
-      },
-      {
-        "name": "Quinquatrus minusculae; Idus Iuniae",
-        "date": "13–15 June",
-        "cal": "roman"
-      },
-      {
-        "name": "Lares of the household; Iuppiter Stator",
-        "date": "27 June",
-        "cal": "roman"
-      },
-      {
-        "name": "Poplifugia",
-        "date": "5 July",
-        "cal": "roman"
-      },
-      {
-        "name": "Vinalia Rustica",
-        "date": "19 August",
-        "cal": "roman"
+        "date": "23 April"
       },
       {
         "name": "Ludi Romani",
-        "date": "5-19 September",
-        "cal": "roman"
+        "date": "5-19 September"
+      },
+      {
+        "name": "Vinalia Rustica",
+        "date": "19 August"
       },
       {
         "name": "Epulum Iovis",
-        "date": "13 September",
-        "cal": "roman"
-      },
-      {
-        "name": "Meditrinalia — the first tasting of the new wine",
-        "date": "11 October",
-        "cal": "roman"
-      },
-      {
-        "name": "October Horse; Idus Octobres",
-        "date": "15 October",
-        "cal": "roman"
-      },
-      {
-        "name": "Ludi Capitolini",
-        "date": "15 October",
-        "cal": "roman"
-      },
-      {
-        "name": "Ludi Plebeii",
-        "date": "4–17 November",
-        "cal": "roman"
-      },
-      {
-        "name": "Tellus and Ceres; Idus Decembres",
-        "date": "13 December",
-        "cal": "roman"
-      },
-      {
-        "name": "Apatouria",
-        "date": "Pyanopsion (day not attested)",
-        "cal": "greek",
-        "city": "Athenian (Attic)"
-      },
-      {
-        "name": "Maimakteria",
-        "date": "Maimakterion (day not attested)",
-        "cal": "greek",
-        "city": "Athenian (Attic)"
-      },
-      {
-        "name": "Pompaia",
-        "date": "Maimakterion (day not attested)",
-        "cal": "greek",
-        "city": "Athenian (Attic)"
-      },
-      {
-        "name": "Theogamia — the marriage of Zeus and Hera",
-        "date": "Gamelion 27",
-        "cal": "greek",
-        "city": "Athenian (Attic)"
-      },
-      {
-        "name": "Diasia",
-        "date": "Anthesterion 23",
-        "cal": "greek",
-        "city": "Athenian (Attic)"
-      },
-      {
-        "name": "Pandia",
-        "date": "Elaphebolion 17",
-        "cal": "greek",
-        "city": "Athenian (Attic)"
-      },
-      {
-        "name": "Olympieia",
-        "date": "Mounichion 19",
-        "cal": "greek",
-        "city": "Athenian (Attic)"
-      },
-      {
-        "name": "Dipolieia / Bouphonia",
-        "date": "Skirophorion 14",
-        "cal": "greek",
-        "city": "Athenian (Attic)"
-      },
-      {
-        "name": "Diisoteria",
-        "date": "Skirophorion 30",
-        "cal": "greek",
-        "city": "Athenian (Attic)"
-      },
-      {
-        "name": "Apatouria",
-        "date": "Apatourion (day not attested)",
-        "cal": "greek",
-        "city": "Delian"
-      },
-      {
-        "name": "Apatouria",
-        "date": "Apatourion (day not attested)",
-        "cal": "greek",
-        "city": "Ionian (Milesian)"
-      },
-      {
-        "name": "Zeus Polieus — selection of the bull",
-        "date": "Panamos 27",
-        "cal": "greek",
-        "city": "Coan (Kos)"
-      },
-      {
-        "name": "Zeus Polieus & Hera Argeia — grand sacrifice",
-        "date": "Panamos 28",
-        "cal": "greek",
-        "city": "Coan (Kos)"
-      },
-      {
-        "name": "Poitropia — averting rites",
-        "date": "Poitropios (day not attested)",
-        "cal": "greek",
-        "city": "Delphic"
-      },
-      {
-        "name": "Olympia at Dion",
-        "date": "Dios (day not attested)",
-        "cal": "greek",
-        "city": "Macedonian"
-      },
-      {
-        "name": "Hetairideia",
-        "date": "Dios (day not attested)",
-        "cal": "greek",
-        "city": "Macedonian"
-      },
-      {
-        "name": "Boukatia",
-        "date": "Boukatios (day not attested)",
-        "cal": "greek",
-        "city": "Boeotian"
-      },
-      {
-        "name": "Homoloia",
-        "date": "Homoloios (day not attested)",
-        "cal": "greek",
-        "city": "Boeotian"
-      },
-      {
-        "name": "Basileia at Lebadeia",
-        "date": "Theilouthios (day not attested)",
-        "cal": "greek",
-        "city": "Boeotian"
-      },
-      {
-        "name": "Little Daidala at Plataia",
-        "date": "Panamos (day not attested)",
-        "cal": "greek",
-        "city": "Boeotian"
-      },
-      {
-        "name": "Great Daidala at Plataia",
-        "date": "Panamos (day not attested)",
-        "cal": "greek",
-        "city": "Boeotian"
-      },
-      {
-        "name": "Zeus Machaneus",
-        "date": "Machaneus (day not attested)",
-        "cal": "greek",
-        "city": "Corinthian"
-      },
-      {
-        "name": "Nemea",
-        "date": "Agyieios (day not attested)",
-        "cal": "greek",
-        "city": "Argive"
-      },
-      {
-        "name": "Olympia",
-        "date": "Parthenios (day not attested)",
-        "cal": "greek",
-        "city": "Elean"
-      },
-      {
-        "name": "Hekatomb at the altar of Zeus",
-        "date": "Parthenios (day not attested)",
-        "cal": "greek",
-        "city": "Elean"
-      },
-      {
-        "name": "Welchania",
-        "date": "Welchanios (day not attested)",
-        "cal": "greek",
-        "city": "Cretan"
-      },
-      {
-        "name": "Itonia",
-        "date": "Itonios (day not attested)",
-        "cal": "greek",
-        "city": "Thessalian"
-      },
-      {
-        "name": "Peloria",
-        "date": "Themistios (day not attested)",
-        "cal": "greek",
-        "city": "Thessalian"
-      },
-      {
-        "name": "Eleutheria at Larisa",
-        "date": "Phyllikos (day not attested)",
-        "cal": "greek",
-        "city": "Thessalian"
-      },
-      {
-        "name": "Soteria at Delphi",
-        "date": "Euthyaios (day not attested)",
-        "cal": "greek",
-        "city": "Aetolian"
+        "date": "13 September"
       }
     ],
     "offering": "Wine above all, and spelt cake. The Ides belong to him.",
@@ -962,8 +772,7 @@ h3.sec{
         "Pliny, NH 33.111 and 35.157 (the red-painted face of the Capitoline image)"
       ]
     },
-    "greek": "Zeus",
-    "greekNone": false
+    "greek": "Zeus"
   },
   {
     "id": "juno",
@@ -1078,85 +887,19 @@ h3.sec{
     "festivals": [
       {
         "name": "Kalends of every month",
-        "date": "the 1st",
-        "cal": "roman"
-      },
-      {
-        "name": "Kalendae Ianuariae — Ianus; vota for the year",
-        "date": "1 January",
-        "cal": "roman"
+        "date": "the 1st"
       },
       {
         "name": "Matronalia",
-        "date": "1 March",
-        "cal": "roman"
+        "date": "1 March"
       },
       {
         "name": "Nonae Caprotinae",
-        "date": "7 July",
-        "cal": "roman"
+        "date": "7 July"
       },
       {
         "name": "Juno Regina, temple day",
-        "date": "1 September",
-        "cal": "roman"
-      },
-      {
-        "name": "Ludi Romani",
-        "date": "5–19 September",
-        "cal": "roman"
-      },
-      {
-        "name": "Epulum Iovis; Idus Septembres",
-        "date": "13 September",
-        "cal": "roman"
-      },
-      {
-        "name": "Fides Publica; Tigillum Sororium",
-        "date": "1 October",
-        "cal": "roman"
-      },
-      {
-        "name": "Theogamia — the marriage of Zeus and Hera",
-        "date": "Gamelion 27",
-        "cal": "greek",
-        "city": "Athenian (Attic)"
-      },
-      {
-        "name": "Zeus Polieus & Hera Argeia — grand sacrifice",
-        "date": "Panamos 28",
-        "cal": "greek",
-        "city": "Coan (Kos)"
-      },
-      {
-        "name": "Little Daidala at Plataia",
-        "date": "Panamos (day not attested)",
-        "cal": "greek",
-        "city": "Boeotian"
-      },
-      {
-        "name": "Great Daidala at Plataia",
-        "date": "Panamos (day not attested)",
-        "cal": "greek",
-        "city": "Boeotian"
-      },
-      {
-        "name": "Hybristika",
-        "date": "Arneios (day not attested)",
-        "cal": "greek",
-        "city": "Argive"
-      },
-      {
-        "name": "Heraia / Hekatombaia",
-        "date": "Teleos (day not attested)",
-        "cal": "greek",
-        "city": "Argive"
-      },
-      {
-        "name": "Heraia at Olympia (the Heraean Games)",
-        "date": "Alpheios (day not attested)",
-        "cal": "greek",
-        "city": "Elean"
+        "date": "1 September"
       }
     ],
     "offering": "Wine, incense, flowers, cakes. The Kalends are hers.",
@@ -1176,8 +919,7 @@ h3.sec{
         "Homer, Iliad 1.55 and passim (λευκώλενος, white-armed)"
       ]
     },
-    "greek": "Hera",
-    "greekNone": false
+    "greek": "Hera"
   },
   {
     "id": "apollo",
@@ -1343,253 +1085,12 @@ h3.sec{
     ],
     "festivals": [
       {
-        "name": "Ludi Saeculares",
-        "date": "1–3 June (once in 110 years)",
-        "cal": "roman"
-      },
-      {
         "name": "Ludi Apollinares",
-        "date": "6-13 July",
-        "cal": "roman"
+        "date": "6-13 July"
       },
       {
         "name": "Temple of Apollo Palatinus",
-        "date": "9 October",
-        "cal": "roman"
-      },
-      {
-        "name": "Metageitnia",
-        "date": "Metageitnion (day not attested)",
-        "cal": "greek",
-        "city": "Athenian (Attic)"
-      },
-      {
-        "name": "Boedromia",
-        "date": "Boedromion 7",
-        "cal": "greek",
-        "city": "Athenian (Attic)"
-      },
-      {
-        "name": "Proerosia",
-        "date": "Pyanopsion 5",
-        "cal": "greek",
-        "city": "Athenian (Attic)"
-      },
-      {
-        "name": "Pyanopsia; Oschophoria",
-        "date": "Pyanopsion 7",
-        "cal": "greek",
-        "city": "Athenian (Attic)"
-      },
-      {
-        "name": "Delphinia",
-        "date": "Mounichion 6",
-        "cal": "greek",
-        "city": "Athenian (Attic)"
-      },
-      {
-        "name": "Thargelia — the offering",
-        "date": "Thargelion 7",
-        "cal": "greek",
-        "city": "Athenian (Attic)"
-      },
-      {
-        "name": "Apollonia — the lesser Delia",
-        "date": "Hieros (day not attested)",
-        "cal": "greek",
-        "city": "Delian"
-      },
-      {
-        "name": "Galaxia on Delos",
-        "date": "Galaxion 14",
-        "cal": "greek",
-        "city": "Delian"
-      },
-      {
-        "name": "Delia (Great Delian Panegyris)",
-        "date": "Thargelion 15–16",
-        "cal": "greek",
-        "city": "Delian"
-      },
-      {
-        "name": "Apollonia of Bouphonion",
-        "date": "Bouphonion 7",
-        "cal": "greek",
-        "city": "Delian"
-      },
-      {
-        "name": "Procession of the Molpoi to Didyma",
-        "date": "Taureon 1–5",
-        "cal": "greek",
-        "city": "Ionian (Milesian)"
-      },
-      {
-        "name": "Didyma Spring Feast",
-        "date": "Taureon 7",
-        "cal": "greek",
-        "city": "Ionian (Milesian)"
-      },
-      {
-        "name": "Metageitnia at Miletos",
-        "date": "Metageitnion 7",
-        "cal": "greek",
-        "city": "Ionian (Milesian)"
-      },
-      {
-        "name": "Didymeia (Great Games of Didyma)",
-        "date": "Boedromion 7–9",
-        "cal": "greek",
-        "city": "Ionian (Milesian)"
-      },
-      {
-        "name": "Alseia — Apollo of the Sacred Grove",
-        "date": "Alseios 20",
-        "cal": "greek",
-        "city": "Coan (Kos)"
-      },
-      {
-        "name": "Great Asklepieia of Kos",
-        "date": "Badromios 9–10",
-        "cal": "greek",
-        "city": "Coan (Kos)"
-      },
-      {
-        "name": "Apellai — the phratry month opens",
-        "date": "Apellaios (day not attested)",
-        "cal": "greek",
-        "city": "Delphic"
-      },
-      {
-        "name": "Pythia (Pythian Games)",
-        "date": "Boukatios (day not attested)",
-        "cal": "greek",
-        "city": "Delphic"
-      },
-      {
-        "name": "Poitropia — averting rites",
-        "date": "Poitropios (day not attested)",
-        "cal": "greek",
-        "city": "Delphic"
-      },
-      {
-        "name": "Theophania — the god shows himself",
-        "date": "Bysios (day not attested)",
-        "cal": "greek",
-        "city": "Delphic"
-      },
-      {
-        "name": "Theoxenia — the gods are hosted at table",
-        "date": "Theoxenios (day not attested)",
-        "cal": "greek",
-        "city": "Delphic"
-      },
-      {
-        "name": "Septeria; Herois; Charila",
-        "date": "Ilaios (day not attested)",
-        "cal": "greek",
-        "city": "Delphic"
-      },
-      {
-        "name": "Ptoia",
-        "date": "Hippodromios (day not attested)",
-        "cal": "greek",
-        "city": "Boeotian"
-      },
-      {
-        "name": "Daphnephoria at Thebes",
-        "date": "Hippodromios (day not attested)",
-        "cal": "greek",
-        "city": "Boeotian"
-      },
-      {
-        "name": "Apellai",
-        "date": "Apellaios (day not attested)",
-        "cal": "greek",
-        "city": "Laconian (Spartan)"
-      },
-      {
-        "name": "Hyakinthia at Amyklai",
-        "date": "Hyakinthios (day not attested)",
-        "cal": "greek",
-        "city": "Laconian (Spartan)"
-      },
-      {
-        "name": "Gymnopaidiai",
-        "date": "Hekatombeus (day not attested)",
-        "cal": "greek",
-        "city": "Laconian (Spartan)"
-      },
-      {
-        "name": "Karneia",
-        "date": "Karneios (day not attested)",
-        "cal": "greek",
-        "city": "Laconian (Spartan)"
-      },
-      {
-        "name": "Karneia at Argos",
-        "date": "Karneios (day not attested)",
-        "cal": "greek",
-        "city": "Argive"
-      },
-      {
-        "name": "Karneia",
-        "date": "Karneios (day not attested)",
-        "cal": "greek",
-        "city": "Epidaurian"
-      },
-      {
-        "name": "Asklepieia",
-        "date": "Posidaios (day not attested)",
-        "cal": "greek",
-        "city": "Epidaurian"
-      },
-      {
-        "name": "Karneia",
-        "date": "Karneios (day not attested)",
-        "cal": "greek",
-        "city": "Rhodian"
-      },
-      {
-        "name": "Dalia — Apollo of Delos",
-        "date": "Dalios (day not attested)",
-        "cal": "greek",
-        "city": "Rhodian"
-      },
-      {
-        "name": "Sminthia",
-        "date": "Sminthios (day not attested)",
-        "cal": "greek",
-        "city": "Rhodian"
-      },
-      {
-        "name": "Hyakinthia",
-        "date": "Hyakinthios (day not attested)",
-        "cal": "greek",
-        "city": "Rhodian"
-      },
-      {
-        "name": "Soteria at Delphi",
-        "date": "Euthyaios (day not attested)",
-        "cal": "greek",
-        "city": "Aetolian"
-      },
-      {
-        "name": "Panaitolika",
-        "date": "Dadaphorios (day not attested)",
-        "cal": "greek",
-        "city": "Aetolian"
-      },
-      {
-        "name": "Thermika",
-        "date": "Thermios (day not attested)",
-        "cal": "greek",
-        "city": "Aetolian"
-      },
-      {
-        "name": "Karneia",
-        "date": "Karneios (day not attested)",
-        "cal": "greek",
-        "city": "Sicilian Greek (Doric)"
+        "date": "9 October"
       }
     ],
     "offering": "Laurel, incense, wine, cakes, the first-fruits of the year. Music is itself an offering to him.",
@@ -1610,8 +1111,7 @@ h3.sec{
         "Homeric Hymn 3, to Apollo, 134 and 182-206"
       ]
     },
-    "greek": "Apollon",
-    "greekNone": false
+    "greek": "Apollon"
   },
   {
     "id": "mithras",
@@ -1684,8 +1184,7 @@ h3.sec{
     "festivals": [
       {
         "name": "Dies Natalis Solis Invicti",
-        "date": "25 December (of Sol; the link to Mithras is inferred, not attested)",
-        "cal": "roman"
+        "date": "25 December (of Sol; the link to Mithras is inferred, not attested)"
       }
     ],
     "offering": "Wine, bread, incense, light. The cult meal of bread and wine is depicted on reliefs.",
@@ -1701,8 +1200,7 @@ h3.sec{
         "Material: the tauroctony reliefs, several hundred surviving"
       ]
     },
-    "greek": "Mithras",
-    "greekNone": "named"
+    "greek": "Mithras"
   },
   {
     "id": "diana",
@@ -1830,145 +1328,12 @@ h3.sec{
     ],
     "festivals": [
       {
-        "name": "Ludi Saeculares",
-        "date": "1–3 June (once in 110 years)",
-        "cal": "roman"
-      },
-      {
         "name": "Nemoralia, Diana on the Aventine",
-        "date": "13 August",
-        "cal": "roman"
+        "date": "13 August"
       },
       {
         "name": "Temple of Diana Nemorensis",
-        "date": "13 August",
-        "cal": "roman"
-      },
-      {
-        "name": "Charisteria — Artemis Agrotera",
-        "date": "Boedromion 6",
-        "cal": "greek",
-        "city": "Athenian (Attic)"
-      },
-      {
-        "name": "Elaphebolia",
-        "date": "Elaphebolion 6",
-        "cal": "greek",
-        "city": "Athenian (Attic)"
-      },
-      {
-        "name": "Brauronia",
-        "date": "Mounichion (day not attested)",
-        "cal": "greek",
-        "city": "Athenian (Attic)"
-      },
-      {
-        "name": "Delphinia",
-        "date": "Mounichion 6",
-        "cal": "greek",
-        "city": "Athenian (Attic)"
-      },
-      {
-        "name": "Mounichia",
-        "date": "Mounichion 16",
-        "cal": "greek",
-        "city": "Athenian (Attic)"
-      },
-      {
-        "name": "Thargelia — the purification",
-        "date": "Thargelion 6",
-        "cal": "greek",
-        "city": "Athenian (Attic)"
-      },
-      {
-        "name": "Thargelia — the offering",
-        "date": "Thargelion 7",
-        "cal": "greek",
-        "city": "Athenian (Attic)"
-      },
-      {
-        "name": "Bendideia",
-        "date": "Thargelion 19",
-        "cal": "greek",
-        "city": "Athenian (Attic)"
-      },
-      {
-        "name": "Apollonia — the lesser Delia",
-        "date": "Hieros (day not attested)",
-        "cal": "greek",
-        "city": "Delian"
-      },
-      {
-        "name": "Britomartia",
-        "date": "Artemision (day not attested)",
-        "cal": "greek",
-        "city": "Delian"
-      },
-      {
-        "name": "Artemisia on Delos",
-        "date": "Artemision 6",
-        "cal": "greek",
-        "city": "Delian"
-      },
-      {
-        "name": "Birthday of Artemis (Delos)",
-        "date": "Thargelion 6",
-        "cal": "greek",
-        "city": "Delian"
-      },
-      {
-        "name": "Delia (Great Delian Panegyris)",
-        "date": "Thargelion 15–16",
-        "cal": "greek",
-        "city": "Delian"
-      },
-      {
-        "name": "Didymeia (Great Games of Didyma)",
-        "date": "Boedromion 7–9",
-        "cal": "greek",
-        "city": "Ionian (Milesian)"
-      },
-      {
-        "name": "Artemis Orthia — the endurance of the boys",
-        "date": "Artemisios (day not attested)",
-        "cal": "greek",
-        "city": "Laconian (Spartan)"
-      },
-      {
-        "name": "Tithenidia",
-        "date": "Artemisios (day not attested)",
-        "cal": "greek",
-        "city": "Laconian (Spartan)"
-      },
-      {
-        "name": "Gymnopaidiai",
-        "date": "Hekatombeus (day not attested)",
-        "cal": "greek",
-        "city": "Laconian (Spartan)"
-      },
-      {
-        "name": "Eukleia",
-        "date": "Eukleios (day not attested)",
-        "cal": "greek",
-        "city": "Corinthian"
-      },
-      {
-        "name": "Laphria",
-        "date": "Laphraios (day not attested)",
-        "cal": "greek",
-        "city": "Aetolian"
-      },
-      {
-        "name": "Artemisia at Syracuse",
-        "date": "Artamitios (day not attested)",
-        "cal": "greek",
-        "city": "Sicilian Greek (Doric)"
-      },
-      {
-        "name": "Artemis of Amphissa",
-        "date": "Tenth month (day not attested)",
-        "cal": "greek",
-        "city": "Locrian — Ozolian (ordinal)"
+        "date": "13 August"
       }
     ],
     "offering": "Torches, flowers, first-fruits, wine, cakes. Women brought torches to Nemi and hung inscribed tablets there.",
@@ -1986,203 +1351,7 @@ h3.sec{
         "Homeric Hymn 27, to Artemis"
       ]
     },
-    "greek": "Artemis",
-    "greekNone": false
-  },
-  {
-    "id": "hekate",
-    "name": "Hecate",
-    "also": "Hekate (Greek); Trivia",
-    "category": "god",
-    "evidence": "strong",
-    "tags": [
-      "hecate",
-      "trivia",
-      "enodia",
-      "epipyrgidia"
-    ],
-    "domains": [
-      "crossroads and doorways",
-      "the threshold and the crossing of it",
-      "the dead",
-      "the night",
-      "the nurse of the young",
-      "success in court, assembly, games and at sea"
-    ],
-    "body": {
-      "text": "The earliest sources give her no body at all. Hesiod praises her at greater length than any other god in the Theogony and never says what she looks like. The Homeric Hymn to Demeter gives her one attribute and no face: she hears Persephone's cry from her cave, and comes to Demeter with a light in her hands. The first images are single figures, a standing woman with a torch in each hand. Pausanias says Alkamenes was the first to make three of her joined to one another, the figure the Athenians called Epipyrgidia, on the tower beside the temple of Wingless Victory; on Aigina, by contrast, her image was the work of Myron and had one face and one body. After Alkamenes the triple form becomes the usual one, and small three-bodied pillars stood at road crossings and in front of house doors throughout Attica. Dogs attend her.",
-      "sources": [
-        "Hesiod, Theogony 411-452 (the longest passage of praise in the poem, with no description of her person)",
-        "Homeric Hymn 2, to Demeter, 24-25 and 51-61 (the cave, and the light in her hands)",
-        "Pausanias 2.30.2 (the single-bodied image by Myron on Aigina; Alkamenes the first to join three)",
-        "Pausanias 2.22.7 (the temple at Argos: a stone Hekate by Skopas, bronzes by Polykleitos and Naukydes)",
-        "Aristophanes, Wasps 800-804 (a shrine of hers before every door)",
-        "Material: the Attic hekataia, three figures set round a central pillar; the frieze of the temple at Lagina in Caria, now in Istanbul"
-      ]
-    },
-    "attributes": [
-      "two torches",
-      "the dog",
-      "the three-way crossing",
-      "the triple body (the hekataion)",
-      "the key, in the material of the Roman period"
-    ],
-    "epithets": [
-      {
-        "name": "Kourotrophos",
-        "meaning": "Nurse of the young",
-        "use": "Hesiod closes his praise of her with it: Zeus made her nurse of all who see the light of dawn after her. At Erchia in Attica, Kourotrophos received a piglet inside Hekate's own precinct.",
-        "source": "Hesiod, Theogony 450-452; sacrificial calendar of Erchia (SEG 21.541), Metageitnion 16"
-      },
-      {
-        "name": "Phosphoros",
-        "meaning": "Torch-bearing",
-        "use": "Of the torches, and the form of address used when asking her at night for a sign that will not frighten.",
-        "source": "Euripides, Helen 569"
-      },
-      {
-        "name": "Enodia",
-        "meaning": "In the road",
-        "use": "The goddess met in the road itself. At Kolophon a black bitch-puppy was killed for her, at night. Note the limit of the evidence: Pausanias calls her only the Wayside Goddess in that sentence and does not use the name Hekate.",
-        "source": "Pausanias 3.14.9"
-      },
-      {
-        "name": "Deipnon",
-        "meaning": "The supper; the monthly meal set out for her",
-        "use": "The one observance of hers that every Athenian household kept. A meal was put out at her shrine by the door, or at the three-way crossing, and was not eaten by the household. Aristophanes treats it as a thing everybody knows, and jokes that the poor cleared it away before it was served. What he does not give is the day: he says only that the rich send it to her every month. The placing of it on the last day of the month, the hene kai nea, when the old month is spent and the Noumenia follows at the next sunset, rests on the proverb that the thirtieth is honoured in Hades because of Hekate, preserved by the paroemiographers, and on the scholia to the passage. That is later evidence than Aristophanes, and it is worth knowing which part of the practice is which.",
-        "source": "Aristophanes, Plutus 594-597 (the rite, no day); Plutarch, Solon 25.3 and Diogenes Laertius 1.58 (the hene kai nea as the month's last day); the day of the Deipnon itself from the paroemiographers and the scholia"
-      },
-      {
-        "name": "Hekate before the gates",
-        "meaning": "The phrase used in the inscription, rather than a title",
-        "use": "The Hekate standing outside the city gate at Miletos. The Molpoi halted there on the road to Didyma, set a wreathed stone beside her, poured unmixed wine, and sang the first paean of the procession there.",
-        "source": "Regulations of the Molpoi, Miletos, lines 25-29 (CGRN 201)"
-      },
-      {
-        "name": "Epipyrgidia",
-        "meaning": "On the tower",
-        "use": "The three-bodied image on the Acropolis bastion beside the temple of Wingless Victory. Pausanias says it was the first of its kind.",
-        "source": "Pausanias 2.30.2"
-      },
-      {
-        "name": "Trimorphos",
-        "meaning": "Three-formed",
-        "use": "Of the triple image, once it had become the standard one.",
-        "source": "Lycophron, Alexandra 1174"
-      },
-      {
-        "name": "Brimo",
-        "meaning": "The angry one",
-        "use": "A cult name she shares with other goddesses of the world below, used in the mystery context rather than in ordinary prayer.",
-        "source": "Lycophron, Alexandra 1174"
-      },
-      {
-        "name": "Zerynthia",
-        "meaning": "Of Zerynthos",
-        "use": "The Samothracian cave of her rites, where dogs were killed for her.",
-        "source": "Lycophron, Alexandra 77 and 1174"
-      },
-      {
-        "name": "Trivia",
-        "meaning": "Of the three ways",
-        "use": "The Latin title, and the name under which the Roman state knew her cult in Caria. Latin poets apply Trivia both to Diana and to Hecate, and Vergil sets the two in a single line without resolving them, so the title identifies the place rather than the goddess.",
-        "source": "Vergil, Aeneid 4.511; Tacitus, Annals 3.62"
-      }
-    ],
-    "prayers": [
-      {
-        "title": "Hesiod on her share of the world",
-        "source": "Hesiod, Theogony 411-415",
-        "tier": "D",
-        "lang": "gr",
-        "original": "ἢ δʼ ὑποκυσαμένη Ἑκάτην τέκε, τὴν περὶ πάντων / Ζεὺς Κρονίδης τίμησε· πόρεν δέ οἱ ἀγλαὰ δῶρα, / μοῖραν ἔχειν γαίης τε καὶ ἀτρυγέτοιο θαλάσσης. / ἣ δὲ καὶ ἀστερόεντος ἀπʼ οὐρανοῦ ἔμμορε τιμῆς / ἀθανάτοις τε θεοῖσι τετιμένη ἐστὶ μάλιστα.",
-        "english": "And she conceived and bore Hekate, whom Zeus the son of Kronos honoured above all. He gave her shining gifts: to hold a share of the earth and of the barren sea. She has her portion of honour from the starry heaven as well, and is honoured most of all by the immortal gods.",
-        "note": "This is the ground of every later claim made for her. Hesiod gives her a share in all three parts of the world and says Zeus took nothing from her when he overthrew the Titans. Nothing in the passage is fearful, and nothing in it is nocturnal."
-      },
-      {
-        "title": "Hesiod on the nurse of the young",
-        "source": "Hesiod, Theogony 450-452",
-        "tier": "D",
-        "lang": "gr",
-        "original": "θῆκε δέ μιν Κρονίδης κουροτρόφον, οἳ μετʼ ἐκείνην / ὀφθαλμοῖσιν ἴδοντο φάος πολυδερκέος Ἠοῦς. / οὕτως ἐξ ἀρχῆς κουροτρόφος, αἱ δέ τε τιμαί.",
-        "english": "And the son of Kronos made her nurse of the young, of all who after her saw with their eyes the light of Dawn who sees far. So she has been nurse of the young from the beginning, and these are her honours.",
-        "note": "The last line of the passage. A goddess of childhood is not what most people expect from her, and it is the best-attested thing about her in the oldest source we have."
-      },
-      {
-        "title": "Direct address, for a sign at night",
-        "source": "Euripides, Helen 569",
-        "tier": "D",
-        "lang": "gr",
-        "original": "ὦ φωσφόρʼ Ἑκάτη, πέμπε φάσματʼ εὐμενῆ.",
-        "english": "O torch-bearing Hekate, send appearances that are kindly.",
-        "note": "The shortest surviving address to her, and the most usable. Helen says it when she takes Menelaos for a phantom. It asks not that the night show nothing but that what it shows be well-meaning."
-      },
-      {
-        "title": "Medea's oath by the Hekate of her own hearth",
-        "source": "Euripides, Medea 396-398",
-        "tier": "D",
-        "lang": "gr",
-        "original": "οὐ γὰρ μὰ τὴν δέσποιναν ἣν ἐγὼ σέβω / μάλιστα πάντων καὶ ξυνεργὸν εἱλόμην, / Ἑκάτην, μυχοῖς ναίουσαν ἑστίας ἐμῆς",
-        "english": "No, by the mistress whom I revere above all others and have chosen as my fellow-worker, Hekate, who dwells in the inmost recess of my hearth.",
-        "note": "Worth reading for where she is placed: not at a crossroads outside, but in the innermost part of the house, at the hearth. This is a household goddess sworn by in a household oath, which is the same Hekate as the shrine at the front door."
-      },
-      {
-        "title": "The halt at Hekate before the gates",
-        "source": "Regulations of the Molpoi, Miletos, lines 25-26 and 28-29 (CGRN 201, c. 200 BCE copying an older text)",
-        "tier": "A",
-        "lang": "gr",
-        "original": "καὶ γυλλοὶ φέρονται δύο, καὶ τίθεται παρʼ Ἑκάτην τὴν πρόσθεν πυλέων ἐστεμμένος καὶ ἀκρήτω κατασπένδετε ... καὶ παιωνίζεται πρῶτον παρʼ Ἑκάτῃ τῇ πρόσθεν πυλέων",
-        "english": "And two gylloi are carried, and one is set beside Hekate before the gates, wreathed, and you pour a libation of unmixed wine over it ... and the paean is sung first beside Hekate before the gates.",
-        "note": "An actual instruction, not a poem: the rule-book of the Molpoi for the procession from Miletos to Didyma. It tells you the three things the rite consisted of at her station — a wreathed stone set down, unmixed wine poured, and the first paean sung there. A later clause adds that her cakes were made differently from Apollo's. This is as close as the record comes to telling a modern worshipper what to actually do at a doorway shrine."
-      }
-    ],
-    "festivals": [
-      {
-        "name": "Artemis Hekate at Erchia — a goat",
-        "date": "Metageitnion 16",
-        "cal": "greek",
-        "city": "Athenian (Attic)"
-      },
-      {
-        "name": "Kourotrophos, in Hekate's precinct at Erchia — a piglet",
-        "date": "Metageitnion 16",
-        "cal": "greek",
-        "city": "Athenian (Attic)"
-      },
-      {
-        "name": "Deipnon — Hekate's Supper, at the door shrine and the crossing",
-        "date": "the last day of the month (hene kai nea); see the note below on the day",
-        "cal": "greek",
-        "city": "Athenian (Attic)"
-      },
-      {
-        "name": "The mystic rites on Aigina",
-        "date": "yearly; month and day not attested",
-        "cal": "greek"
-      },
-      {
-        "name": "The yearly assembly at the sanctuary at Lagina",
-        "date": "yearly; month and day not attested",
-        "cal": "greek"
-      }
-    ],
-    "offering": "Where a victim is named for her it is nearly always a dog: a black bitch-puppy at Kolophon, killed at night, and dogs killed for her in the cave at Zerynthos. At Erchia she had a goat, at ten drachmas. At the Milesian gate she received a wreathed stone and a libation of unmixed wine, and cakes made differently from Apollo's. In Attic households the monthly Deipnon, her supper, was set out at the shrine by the door or at the three-way crossing and left there; Aristophanes says the poor took it before it was served. It is the one rite of hers that needed no priest, no temple and no victim — a plate of food put outside, and left. The dog and the night sacrifice are the two features that separate her offerings from those of the Olympians.",
-    "notes": "Two things are worth holding onto. First, her commonest place of cult was not a temple but a doorway. The pillar at the road crossing and the small shrine at the front of the house are where most Greeks met her, which is why the material evidence for her is domestic and small rather than monumental, and why Aristophanes can use her shrines as the type of a thing standing before every door in Athens. Second, the sources do not agree about her, and the disagreement runs between periods rather than between believers and sceptics. Hesiod makes her a giver of victory in the lawcourt, the assembly, the games and the fishing boat, and a nurse of children. The Hekate of the crossroads at night, of ghosts, dogs and binding spells, is attested just as genuinely, from Euripides and Theocritus through the ritual texts of the Roman period. No ancient writer reconciles the two, and a reconstruction should say which one it is reconstructing. One practical caution follows from the same problem. The Deipnon is the rite a modern household is most likely to want, and the day for it is exactly what the classical evidence withholds: Aristophanes gives the rite and not the date, and the last day of the month comes from later proverb and commentary. Keeping it at the hene kai nea is a reasonable and old practice, but it is a choice made on late evidence, not a fact recovered from the fifth century.",
-    "features": {
-      "hair": "Not given a colour. The Homeric Hymn to Demeter calls her λιπαροκρήδεμνος, of the shining headband, which describes the veil and not the hair.",
-      "eyes": "Not given a colour.",
-      "skin": null,
-      "build": "No build is described in the early poetry. From the late fifth century the standard image is three young women in long belted chitons, set back to back around a central pillar, each carrying torches.",
-      "conflict": "The two bodies of evidence give two different goddesses. Hesiod's Hekate has no fearful or monstrous feature of any kind; the ritual texts and inscribed lead tablets of the Roman period give her three heads, sometimes animal ones, snakes, and a following of dogs and the restless dead. The triple body itself is a development in sculpture that Pausanias dates to Alkamenes in the late fifth century, and not a detail of the archaic poems.",
-      "sources": [
-        "Hesiod, Theogony 411-452",
-        "Homeric Hymn 2, to Demeter, 25",
-        "Pausanias 2.30.2",
-        "Material: Attic hekataia of the fourth century and later"
-      ]
-    },
-    "greek": "Hekate",
-    "greekNone": false
+    "greek": "Artemis"
   },
   {
     "id": "mars",
@@ -2297,81 +1466,24 @@ h3.sec{
     ],
     "festivals": [
       {
-        "name": "Amburbium",
-        "date": "movable, in a year of prodigies",
-        "cal": "roman"
+        "name": "Feriae Marti",
+        "date": "1 March"
       },
       {
         "name": "Equirria",
-        "date": "27 February and 14 March",
-        "cal": "roman"
-      },
-      {
-        "name": "Feriae Marti",
-        "date": "1 March",
-        "cal": "roman"
-      },
-      {
-        "name": "Ancilia moved by the Salii",
-        "date": "9 March",
-        "cal": "roman"
-      },
-      {
-        "name": "Liberalia; Agonalia of Mars",
-        "date": "17 March",
-        "cal": "roman"
+        "date": "27 February and 14 March"
       },
       {
         "name": "Quinquatrus",
-        "date": "19 March",
-        "cal": "roman"
+        "date": "19 March"
       },
       {
         "name": "Tubilustrium",
-        "date": "23 March and 23 May",
-        "cal": "roman"
-      },
-      {
-        "name": "Robigalia",
-        "date": "25 April",
-        "cal": "roman"
-      },
-      {
-        "name": "Ambarvalia",
-        "date": "movable, while the corn stands green",
-        "cal": "roman"
-      },
-      {
-        "name": "Lustrum — the closing of the census",
-        "date": "movable, when the censors lay down office (once in 5 years)",
-        "cal": "roman"
-      },
-      {
-        "name": "Carna; Iuno Moneta; Mars outside the Porta Capena",
-        "date": "1 June",
-        "cal": "roman"
-      },
-      {
-        "name": "October Horse; Idus Octobres",
-        "date": "15 October",
-        "cal": "roman"
+        "date": "23 March and 23 May"
       },
       {
         "name": "Armilustrium",
-        "date": "19 October",
-        "cal": "roman"
-      },
-      {
-        "name": "Xandika — purification of the army",
-        "date": "Xandikos (day not attested)",
-        "cal": "greek",
-        "city": "Macedonian"
-      },
-      {
-        "name": "Hybristika",
-        "date": "Arneios (day not attested)",
-        "cal": "greek",
-        "city": "Argive"
+        "date": "19 October"
       }
     ],
     "offering": "Cake, wine, milk, spelt and salt. In the Cato rites the offering is bloodless on the Virtuous Path, with the words kept intact.",
@@ -2388,8 +1500,7 @@ h3.sec{
         "Homer, Iliad 21.406-407"
       ]
     },
-    "greek": "Ares",
-    "greekNone": false
+    "greek": "Ares"
   },
   {
     "id": "venus",
@@ -2501,41 +1612,15 @@ h3.sec{
     "festivals": [
       {
         "name": "Veneralia (Venus Verticordia)",
-        "date": "1 April",
-        "cal": "roman"
+        "date": "1 April"
       },
       {
         "name": "Vinalia Urbana",
-        "date": "23 April",
-        "cal": "roman"
-      },
-      {
-        "name": "Ludi Victoriae Caesaris",
-        "date": "20–30 July",
-        "cal": "roman"
+        "date": "23 April"
       },
       {
         "name": "Venus Genetrix",
-        "date": "26 September",
-        "cal": "roman"
-      },
-      {
-        "name": "Aphrodisia",
-        "date": "Hekatombaion 4",
-        "cal": "greek",
-        "city": "Athenian (Attic)"
-      },
-      {
-        "name": "Arrhephoria",
-        "date": "Skirophorion (day not attested)",
-        "cal": "greek",
-        "city": "Athenian (Attic)"
-      },
-      {
-        "name": "Aphrodite of Akrokorinth",
-        "date": "Agrianios (day not attested)",
-        "cal": "greek",
-        "city": "Corinthian"
+        "date": "26 September"
       }
     ],
     "offering": "Roses and myrtle above all, incense, wine, honey. Her image may be washed and re-adorned at the Veneralia.",
@@ -2554,8 +1639,7 @@ h3.sec{
         "Homeric Hymn 6, to Aphrodite, 5-13"
       ]
     },
-    "greek": "Aphrodite",
-    "greekNone": false
+    "greek": "Aphrodite"
   },
   {
     "id": "vulcan",
@@ -2630,42 +1714,12 @@ h3.sec{
     ],
     "festivals": [
       {
-        "name": "Tubilustrium",
-        "date": "23 May",
-        "cal": "roman"
-      },
-      {
-        "name": "Ludi Piscatorii",
-        "date": "7 June",
-        "cal": "roman"
-      },
-      {
         "name": "Volcanalia",
-        "date": "23 August",
-        "cal": "roman"
+        "date": "23 August"
       },
       {
         "name": "Volcanal, the ancient altar in the Forum",
-        "date": "-",
-        "cal": "roman"
-      },
-      {
-        "name": "Chalkeia",
-        "date": "Pyanopsion 30",
-        "cal": "greek",
-        "city": "Athenian (Attic)"
-      },
-      {
-        "name": "Prometheia",
-        "date": "date not attested",
-        "cal": "greek",
-        "city": "Athenian (Attic)"
-      },
-      {
-        "name": "Hephaisteia",
-        "date": "date not attested",
-        "cal": "greek",
-        "city": "Athenian (Attic)"
+        "date": "-"
       }
     ],
     "offering": "Fire itself. At the Volcanalia, offerings were thrown into the flames; small fish from the Tiber were cast in on behalf of human lives. The Virtuous Path substitutes cakes and first-fruits, thrown into the fire in the same manner.",
@@ -2683,8 +1737,7 @@ h3.sec{
         "Homer, Iliad 18.371 (κυλλοποδίων)"
       ]
     },
-    "greek": "Hephaistos",
-    "greekNone": false
+    "greek": "Hephaistos"
   },
   {
     "id": "ceres",
@@ -2790,118 +1843,20 @@ h3.sec{
     ],
     "festivals": [
       {
-        "name": "Sementivae / Paganalia",
-        "date": "movable, at the winter sowing",
-        "cal": "roman"
-      },
-      {
         "name": "Cerialia",
-        "date": "12-19 April",
-        "cal": "roman"
+        "date": "12-19 April"
       },
       {
         "name": "Ambarvalia",
-        "date": "late May, movable",
-        "cal": "roman"
+        "date": "late May, movable"
       },
       {
         "name": "Sacrum anniversarium Cereris",
-        "date": "August, by women",
-        "cal": "roman"
-      },
-      {
-        "name": "Tellus and Ceres; Idus Decembres",
-        "date": "13 December",
-        "cal": "roman"
-      },
-      {
-        "name": "Eleusinia",
-        "date": "Metageitnion (day not attested)",
-        "cal": "greek",
-        "city": "Athenian (Attic)"
-      },
-      {
-        "name": "Greater Eleusinia",
-        "date": "Metageitnion (day not attested)",
-        "cal": "greek",
-        "city": "Athenian (Attic)"
-      },
-      {
-        "name": "Eleusinian Mysteries",
-        "date": "Boedromion 15–23",
-        "cal": "greek",
-        "city": "Athenian (Attic)"
-      },
-      {
-        "name": "Proerosia",
-        "date": "Pyanopsion 5",
-        "cal": "greek",
-        "city": "Athenian (Attic)"
-      },
-      {
-        "name": "Stenia",
-        "date": "Pyanopsion 9",
-        "cal": "greek",
-        "city": "Athenian (Attic)"
+        "date": "August, by women"
       },
       {
         "name": "Thesmophoria (Greek)",
-        "date": "Pyanopsion 11-13",
-        "cal": "greek"
-      },
-      {
-        "name": "Haloa",
-        "date": "Poseideon 26",
-        "cal": "greek",
-        "city": "Athenian (Attic)"
-      },
-      {
-        "name": "Lesser Mysteries at Agrai",
-        "date": "Anthesterion (day not attested)",
-        "cal": "greek",
-        "city": "Athenian (Attic)"
-      },
-      {
-        "name": "Skira (Skirophoria)",
-        "date": "Skirophorion 12",
-        "cal": "greek",
-        "city": "Athenian (Attic)"
-      },
-      {
-        "name": "Trophoneia at Lebadeia",
-        "date": "Prostaterios (day not attested)",
-        "cal": "greek",
-        "city": "Boeotian"
-      },
-      {
-        "name": "Homoloia",
-        "date": "Homoloios (day not attested)",
-        "cal": "greek",
-        "city": "Boeotian"
-      },
-      {
-        "name": "Damatria",
-        "date": "Damatrios (day not attested)",
-        "cal": "greek",
-        "city": "Boeotian"
-      },
-      {
-        "name": "Lernaia",
-        "date": "Apellaios (day not attested)",
-        "cal": "greek",
-        "city": "Argive"
-      },
-      {
-        "name": "Anthesphoria at Enna",
-        "date": "Agrianios (day not attested)",
-        "cal": "greek",
-        "city": "Sicilian Greek (Doric)"
-      },
-      {
-        "name": "Koreia",
-        "date": "Panamos (day not attested)",
-        "cal": "greek",
-        "city": "Sicilian Greek (Doric)"
+        "date": "Pyanopsion 11-13"
       }
     ],
     "offering": "Spelt, the first ears of the harvest, honeycomb thinned with milk and wine, poppies, cakes.",
@@ -2920,8 +1875,7 @@ h3.sec{
         "Homeric Hymn to Demeter 42 (κυανόπεπλος, dark-robed)"
       ]
     },
-    "greek": "Demeter",
-    "greekNone": false
+    "greek": "Demeter"
   },
   {
     "id": "vesta",
@@ -2990,24 +1944,16 @@ h3.sec{
     ],
     "festivals": [
       {
-        "name": "Every meal",
-        "date": "the hearth portion",
-        "cal": "roman"
-      },
-      {
-        "name": "Matronalia; old New Year; the sacred fire renewed",
-        "date": "1 March",
-        "cal": "roman"
-      },
-      {
         "name": "Vestalia",
-        "date": "7-15 June",
-        "cal": "roman"
+        "date": "7-15 June"
       },
       {
         "name": "Q.St.D.F., the sweeping of the temple",
-        "date": "15 June",
-        "cal": "roman"
+        "date": "15 June"
+      },
+      {
+        "name": "Every meal",
+        "date": "the hearth portion"
       }
     ],
     "offering": "The hearth fire itself, kept and tended. A portion of every meal placed in the flame. Salt, spelt, and the first and last pouring of wine.",
@@ -3023,8 +1969,7 @@ h3.sec{
         "Ovid, Fasti 6.291-298"
       ]
     },
-    "greek": "Hestia",
-    "greekNone": "named"
+    "greek": "Hestia"
   },
   {
     "id": "mercury",
@@ -3135,26 +2080,7 @@ h3.sec{
     "festivals": [
       {
         "name": "Mercuralia",
-        "date": "15 May",
-        "cal": "roman"
-      },
-      {
-        "name": "Pompaia",
-        "date": "Maimakterion (day not attested)",
-        "cal": "greek",
-        "city": "Athenian (Attic)"
-      },
-      {
-        "name": "Anthesteria — Chytroi",
-        "date": "Anthesterion 13",
-        "cal": "greek",
-        "city": "Athenian (Attic)"
-      },
-      {
-        "name": "Charitesia & Hermes",
-        "date": "Hyakinthios 20",
-        "cal": "greek",
-        "city": "Coan (Kos)"
+        "date": "15 May"
       }
     ],
     "offering": "Milk and honey, incense, cakes, and the first portion of a profit. Offerings were left at herms and crossroads.",
@@ -3171,8 +2097,7 @@ h3.sec{
         "Homeric Hymn 4, to Hermes"
       ]
     },
-    "greek": "Hermes",
-    "greekNone": false
+    "greek": "Hermes"
   },
   {
     "id": "neptune",
@@ -3246,90 +2171,12 @@ h3.sec{
     ],
     "festivals": [
       {
-        "name": "Navigium Isidis — opening of the seas",
-        "date": "5 March",
-        "cal": "roman"
-      },
-      {
         "name": "Neptunalia",
-        "date": "23 July",
-        "cal": "roman"
+        "date": "23 July"
       },
       {
         "name": "Consualia",
-        "date": "21 August and 15 December",
-        "cal": "roman"
-      },
-      {
-        "name": "Neptune; Pietas",
-        "date": "1 December",
-        "cal": "roman"
-      },
-      {
-        "name": "Kybernesia",
-        "date": "Boedromion (day not attested)",
-        "cal": "greek",
-        "city": "Athenian (Attic)"
-      },
-      {
-        "name": "Niketeria",
-        "date": "Boedromion 2",
-        "cal": "greek",
-        "city": "Athenian (Attic)"
-      },
-      {
-        "name": "Theseia",
-        "date": "Pyanopsion 8",
-        "cal": "greek",
-        "city": "Athenian (Attic)"
-      },
-      {
-        "name": "Poseidea",
-        "date": "Poseideon 8",
-        "cal": "greek",
-        "city": "Athenian (Attic)"
-      },
-      {
-        "name": "Skira (Skirophoria)",
-        "date": "Skirophorion 12",
-        "cal": "greek",
-        "city": "Athenian (Attic)"
-      },
-      {
-        "name": "Posideia on Delos",
-        "date": "Posideon 10",
-        "cal": "greek",
-        "city": "Delian"
-      },
-      {
-        "name": "Panionia at Mykale",
-        "date": "Boedromion (day not attested)",
-        "cal": "greek",
-        "city": "Ionian (Milesian)"
-      },
-      {
-        "name": "Gerastia — Poseidon of the Cape",
-        "date": "Gerastios 12",
-        "cal": "greek",
-        "city": "Coan (Kos)"
-      },
-      {
-        "name": "Isthmia",
-        "date": "Artemisios (day not attested)",
-        "cal": "greek",
-        "city": "Corinthian"
-      },
-      {
-        "name": "Palaimonia",
-        "date": "Artemisios (day not attested)",
-        "cal": "greek",
-        "city": "Corinthian"
-      },
-      {
-        "name": "Hippodromia",
-        "date": "Hippodromios (day not attested)",
-        "cal": "greek",
-        "city": "Thessalian"
+        "date": "21 August and 15 December"
       }
     ],
     "offering": "Wine poured into water, incense, cakes, first-fruits. At the Neptunalia the Romans built leafy shelters against the summer heat and feasted.",
@@ -3347,8 +2194,7 @@ h3.sec{
         "Homer, Odyssey 9.536"
       ]
     },
-    "greek": "Poseidon",
-    "greekNone": false
+    "greek": "Poseidon"
   },
   {
     "id": "minerva",
@@ -3451,171 +2297,15 @@ h3.sec{
     "festivals": [
       {
         "name": "Quinquatrus",
-        "date": "19-23 March",
-        "cal": "roman"
-      },
-      {
-        "name": "Dedication of the temple on the Aventine",
-        "date": "19 March",
-        "cal": "roman"
-      },
-      {
-        "name": "Tubilustrium — purification of the trumpets",
-        "date": "23 March",
-        "cal": "roman"
+        "date": "19-23 March"
       },
       {
         "name": "Quinquatrus Minusculae",
-        "date": "13 June",
-        "cal": "roman"
+        "date": "13 June"
       },
       {
-        "name": "Ludi Romani",
-        "date": "5–19 September",
-        "cal": "roman"
-      },
-      {
-        "name": "Epulum Iovis; Idus Septembres",
-        "date": "13 September",
-        "cal": "roman"
-      },
-      {
-        "name": "Synoikia",
-        "date": "Hekatombaion 16",
-        "cal": "greek",
-        "city": "Athenian (Attic)"
-      },
-      {
-        "name": "Greater Panathenaia",
-        "date": "Hekatombaion 23–28",
-        "cal": "greek",
-        "city": "Athenian (Attic)"
-      },
-      {
-        "name": "Greater Panathenaia — the great day",
-        "date": "Hekatombaion 28",
-        "cal": "greek",
-        "city": "Athenian (Attic)"
-      },
-      {
-        "name": "Lesser Panathenaia",
-        "date": "Hekatombaion 28",
-        "cal": "greek",
-        "city": "Athenian (Attic)"
-      },
-      {
-        "name": "Niketeria",
-        "date": "Boedromion 2",
-        "cal": "greek",
-        "city": "Athenian (Attic)"
-      },
-      {
-        "name": "Apatouria",
-        "date": "Pyanopsion (day not attested)",
-        "cal": "greek",
-        "city": "Athenian (Attic)"
-      },
-      {
-        "name": "Pyanopsia; Oschophoria",
-        "date": "Pyanopsion 7",
-        "cal": "greek",
-        "city": "Athenian (Attic)"
-      },
-      {
-        "name": "Chalkeia",
-        "date": "Pyanopsion 30",
-        "cal": "greek",
-        "city": "Athenian (Attic)"
-      },
-      {
-        "name": "Kallynteria",
-        "date": "Thargelion 24",
-        "cal": "greek",
-        "city": "Athenian (Attic)"
-      },
-      {
-        "name": "Plynteria",
-        "date": "Thargelion 25",
-        "cal": "greek",
-        "city": "Athenian (Attic)"
-      },
-      {
-        "name": "Arrhephoria",
-        "date": "Skirophorion (day not attested)",
-        "cal": "greek",
-        "city": "Athenian (Attic)"
-      },
-      {
-        "name": "Skira (Skirophoria)",
-        "date": "Skirophorion 12",
-        "cal": "greek",
-        "city": "Athenian (Attic)"
-      },
-      {
-        "name": "Diisoteria",
-        "date": "Skirophorion 30",
-        "cal": "greek",
-        "city": "Athenian (Attic)"
-      },
-      {
-        "name": "Hephaisteia",
-        "date": "date not attested",
-        "cal": "greek",
-        "city": "Athenian (Attic)"
-      },
-      {
-        "name": "Apatouria",
-        "date": "Apatourion (day not attested)",
-        "cal": "greek",
-        "city": "Delian"
-      },
-      {
-        "name": "Apatouria",
-        "date": "Apatourion (day not attested)",
-        "cal": "greek",
-        "city": "Ionian (Milesian)"
-      },
-      {
-        "name": "Xandika — purification of the army",
-        "date": "Xandikos (day not attested)",
-        "cal": "greek",
-        "city": "Macedonian"
-      },
-      {
-        "name": "Pamboiotia",
-        "date": "Pamboiotios (day not attested)",
-        "cal": "greek",
-        "city": "Boeotian"
-      },
-      {
-        "name": "Alalkomenia",
-        "date": "Alalkomenios (day not attested)",
-        "cal": "greek",
-        "city": "Boeotian"
-      },
-      {
-        "name": "Hellotia",
-        "date": "Psydreus (day not attested)",
-        "cal": "greek",
-        "city": "Corinthian"
-      },
-      {
-        "name": "The bath of Pallas at the Inachos",
-        "date": "Amyklaios (day not attested)",
-        "cal": "greek",
-        "city": "Argive"
-      },
-      {
-        "name": "Itonia",
-        "date": "Itonios (day not attested)",
-        "cal": "greek",
-        "city": "Thessalian"
-      },
-      {
-        "name": "Athanaia",
-        "date": "Athanaios (day not attested)",
-        "cal": "greek",
-        "city": "Aetolian"
+        "name": "Dedication of the temple on the Aventine",
+        "date": "19 March"
       }
     ],
     "offering": "Cakes, oil, incense, and the products of one's own craft. Ovid names the trades that kept her day: weavers, fullers, cobblers, doctors, teachers, painters and sculptors.",
@@ -3636,8 +2326,7 @@ h3.sec{
         "Material: painted marble Athena types from the Acropolis with traces of hair colour"
       ]
     },
-    "greek": "Athena",
-    "greekNone": false
+    "greek": "Athena"
   },
   {
     "id": "pluto",
@@ -3717,48 +2406,12 @@ h3.sec{
     ],
     "festivals": [
       {
-        "name": "Parentalia",
-        "date": "13-21 February",
-        "cal": "roman"
-      },
-      {
-        "name": "Ludi Saeculares",
-        "date": "1–3 June (once in 110 years)",
-        "cal": "roman"
-      },
-      {
-        "name": "Ludi Taurei Quinquennales",
-        "date": "movable (once in 5 years)",
-        "cal": "roman"
-      },
-      {
         "name": "Mundus patet, the opening of the pit",
-        "date": "24 August, 5 October, 8 November",
-        "cal": "roman"
+        "date": "24 August, 5 October, 8 November"
       },
       {
-        "name": "Eleusinian Mysteries",
-        "date": "Boedromion 15–23",
-        "cal": "greek",
-        "city": "Athenian (Attic)"
-      },
-      {
-        "name": "Anthesteria — Chytroi",
-        "date": "Anthesterion 13",
-        "cal": "greek",
-        "city": "Athenian (Attic)"
-      },
-      {
-        "name": "Lernaia",
-        "date": "Apellaios (day not attested)",
-        "cal": "greek",
-        "city": "Argive"
-      },
-      {
-        "name": "Nekysia — rites for the dead",
-        "date": "Nekysios (day not attested)",
-        "cal": "greek",
-        "city": "Cretan"
+        "name": "Parentalia",
+        "date": "13-21 February"
       }
     ],
     "offering": "Night offerings, made downward and not on a raised altar: wine, or wineless offerings of honey, milk and water. Black victims in antiquity; the Virtuous Path offers dark cakes, dark flowers, and poured liquids.",
@@ -3776,8 +2429,7 @@ h3.sec{
         "Homeric Hymn to Demeter 347 (κυανοχαῖτα, dark-haired Aidoneus)"
       ]
     },
-    "greek": "Hades",
-    "greekNone": false
+    "greek": "Hades"
   },
   {
     "id": "liber",
@@ -3889,84 +2541,15 @@ h3.sec{
     "festivals": [
       {
         "name": "Liberalia",
-        "date": "17 March",
-        "cal": "roman"
-      },
-      {
-        "name": "Pyanopsia; Oschophoria",
-        "date": "Pyanopsion 7",
-        "cal": "greek",
-        "city": "Athenian (Attic)"
-      },
-      {
-        "name": "Rural Dionysia (Greek)",
-        "date": "Poseideon",
-        "cal": "greek"
-      },
-      {
-        "name": "Haloa",
-        "date": "Poseideon 26",
-        "cal": "greek",
-        "city": "Athenian (Attic)"
-      },
-      {
-        "name": "Lenaia",
-        "date": "Gamelion 12–15",
-        "cal": "greek",
-        "city": "Athenian (Attic)"
+        "date": "17 March"
       },
       {
         "name": "Anthesteria (Greek)",
-        "date": "Anthesterion 11-13",
-        "cal": "greek"
+        "date": "Anthesterion 11-13"
       },
       {
-        "name": "Daisia",
-        "date": "Daisios (day not attested)",
-        "cal": "greek",
-        "city": "Macedonian"
-      },
-      {
-        "name": "Agrionia",
-        "date": "Agrionios (day not attested)",
-        "cal": "greek",
-        "city": "Boeotian"
-      },
-      {
-        "name": "Gymnopaidiai",
-        "date": "Hekatombeus (day not attested)",
-        "cal": "greek",
-        "city": "Laconian (Spartan)"
-      },
-      {
-        "name": "Lernaia",
-        "date": "Apellaios (day not attested)",
-        "cal": "greek",
-        "city": "Argive"
-      },
-      {
-        "name": "Thyia — vats of Dionysos",
-        "date": "Thyios (day not attested)",
-        "cal": "greek",
-        "city": "Elean"
-      },
-      {
-        "name": "Theodaisia",
-        "date": "Theodaisios (day not attested)",
-        "cal": "greek",
-        "city": "Cretan"
-      },
-      {
-        "name": "Theudaisia",
-        "date": "Theudaisios (day not attested)",
-        "cal": "greek",
-        "city": "Rhodian"
-      },
-      {
-        "name": "Thyia",
-        "date": "Thyios (day not attested)",
-        "cal": "greek",
-        "city": "Thessalian"
+        "name": "Rural Dionysia (Greek)",
+        "date": "Poseideon"
       }
     ],
     "offering": "Wine above all, and honey, and honey cakes. Ivy. The first pouring from a newly opened jar belongs to him.",
@@ -3986,8 +2569,7 @@ h3.sec{
         "Ovid, Metamorphoses 4.17-20 (unshorn youth)"
       ]
     },
-    "greek": "Dionysos",
-    "greekNone": false
+    "greek": "Dionysos"
   },
   {
     "id": "persephone",
@@ -4057,87 +2639,16 @@ h3.sec{
     ],
     "festivals": [
       {
-        "name": "Liberalia; Agonalia of Mars",
-        "date": "17 March",
-        "cal": "roman"
-      },
-      {
-        "name": "Cerialia",
-        "date": "12-19 April",
-        "cal": "roman"
-      },
-      {
-        "name": "Ludi Saeculares",
-        "date": "1–3 June (once in 110 years)",
-        "cal": "roman"
-      },
-      {
-        "name": "Ludi Taurei Quinquennales",
-        "date": "movable (once in 5 years)",
-        "cal": "roman"
-      },
-      {
-        "name": "Mundus patet — the world of the dead stands open",
-        "date": "24 August",
-        "cal": "roman"
-      },
-      {
-        "name": "Eleusinia",
-        "date": "Metageitnion (day not attested)",
-        "cal": "greek",
-        "city": "Athenian (Attic)"
-      },
-      {
-        "name": "Greater Eleusinia",
-        "date": "Metageitnion (day not attested)",
-        "cal": "greek",
-        "city": "Athenian (Attic)"
-      },
-      {
         "name": "Eleusinian Mysteries (Greek)",
-        "date": "Boedromion 15-23",
-        "cal": "greek"
-      },
-      {
-        "name": "Stenia",
-        "date": "Pyanopsion 9",
-        "cal": "greek",
-        "city": "Athenian (Attic)"
+        "date": "Boedromion 15-23"
       },
       {
         "name": "Thesmophoria (Greek)",
-        "date": "Pyanopsion 11-13",
-        "cal": "greek"
+        "date": "Pyanopsion 11-13"
       },
       {
-        "name": "Haloa",
-        "date": "Poseideon 26",
-        "cal": "greek",
-        "city": "Athenian (Attic)"
-      },
-      {
-        "name": "Septeria; Herois; Charila",
-        "date": "Ilaios (day not attested)",
-        "cal": "greek",
-        "city": "Delphic"
-      },
-      {
-        "name": "Lernaia",
-        "date": "Apellaios (day not attested)",
-        "cal": "greek",
-        "city": "Argive"
-      },
-      {
-        "name": "Anthesphoria at Enna",
-        "date": "Agrianios (day not attested)",
-        "cal": "greek",
-        "city": "Sicilian Greek (Doric)"
-      },
-      {
-        "name": "Koreia",
-        "date": "Panamos (day not attested)",
-        "cal": "greek",
-        "city": "Sicilian Greek (Doric)"
+        "name": "Cerialia",
+        "date": "12-19 April"
       }
     ],
     "offering": "Pomegranate, narcissus, honey, milk, water, grain. Offerings to her are chthonic in form: poured out, made low, not eaten.",
@@ -4156,8 +2667,7 @@ h3.sec{
         "Homeric Hymn to Demeter 2, 77, 453"
       ]
     },
-    "greek": "Persephone",
-    "greekNone": false
+    "greek": "Persephone"
   },
   {
     "id": "ops",
@@ -4220,19 +2730,11 @@ h3.sec{
     "festivals": [
       {
         "name": "Opiconsivia",
-        "date": "25 August",
-        "cal": "roman"
+        "date": "25 August"
       },
       {
         "name": "Opalia",
-        "date": "19 December, within the Saturnalia",
-        "cal": "roman"
-      },
-      {
-        "name": "Galaxia",
-        "date": "date not attested",
-        "cal": "greek",
-        "city": "Athenian (Attic)"
+        "date": "19 December, within the Saturnalia"
       }
     ],
     "offering": "First-fruits, grain, and the produce of the store. Offered seated, with the hand on the ground.",
@@ -4246,8 +2748,7 @@ h3.sec{
       "conflict": null,
       "sources": []
     },
-    "greek": "Rhea",
-    "greekNone": false
+    "greek": "Rhea"
   },
   {
     "id": "saturn",
@@ -4319,24 +2820,11 @@ h3.sec{
     "festivals": [
       {
         "name": "Saturnalia",
-        "date": "17 December, extended in practice to the 23rd",
-        "cal": "roman"
+        "date": "17 December, extended in practice to the 23rd"
       },
       {
         "name": "Opalia",
-        "date": "19 December",
-        "cal": "roman"
-      },
-      {
-        "name": "Sigillaria",
-        "date": "23 December",
-        "cal": "roman"
-      },
-      {
-        "name": "Kronia",
-        "date": "Hekatombaion 12",
-        "cal": "greek",
-        "city": "Athenian (Attic)"
+        "date": "19 December"
       }
     ],
     "offering": "Offered with the head uncovered. Wine, cakes, first-fruits, and light: wax tapers were the customary gift of the season.",
@@ -4352,8 +2840,7 @@ h3.sec{
         "Macrobius, Saturnalia 1.8.5"
       ]
     },
-    "greek": "Kronos",
-    "greekNone": false
+    "greek": "Kronos"
   },
   {
     "id": "terra",
@@ -4418,40 +2905,16 @@ h3.sec{
     ],
     "festivals": [
       {
-        "name": "Sementivae / Paganalia",
-        "date": "January, movable",
-        "cal": "roman"
+        "name": "Fordicidia",
+        "date": "15 April"
       },
       {
-        "name": "Fordicidia",
-        "date": "15 April",
-        "cal": "roman"
+        "name": "Sementivae / Paganalia",
+        "date": "January, movable"
       },
       {
         "name": "Ambarvalia",
-        "date": "late May, movable",
-        "cal": "roman"
-      },
-      {
-        "name": "Lustrum — the closing of the census",
-        "date": "movable, when the censors lay down office (once in 5 years)",
-        "cal": "roman"
-      },
-      {
-        "name": "Tiberinus and Gaia",
-        "date": "8 December",
-        "cal": "roman"
-      },
-      {
-        "name": "Tellus and Ceres; Idus Decembres",
-        "date": "13 December",
-        "cal": "roman"
-      },
-      {
-        "name": "Genesia",
-        "date": "Boedromion 5",
-        "cal": "greek",
-        "city": "Athenian (Attic)"
+        "date": "late May, movable"
       }
     ],
     "offering": "First-fruits, grain, milk, honey, flowers. Poured onto the ground rather than burnt.",
@@ -4472,8 +2935,7 @@ h3.sec{
         "Material: the Tellus panel of the Ara Pacis"
       ]
     },
-    "greek": "Gaia",
-    "greekNone": false
+    "greek": "Gaia"
   },
   {
     "id": "isis",
@@ -4552,23 +3014,11 @@ h3.sec{
     "festivals": [
       {
         "name": "Navigium Isidis",
-        "date": "5 March",
-        "cal": "roman"
-      },
-      {
-        "name": "Lychnapsia — festival of lamps",
-        "date": "12 August",
-        "cal": "roman"
+        "date": "5 March"
       },
       {
         "name": "Isia",
-        "date": "28 October - 3 November",
-        "cal": "roman"
-      },
-      {
-        "name": "Hilaria (Isiac conclusion)",
-        "date": "3 November",
-        "cal": "roman"
+        "date": "28 October - 3 November"
       }
     ],
     "offering": "Water above all, carried in the situla as the holiest thing in her rite; also milk, incense, flowers, lamps, and music from the sistrum.",
@@ -4585,8 +3035,7 @@ h3.sec{
         "Material: Egyptian and Graeco-Roman images of Isis"
       ]
     },
-    "greek": "Isis",
-    "greekNone": "named"
+    "greek": "Isis"
   },
   {
     "id": "vishnu",
@@ -4685,18 +3134,15 @@ h3.sec{
     "festivals": [
       {
         "name": "Vaikuntha Ekadashi",
-        "date": "lunar, Margashirsha/Pausha",
-        "cal": "roman"
+        "date": "lunar, Margashirsha/Pausha"
       },
       {
         "name": "Rama Navami",
-        "date": "lunar, Chaitra",
-        "cal": "roman"
+        "date": "lunar, Chaitra"
       },
       {
         "name": "Krishna Janmashtami",
-        "date": "lunar, Bhadrapada",
-        "cal": "roman"
+        "date": "lunar, Bhadrapada"
       }
     ],
     "offering": "Flowers, especially tulsi; fruit; cooked food offered and then taken back as prasada; lamp and incense; water. Strictly without meat, which is the ordinary rule of this worship.",
@@ -4825,8 +3271,7 @@ h3.sec{
       "build": null,
       "conflict": null,
       "sources": []
-    },
-    "greekNone": "roman"
+    }
   },
   {
     "id": "muses",
@@ -4901,19 +3346,11 @@ h3.sec{
     "festivals": [
       {
         "name": "With Minerva, at the Quinquatrus",
-        "date": "19-23 March",
-        "cal": "roman"
+        "date": "19-23 March"
       },
       {
         "name": "Hercules Musarum, temple day",
-        "date": "30 June",
-        "cal": "roman"
-      },
-      {
-        "name": "Olympia at Dion",
-        "date": "Dios (day not attested)",
-        "cal": "greek",
-        "city": "Macedonian"
+        "date": "30 June"
       }
     ],
     "offering": "Laurel, water from a spring, incense, and the work itself. A composition made well is the proper offering.",
@@ -4930,8 +3367,7 @@ h3.sec{
         "Hesiod, Theogony 1-115"
       ]
     },
-    "greek": "Mousai",
-    "greekNone": false
+    "greek": "Mousai"
   },
   {
     "id": "furies",
@@ -5004,8 +3440,7 @@ h3.sec{
     "festivals": [
       {
         "name": "Their sanctuary at the Areopagus, Athens",
-        "date": "-",
-        "cal": "roman"
+        "date": "-"
       }
     ],
     "offering": "Wineless: honey mixed with water, milk, and water alone. Black flowers. Offered low and poured away, never eaten, never shared.",
@@ -5021,8 +3456,7 @@ h3.sec{
         "Aeschylus, Eumenides 46-59"
       ]
     },
-    "greek": "Erinyes",
-    "greekNone": "named"
+    "greek": "Erinyes"
   },
   {
     "id": "graces",
@@ -5090,8 +3524,7 @@ h3.sec{
     "festivals": [
       {
         "name": "Charitesia at Orchomenos",
-        "date": "-",
-        "cal": "roman"
+        "date": "-"
       }
     ],
     "offering": "Flowers, honey, wine, music, and the company of others. They are among the few powers best honoured by a party.",
@@ -5110,8 +3543,7 @@ h3.sec{
         "Pausanias 9.35.1-7"
       ]
     },
-    "greek": "Charites",
-    "greekNone": "named"
+    "greek": "Charites"
   },
   {
     "id": "hercules",
@@ -5196,61 +3628,11 @@ h3.sec{
     "festivals": [
       {
         "name": "Hercules at the Ara Maxima",
-        "date": "12 August",
-        "cal": "roman"
+        "date": "12 August"
       },
       {
         "name": "Hercules Invictus / Victor",
-        "date": "13 August",
-        "cal": "roman"
-      },
-      {
-        "name": "Herakleia at Kynosarges",
-        "date": "Metageitnion 2",
-        "cal": "greek",
-        "city": "Athenian (Attic)"
-      },
-      {
-        "name": "Herakleia at Marathon",
-        "date": "date not attested",
-        "cal": "greek",
-        "city": "Athenian (Attic)"
-      },
-      {
-        "name": "Herakleia at Kos",
-        "date": "Karpathios 10",
-        "cal": "greek",
-        "city": "Coan (Kos)"
-      },
-      {
-        "name": "Herakleia",
-        "date": "Herakleios (day not attested)",
-        "cal": "greek",
-        "city": "Delphic"
-      },
-      {
-        "name": "Gorpiaia",
-        "date": "Gorpiaios (day not attested)",
-        "cal": "greek",
-        "city": "Macedonian"
-      },
-      {
-        "name": "Herakleia (Iolaeia) at Thebes",
-        "date": "Agrionios (day not attested)",
-        "cal": "greek",
-        "city": "Boeotian"
-      },
-      {
-        "name": "Olympia",
-        "date": "Parthenios (day not attested)",
-        "cal": "greek",
-        "city": "Elean"
-      },
-      {
-        "name": "Tlapolemeia",
-        "date": "Badromios (day not attested)",
-        "cal": "greek",
-        "city": "Rhodian"
+        "date": "13 August"
       }
     ],
     "offering": "Offered with the head uncovered. Wine, cakes, first-fruits, and a tenth part of a profit or a windfall.",
@@ -5267,8 +3649,7 @@ h3.sec{
         "Material: the Farnese Hercules and the standing Herakles types"
       ]
     },
-    "greek": "Herakles",
-    "greekNone": false
+    "greek": "Herakles"
   },
   {
     "id": "latona",
@@ -5340,31 +3721,11 @@ h3.sec{
     "festivals": [
       {
         "name": "With Apollo and Diana at the Ludi Apollinares",
-        "date": "6-13 July",
-        "cal": "roman"
+        "date": "6-13 July"
       },
       {
         "name": "Carmen Saeculare, in which she is named",
-        "date": "17 BCE, not annual",
-        "cal": "roman"
-      },
-      {
-        "name": "Apollonia — the lesser Delia",
-        "date": "Hieros (day not attested)",
-        "cal": "greek",
-        "city": "Delian"
-      },
-      {
-        "name": "Letia",
-        "date": "Artemision (day not attested)",
-        "cal": "greek",
-        "city": "Delian"
-      },
-      {
-        "name": "Delia (Great Delian Panegyris)",
-        "date": "Thargelion 15–16",
-        "cal": "greek",
-        "city": "Delian"
+        "date": "17 BCE, not annual"
       }
     ],
     "offering": "Water above all, given freely; palm, olive, incense, and cakes.",
@@ -5380,8 +3741,7 @@ h3.sec{
         "Homeric Hymn 3, to Apollo, 4 (κυανόπεπλος), 101, 178 (εὐπλόκαμος)"
       ]
     },
-    "greek": "Leto",
-    "greekNone": false
+    "greek": "Leto"
   },
   {
     "id": "silvanus",
@@ -5463,14 +3823,8 @@ h3.sec{
     ],
     "festivals": [
       {
-        "name": "Lucaria (first)",
-        "date": "19 July",
-        "cal": "roman"
-      },
-      {
         "name": "No fixed festival is attested in the state calendar",
-        "date": "-",
-        "cal": "roman"
+        "date": "-"
       }
     ],
     "offering": "Wine, spelt, milk, grapes, pine, and the first-fruits of an orchard. Offered at the edge of a property or under a tree.",
@@ -5485,8 +3839,7 @@ h3.sec{
       "sources": [
         "Material: the Silvanus reliefs and dedications"
       ]
-    },
-    "greekNone": "roman"
+    }
   },
   {
     "id": "querquetulanae",
@@ -5590,8 +3943,7 @@ h3.sec{
     "festivals": [
       {
         "name": "Lucaria, the festival of the grove",
-        "date": "19 and 21 July",
-        "cal": "roman"
+        "date": "19 and 21 July"
       }
     ],
     "offering": "Water, milk, honey and olive oil poured at the root; a garland hung in the branches; first-fruits of the tree itself. Cato's expiation is offered before any cutting, and repeated on each day the work continues. The greatest offering is the tree left standing.",
@@ -5607,8 +3959,7 @@ h3.sec{
         "Homeric Hymn 5.256-272"
       ]
     },
-    "greek": "Dryades",
-    "greekNone": "named"
+    "greek": "Dryades"
   },
   {
     "id": "naiads",
@@ -5732,24 +4083,16 @@ h3.sec{
     ],
     "festivals": [
       {
+        "name": "Fontinalia",
+        "date": "13 October"
+      },
+      {
         "name": "Iuturnalia",
-        "date": "11 January",
-        "cal": "roman"
+        "date": "11 January"
       },
       {
         "name": "Nemoralia, at the lake of Nemi",
-        "date": "13 August",
-        "cal": "roman"
-      },
-      {
-        "name": "Volcanalia",
-        "date": "23 August",
-        "cal": "roman"
-      },
-      {
-        "name": "Fontinalia",
-        "date": "13 October",
-        "cal": "roman"
+        "date": "13 August"
       }
     ],
     "offering": "Wine and flowers thrown into the water; garlands laid on a wellhead; milk, honey and oil. Coins and small objects were thrown into springs in enormous numbers, which is why spring sites are among the richest excavations we have. Never foul the water with the offering.",
@@ -5767,8 +4110,7 @@ h3.sec{
         "Homer, Odyssey 13.102-112"
       ]
     },
-    "greek": "Naiades",
-    "greekNone": "named"
+    "greek": "Naiades"
   },
   {
     "id": "camenae",
@@ -5825,8 +4167,7 @@ h3.sec{
     "festivals": [
       {
         "name": "An offering of water and milk was made in the grove",
-        "date": "-",
-        "cal": "roman"
+        "date": "-"
       }
     ],
     "offering": "Water and milk. Livy's account and the general Roman treatment of spring nymphs agree on these; wine is not indicated.",
@@ -5841,8 +4182,7 @@ h3.sec{
       "sources": [
         "Livy 1.21.3"
       ]
-    },
-    "greekNone": "roman"
+    }
   },
   {
     "id": "lares",
@@ -5934,29 +4274,16 @@ h3.sec{
     ],
     "festivals": [
       {
-        "name": "Kalends, Nones, Ides",
-        "date": "monthly",
-        "cal": "roman"
-      },
-      {
         "name": "Compitalia",
-        "date": "movable, late December to early January",
-        "cal": "roman"
-      },
-      {
-        "name": "Caristia / Cara Cognatio — the family meal of reconciliation",
-        "date": "22 February",
-        "cal": "roman"
+        "date": "movable, late December to early January"
       },
       {
         "name": "Lares Praestites",
-        "date": "1 May",
-        "cal": "roman"
+        "date": "1 May"
       },
       {
-        "name": "Sigillaria",
-        "date": "23 December",
-        "cal": "roman"
+        "name": "Kalends, Nones, Ides",
+        "date": "monthly"
       }
     ],
     "offering": "Garland on the hearth, incense, wine, a portion of every meal, and cakes. At the Compitalia, a woollen figure hung for each member of the household.",
@@ -5971,8 +4298,7 @@ h3.sec{
       "sources": [
         "Material: the Pompeian lararia"
       ]
-    },
-    "greekNone": "roman"
+    }
   },
   {
     "id": "meliae",
@@ -6023,8 +4349,7 @@ h3.sec{
         "Hesiod, Theogony 185-187"
       ]
     },
-    "greek": "Meliai",
-    "greekNone": "named"
+    "greek": "Meliai"
   },
   {
     "id": "genius-loci",
@@ -6103,8 +4428,7 @@ h3.sec{
       "sources": [
         "Servius, ad Aen. 5.95"
       ]
-    },
-    "greekNone": "roman"
+    }
   },
   {
     "id": "venti",
@@ -6184,8 +4508,7 @@ h3.sec{
     "festivals": [
       {
         "name": "Favonius, the west wind, marked as the start of spring",
-        "date": "7-8 February",
-        "cal": "roman"
+        "date": "7-8 February"
       }
     ],
     "offering": "Poured libations of wine or water, made standing in the open. Achilles promises offerings before the act and pays after.",
@@ -6201,8 +4524,7 @@ h3.sec{
         "Material: the Tower of the Winds, Athens"
       ]
     },
-    "greek": "Anemoi",
-    "greekNone": "named"
+    "greek": "Anemoi"
   },
   {
     "id": "justitia",
@@ -6272,8 +4594,7 @@ h3.sec{
     "festivals": [
       {
         "name": "Altar of Iustitia Augusta",
-        "date": "8 January",
-        "cal": "roman"
+        "date": "8 January"
       }
     ],
     "offering": "Incense, wine, cakes. Appropriate before giving judgment, before testifying, or before any decision affecting another person.",
@@ -6289,8 +4610,7 @@ h3.sec{
         "Hesiod, Works and Days 256-262"
       ]
     },
-    "greek": "Dike",
-    "greekNone": "named"
+    "greek": "Dike"
   },
   {
     "id": "victoria",
@@ -6352,29 +4672,12 @@ h3.sec{
     ],
     "festivals": [
       {
-        "name": "Dedication of Vica Pota",
-        "date": "5 January",
-        "cal": "roman"
-      },
-      {
-        "name": "Vitulatio",
-        "date": "8 July",
-        "cal": "roman"
-      },
-      {
-        "name": "Ludi Victoriae Caesaris",
-        "date": "20–30 July",
-        "cal": "roman"
-      },
-      {
         "name": "Victoria on the Palatine",
-        "date": "1 August",
-        "cal": "roman"
+        "date": "1 August"
       },
       {
         "name": "Victoria Virgo",
-        "date": "1 August",
-        "cal": "roman"
+        "date": "1 August"
       }
     ],
     "offering": "Wreath, palm, incense, wine. Offered after success rather than before it, in thanksgiving.",
@@ -6390,8 +4693,7 @@ h3.sec{
         "Material: the Nike of Samothrace"
       ]
     },
-    "greek": "Nike",
-    "greekNone": "named"
+    "greek": "Nike"
   },
   {
     "id": "fortuna",
@@ -6482,33 +4784,19 @@ h3.sec{
     "festivals": [
       {
         "name": "Fortuna Virilis",
-        "date": "1 April",
-        "cal": "roman"
+        "date": "1 April"
       },
       {
         "name": "Fors Fortuna",
-        "date": "24 June",
-        "cal": "roman"
-      },
-      {
-        "name": "Fortuna Huiusce Diei",
-        "date": "30 July",
-        "cal": "roman"
-      },
-      {
-        "name": "Nemoralia — Diana at Aricia; Vertumnus; Fortuna Equestris",
-        "date": "13–15 August",
-        "cal": "roman"
-      },
-      {
-        "name": "Genius Publicus; Fausta Felicitas; Venus Victrix",
-        "date": "9 October",
-        "cal": "roman"
+        "date": "24 June"
       },
       {
         "name": "Fortuna Primigenia at Praeneste",
-        "date": "-",
-        "cal": "roman"
+        "date": "-"
+      },
+      {
+        "name": "Fortuna Huiusce Diei",
+        "date": "30 July"
       }
     ],
     "offering": "Incense, wine, flowers, cakes. Fortuna Huiusce Diei is the appropriate address at the start of a particular day.",
@@ -6524,8 +4812,7 @@ h3.sec{
         "Material: the Fortuna types on coinage"
       ]
     },
-    "greek": "Tyche",
-    "greekNone": "named"
+    "greek": "Tyche"
   },
   {
     "id": "other-personifications",
@@ -6624,43 +4911,37 @@ h3.sec{
         "lang": "la",
         "original": "",
         "english": "The qualities on which some great benefit to human life depends were held to be divine, and temples were consecrated to Good Faith, to Mind, to Virtue, to Harmony, so that men might see them and understand that these things themselves are in their own souls.",
-        "note": "Cicero's explanation, and the one this path takes: the virtues are worshipped because they exist in the people who practise them. This is the doctrinal link between the twenty-one virtues and the cult."
+        "note": "Cicero's explanation, and the one this path takes: the virtues are worshipped because they exist in the people who practise them. This is the doctrinal link between the virtues of this path and the cult."
       }
     ],
     "festivals": [
       {
         "name": "Concordia",
-        "date": "16 January and 22 July",
-        "cal": "roman"
-      },
-      {
-        "name": "Virtus and Honos",
-        "date": "29 May and 17 July",
-        "cal": "roman"
-      },
-      {
-        "name": "Spes",
-        "date": "1 August",
-        "cal": "roman"
+        "date": "16 January and 22 July"
       },
       {
         "name": "Salus",
-        "date": "5 August",
-        "cal": "roman"
+        "date": "5 August"
+      },
+      {
+        "name": "Spes",
+        "date": "1 August"
       },
       {
         "name": "Fides",
-        "date": "1 October",
-        "cal": "roman"
+        "date": "1 October"
       },
       {
         "name": "Pietas",
-        "date": "1 December",
-        "cal": "roman"
+        "date": "1 December"
+      },
+      {
+        "name": "Virtus and Honos",
+        "date": "29 May and 17 July"
       }
     ],
     "offering": "Incense, wine, cakes and flowers. These powers have no appetite of their own; the offering is made and the quality is then practised, which is the actual observance.",
-    "notes": "This class is the direct link between Part I of the Liber Cultorum and the cult. Most of the twenty-one virtues on this path were gods at Rome with altars, festival days and coin types. Honouring them is not a modern ethical overlay on the religion; it is one of the oldest things in it.",
+    "notes": "This class is the direct link between Part I of the Liber Cultorum and the cult. Most of the virtues on this path were gods at Rome with altars, festival days and coin types. Honouring them is not a modern ethical overlay on the religion; it is one of the oldest things in it.",
     "tags": [],
     "features": {
       "hair": "No color identified in any surviving ancient text.",
@@ -6669,8 +4950,7 @@ h3.sec{
       "build": null,
       "conflict": null,
       "sources": []
-    },
-    "greekNone": "roman"
+    }
   },
   {
     "id": "aesculapius",
@@ -6742,37 +5022,11 @@ h3.sec{
     "festivals": [
       {
         "name": "Temple of Aesculapius on the Tiber Island",
-        "date": "1 January",
-        "cal": "roman"
+        "date": "1 January"
       },
       {
         "name": "Epidauria, within the Eleusinian days",
-        "date": "Boedromion 17-18",
-        "cal": "greek"
-      },
-      {
-        "name": "Asklepieia on Delos",
-        "date": "Galaxion (day not attested)",
-        "cal": "greek",
-        "city": "Delian"
-      },
-      {
-        "name": "Great Asklepieia of Kos",
-        "date": "Badromios 9–10",
-        "cal": "greek",
-        "city": "Coan (Kos)"
-      },
-      {
-        "name": "Asklepieia",
-        "date": "Posidaios (day not attested)",
-        "cal": "greek",
-        "city": "Epidaurian"
-      },
-      {
-        "name": "Asklepieia at Naupaktos",
-        "date": "Fourth month (day not attested)",
-        "cal": "greek",
-        "city": "Locrian — Ozolian (ordinal)"
+        "date": "Boedromion 17-18"
       }
     ],
     "offering": "Cakes, honey cakes, incense, and the votive model of the part healed. Terracotta and marble models of eyes, ears, limbs, breasts and internal organs are among the commonest finds at every healing sanctuary in the Mediterranean.",
@@ -6788,8 +5042,7 @@ h3.sec{
         "Material: the Epidauros and Roman Asklepios types"
       ]
     },
-    "greek": "Asklepios",
-    "greekNone": false
+    "greek": "Asklepios"
   },
   {
     "id": "dioscuri",
@@ -6852,45 +5105,24 @@ h3.sec{
         "title": "To the Dioscuri, of storm at sea",
         "source": "Homeric Hymn 33.6-17",
         "tier": "B",
-        "lang": "gr",
-        "original": "",
-        "english": "Swift saviours of men on earth and of swift ships, when winter gales rush over the pitiless sea. Then the sailors call upon the sons of great Zeus with white lambs, going to the stern of the ship; but the strong wind and the waves of the sea lay the ship under water, until suddenly these two dart through the air on tawny wings, and at once they still the blasts of the cruel winds and lay the waves flat on the sea's white surface. Fair signs they are, and a release from toil. And the sailors rejoice and cease from their labour.",
-        "note": "The most vivid account of a rescue-god in Greek literature, and it names the place on the ship where the prayer is made: the stern. The offering named is a lamb; the Virtuous Path substitutes cakes and a poured libation at the same point."
+        "lang": "la",
+        "original": "The most vivid account of a rescue-god in Greek literature, and it names the place on the ship where the prayer is made: the stern. The offering named is a lamb; the Virtuous Path substitutes cakes and a poured libation at the same point.",
+        "english": "",
+        "note": "Swift saviours of men on earth and of swift ships, when winter gales rush over the pitiless sea. Then the sailors call upon the sons of great Zeus with white lambs, going to the stern of the ship; but the strong wind and the waves of the sea lay the ship under water, until suddenly these two dart through the air on tawny wings, and at once they still the blasts of the cruel winds and lay the waves flat on the sea's white surface. Fair signs they are, and a release from toil. And the sailors rejoice and cease from their labour."
       }
     ],
     "festivals": [
       {
         "name": "Dedication of their temple in the Forum",
-        "date": "27 January",
-        "cal": "roman"
+        "date": "27 January"
       },
       {
         "name": "Ludi Castores / the equestrian parade",
-        "date": "15 July",
-        "cal": "roman"
+        "date": "15 July"
       },
       {
         "name": "Anakeia at Athens",
-        "date": "month not securely attested",
-        "cal": "roman"
-      },
-      {
-        "name": "Dioskouria",
-        "date": "Thargelion (day not attested)",
-        "cal": "greek",
-        "city": "Delian"
-      },
-      {
-        "name": "Theoxenia — the gods are hosted at table",
-        "date": "Theoxenios (day not attested)",
-        "cal": "greek",
-        "city": "Delphic"
-      },
-      {
-        "name": "Dioskouria",
-        "date": "Dioskouros (day not attested)",
-        "cal": "greek",
-        "city": "Cretan"
+        "date": "month not securely attested"
       }
     ],
     "offering": "Wine, cakes, and above all hospitality: the theoxenia, at which a couch and a table of food are set for the two of them as guests of the house.",
@@ -6906,8 +5138,7 @@ h3.sec{
         "Homeric Hymn 33"
       ]
     },
-    "greek": "Dioskouroi",
-    "greekNone": false
+    "greek": "Dioskouroi"
   },
   {
     "id": "quirinus",
@@ -6961,13 +5192,11 @@ h3.sec{
     "festivals": [
       {
         "name": "Quirinalia",
-        "date": "17 February",
-        "cal": "roman"
+        "date": "17 February"
       },
       {
         "name": "Robigalia, conducted by his flamen",
-        "date": "25 April",
-        "cal": "roman"
+        "date": "25 April"
       }
     ],
     "offering": "Spelt, wine, incense, cakes. The Quirinalia is also the Feast of Fools, the day for those who missed their own curia's turn at the Fornacalia.",
@@ -6983,8 +5212,7 @@ h3.sec{
       "sources": [
         "Ovid, Fasti 2.475-512"
       ]
-    },
-    "greekNone": "roman"
+    }
   },
   {
     "id": "faunus",
@@ -7040,30 +5268,28 @@ h3.sec{
         "source": "Vergil, Aeneid 7.86-95",
         "tier": "D",
         "lang": "la",
-        "original": "",
-        "english": "Here the priest, when he seeks an answer, sacrifices and lies down on the spread fleeces of slaughtered sheep in the still night and courts sleep. He sees many shapes flitting in strange ways, hears voices of every kind, enjoys converse with the gods, and speaks with Acheron in the depths of Avernus.",
-        "note": "A complete description of Italian incubation: the enquirer sleeps in the precinct on fleeces and receives the answer in a dream. The Virtuous Path uses a woollen blanket rather than a fleece taken from a killed animal; wool requires no death."
+        "original": "A complete description of Italian incubation: the enquirer sleeps in the precinct on fleeces and receives the answer in a dream. The Virtuous Path uses a woollen blanket rather than a fleece taken from a killed animal; wool requires no death.",
+        "english": "",
+        "note": "Here the priest, when he seeks an answer, sacrifices and lies down on the spread fleeces of slaughtered sheep in the still night and courts sleep. He sees many shapes flitting in strange ways, hears voices of every kind, enjoys converse with the gods, and speaks with Acheron in the depths of Avernus."
       },
       {
         "title": "To Pan",
         "source": "Homeric Hymn 19.1-7, 35-47",
         "tier": "B",
-        "lang": "gr",
-        "original": "",
-        "english": "Tell me, Muse, of the dear son of Hermes, goat-footed, two-horned, a lover of noise, who roams through wooded glades with the dancing nymphs. They tread the crests of the steep cliffs, calling upon Pan, the shepherd god, long-haired and unkempt, who has every snowy ridge and mountain peak and rocky path for his domain. Hail to you, lord, and be gracious to me in my song.",
-        "note": "The full Greek form, short enough to use entire."
+        "lang": "la",
+        "original": "The full Greek form, short enough to use entire.",
+        "english": "",
+        "note": "Tell me, Muse, of the dear son of Hermes, goat-footed, two-horned, a lover of noise, who roams through wooded glades with the dancing nymphs. They tread the crests of the steep cliffs, calling upon Pan, the shepherd god, long-haired and unkempt, who has every snowy ridge and mountain peak and rocky path for his domain. Hail to you, lord, and be gracious to me in my song."
       }
     ],
     "festivals": [
       {
-        "name": "Faunalia (rustic)",
-        "date": "13 February and 5 December",
-        "cal": "roman"
+        "name": "Lupercalia",
+        "date": "15 February"
       },
       {
-        "name": "Lupercalia",
-        "date": "15 February",
-        "cal": "roman"
+        "name": "Faunalia (rustic)",
+        "date": "13 February and 5 December"
       }
     ],
     "offering": "Wine, milk, cakes, pine and a garland hung in a tree. Horace, Odes 3.18, gives a December rite: wine poured, incense burnt, and the flock let alone.",
@@ -7079,8 +5305,7 @@ h3.sec{
         "Homeric Hymn 19, to Pan, 5-6, 36-39"
       ]
     },
-    "greek": "Pan",
-    "greekNone": "named"
+    "greek": "Pan"
   },
   {
     "id": "bellona",
@@ -7135,8 +5360,7 @@ h3.sec{
     "festivals": [
       {
         "name": "Dedication of the temple of Bellona",
-        "date": "3 June",
-        "cal": "roman"
+        "date": "3 June"
       }
     ],
     "offering": "Incense and wine. The historical cult of the Asiatic Bellona involved self-wounding by her priests; this path does not practise it and records it as attested.",
@@ -7152,8 +5376,7 @@ h3.sec{
         "Vergil, Aeneid 8.703"
       ]
     },
-    "greek": "Enyo",
-    "greekNone": "named"
+    "greek": "Enyo"
   },
   {
     "id": "carmentis",
@@ -7214,21 +5437,19 @@ h3.sec{
         "source": "Ovid, Fasti 1.617-628",
         "tier": "D",
         "lang": "la",
-        "original": "",
-        "english": "The matrons honour her because, when they had been wronged and withdrew from their husbands, Carmentis heard them and the wrong was set right; from that time the rite is theirs.",
-        "note": "Ovid gives an aetiology, which is Tier D and should be treated as such. The fact it explains — that the Carmentalia was a women's rite — is securely attested independently."
+        "original": "Ovid gives an aetiology, which is Tier D and should be treated as such. The fact it explains — that the Carmentalia was a women's rite — is securely attested independently.",
+        "english": "",
+        "note": "The matrons honour her because, when they had been wronged and withdrew from their husbands, Carmentis heard them and the wrong was set right; from that time the rite is theirs."
       }
     ],
     "festivals": [
       {
         "name": "Carmentalia, first day",
-        "date": "11 January",
-        "cal": "roman"
+        "date": "11 January"
       },
       {
         "name": "Carmentalia, second day",
-        "date": "15 January",
-        "cal": "roman"
+        "date": "15 January"
       }
     ],
     "offering": "Grain, wine, incense, flowers. Nothing of leather, hide, or anything that has died may be brought to her.",
@@ -7243,8 +5464,7 @@ h3.sec{
       "sources": [
         "Ovid, Fasti 1.617-636"
       ]
-    },
-    "greekNone": "roman"
+    }
   },
   {
     "id": "flora",
@@ -7291,21 +5511,19 @@ h3.sec{
         "source": "Ovid, Fasti 5.261-274, 5.317-330",
         "tier": "D",
         "lang": "la",
-        "original": "",
-        "english": "I have power over everything that flowers. My gifts are not the meanest. If the crops have flowered well, the threshing floor will be rich; if the vines have flowered well, there will be wine; if the olives, a shining year. Honey too is mine, for I call the bees to the violet and the clover and the pale thyme.",
-        "note": "Ovid's device of putting the answer in the goddess's mouth makes this the clearest ancient statement of her office. The argument is agricultural and not decorative: whatever fails at the flowering fails altogether."
+        "original": "Ovid's device of putting the answer in the goddess's mouth makes this the clearest ancient statement of her office. The argument is agricultural and not decorative: whatever fails at the flowering fails altogether.",
+        "english": "",
+        "note": "I have power over everything that flowers. My gifts are not the meanest. If the crops have flowered well, the threshing floor will be rich; if the vines have flowered well, there will be wine; if the olives, a shining year. Honey too is mine, for I call the bees to the violet and the clover and the pale thyme."
       }
     ],
     "festivals": [
       {
         "name": "Floralia",
-        "date": "28 April - 3 May",
-        "cal": "roman"
+        "date": "28 April - 3 May"
       },
       {
         "name": "Dedication of her temple near the Circus Maximus",
-        "date": "28 April",
-        "cal": "roman"
+        "date": "28 April"
       }
     ],
     "offering": "Flowers above all, wine, milk, honey. Beans and lupins are scattered to the crowd at her games instead of costlier gifts.",
@@ -7321,8 +5539,7 @@ h3.sec{
         "Ovid, Fasti 5.183-378"
       ]
     },
-    "greek": "Chloris",
-    "greekNone": "named"
+    "greek": "Chloris"
   },
   {
     "id": "pales",
@@ -7359,21 +5576,19 @@ h3.sec{
         "source": "Ovid, Fasti 4.747-776",
         "tier": "D",
         "lang": "la",
-        "original": "",
-        "english": "Pales, be gracious to the shepherd and his flock. Drive harm from my folds. If I have pastured on holy ground, or sat beneath a sacred tree, or my sheep have cropped the grass of a grave unknowing; if I have entered a forbidden grove, or the nymphs and the half-goat god have been put to flight by my presence; if my knife has stripped a sacred wood of a shady bough to make a basket of leaves for a sick sheep — pardon the fault. Let no disease reach the flock. Let the ewes be full of milk, the ram strong, the lambs many. Let the dog keep the wolf off. Let there be much fodder and much water.",
-        "note": "One of the fullest prayers in Latin, and unusual in its content: the whole first half is a list of offences that may have been committed WITHOUT THE WORSHIPPER KNOWING, and a request for pardon on that basis. It is the clearest ancient acknowledgement that a person cannot be certain they have not given offence."
+        "original": "One of the fullest prayers in Latin, and unusual in its content: the whole first half is a list of offences that may have been committed WITHOUT THE WORSHIPPER KNOWING, and a request for pardon on that basis. It is the clearest ancient acknowledgement that a person cannot be certain they have not given offence.",
+        "english": "",
+        "note": "Pales, be gracious to the shepherd and his flock. Drive harm from my folds. If I have pastured on holy ground, or sat beneath a sacred tree, or my sheep have cropped the grass of a grave unknowing; if I have entered a forbidden grove, or the nymphs and the half-goat god have been put to flight by my presence; if my knife has stripped a sacred wood of a shady bough to make a basket of leaves for a sick sheep — pardon the fault. Let no disease reach the flock. Let the ewes be full of milk, the ram strong, the lambs many. Let the dog keep the wolf off. Let there be much fodder and much water."
       }
     ],
     "festivals": [
       {
         "name": "Parilia",
-        "date": "21 April",
-        "cal": "roman"
+        "date": "21 April"
       },
       {
         "name": "Pales at the Palatine, second Parilia",
-        "date": "7 July",
-        "cal": "roman"
+        "date": "7 July"
       }
     ],
     "offering": "Millet, millet cakes, and pails of warm milk. The burranica, milk mixed with boiled must, is drunk.",
@@ -7389,8 +5604,7 @@ h3.sec{
       "sources": [
         "Ovid, Fasti 4.721-806"
       ]
-    },
-    "greekNone": "roman"
+    }
   },
   {
     "id": "terminus",
@@ -7439,16 +5653,15 @@ h3.sec{
         "source": "Ovid, Fasti 2.641-658",
         "tier": "D",
         "lang": "la",
-        "original": "",
-        "english": "The two neighbours garland the stone from either side, build an altar on the spot, and the farmer's wife brings fire on a broken potsherd from her own hearth. A boy throws grain into the flames three times; a girl offers honeycomb; wine is poured. They keep silence while the offering is made, dressed in white, and then feast and sing.",
-        "note": "A complete two-household rite, given step by step. See the Terminalia entry on the Festivals page for the full sequence with citations."
+        "original": "A complete two-household rite, given step by step. See the Terminalia entry on the Festivals page for the full sequence with citations.",
+        "english": "",
+        "note": "The two neighbours garland the stone from either side, build an altar on the spot, and the farmer's wife brings fire on a broken potsherd from her own hearth. A boy throws grain into the flames three times; a girl offers honeycomb; wine is poured. They keep silence while the offering is made, dressed in white, and then feast and sing."
       }
     ],
     "festivals": [
       {
         "name": "Terminalia",
-        "date": "23 February",
-        "cal": "roman"
+        "date": "23 February"
       }
     ],
     "offering": "Garlands on the stone from both sides; grain thrown three times into the fire; honeycomb; poured wine. The ancient rite closed with a lamb or suckling pig, for which a cake is substituted.",
@@ -7464,8 +5677,7 @@ h3.sec{
       "sources": [
         "Livy 1.55.2-4"
       ]
-    },
-    "greekNone": "roman"
+    }
   },
   {
     "id": "fons",
@@ -7519,8 +5731,7 @@ h3.sec{
     "festivals": [
       {
         "name": "Fontinalia",
-        "date": "13 October",
-        "cal": "roman"
+        "date": "13 October"
       }
     ],
     "offering": "Garlands thrown into the water and wreaths laid on the wellhead. Wine and flowers by the Bandusia precedent.",
@@ -7535,8 +5746,7 @@ h3.sec{
       "sources": [
         "Varro, De Lingua Latina 6.22"
       ]
-    },
-    "greekNone": "roman"
+    }
   },
   {
     "id": "magna-mater",
@@ -7611,41 +5821,12 @@ h3.sec{
     ],
     "festivals": [
       {
-        "name": "Canna intrat — Magna Mater cycle begins",
-        "date": "15 March",
-        "cal": "roman"
-      },
-      {
-        "name": "Sanguem / Dies Sanguinis",
-        "date": "24 March",
-        "cal": "roman"
-      },
-      {
-        "name": "Hilaria (Attis)",
-        "date": "25 March",
-        "cal": "roman"
+        "name": "Megalesia",
+        "date": "4-10 April"
       },
       {
         "name": "Lavatio, the washing in the Almo",
-        "date": "27 March",
-        "cal": "roman"
-      },
-      {
-        "name": "Megalesia",
-        "date": "4-10 April",
-        "cal": "roman"
-      },
-      {
-        "name": "Galaxia",
-        "date": "date not attested",
-        "cal": "greek",
-        "city": "Athenian (Attic)"
-      },
-      {
-        "name": "Galaxia on Delos",
-        "date": "Galaxion 14",
-        "cal": "greek",
-        "city": "Delian"
+        "date": "27 March"
       }
     ],
     "offering": "Moretum, a dish of herbs pounded with cheese, which Ovid explains as the first food of those who worshipped her. Also incense, wine, and pine.",
@@ -7660,8 +5841,7 @@ h3.sec{
         "Material: the Cybele enthroned types"
       ]
     },
-    "greek": "Kybele",
-    "greekNone": false
+    "greek": "Kybele"
   },
   {
     "id": "attis",
@@ -7717,18 +5897,15 @@ h3.sec{
     "festivals": [
       {
         "name": "Arbor intrat, the pine carried in",
-        "date": "22 March",
-        "cal": "roman"
+        "date": "22 March"
       },
       {
         "name": "Dies Sanguinis",
-        "date": "24 March",
-        "cal": "roman"
+        "date": "24 March"
       },
       {
         "name": "Hilaria",
-        "date": "25 March",
-        "cal": "roman"
+        "date": "25 March"
       }
     ],
     "offering": "Violets, a garlanded pine or pine branch, wine, cakes.",
@@ -7745,8 +5922,7 @@ h3.sec{
         "Catullus 63"
       ]
     },
-    "greek": "Attis",
-    "greekNone": "named"
+    "greek": "Attis"
   },
   {
     "id": "sol",
@@ -7817,30 +5993,16 @@ h3.sec{
     ],
     "festivals": [
       {
-        "name": "Sol Indiges",
-        "date": "9 August",
-        "cal": "roman"
+        "name": "Dies Natalis Solis Invicti",
+        "date": "25 December"
       },
       {
-        "name": "Lychnapsia — festival of lamps",
-        "date": "12 August",
-        "cal": "roman"
+        "name": "Sol Indiges",
+        "date": "9 August"
       },
       {
         "name": "Agon Solis",
-        "date": "19-22 October",
-        "cal": "roman"
-      },
-      {
-        "name": "Dies Natalis Solis Invicti",
-        "date": "25 December",
-        "cal": "roman"
-      },
-      {
-        "name": "Halieia",
-        "date": "Panamos (day not attested)",
-        "cal": "greek",
-        "city": "Rhodian"
+        "date": "19-22 October"
       }
     ],
     "offering": "Incense, wine and cakes, offered at sunrise facing east, with the right hand raised.",
@@ -7856,8 +6018,7 @@ h3.sec{
         "Homeric Hymn 31, to Helios, 9-14"
       ]
     },
-    "greek": "Helios",
-    "greekNone": false
+    "greek": "Helios"
   },
   {
     "id": "luna",
@@ -7918,19 +6079,16 @@ h3.sec{
     ],
     "festivals": [
       {
-        "name": "Every new moon (Kalends, noumenia)",
-        "date": "monthly",
-        "cal": "roman"
-      },
-      {
         "name": "Luna on the Aventine",
-        "date": "31 March",
-        "cal": "roman"
+        "date": "31 March"
       },
       {
         "name": "Luna Noctiluca on the Palatine",
-        "date": "attested without a date",
-        "cal": "roman"
+        "date": "attested without a date"
+      },
+      {
+        "name": "Every new moon (Kalends, noumenia)",
+        "date": "monthly"
       }
     ],
     "offering": "Offered at night: milk, honey, water, white flowers, incense. Wineless offerings are appropriate.",
@@ -7946,8 +6104,7 @@ h3.sec{
         "Homeric Hymn 32, to Selene, 6-7, 17-18"
       ]
     },
-    "greek": "Selene",
-    "greekNone": "named"
+    "greek": "Selene"
   },
   {
     "id": "genius",
@@ -8024,19 +6181,8 @@ h3.sec{
     ],
     "festivals": [
       {
-        "name": "Caristia / Cara Cognatio — the family meal of reconciliation",
-        "date": "22 February",
-        "cal": "roman"
-      },
-      {
-        "name": "Genius Publicus; Fausta Felicitas; Venus Victrix",
-        "date": "9 October",
-        "cal": "roman"
-      },
-      {
         "name": "The birthday of the head of the household",
-        "date": "annually, on the day itself",
-        "cal": "roman"
+        "date": "annually, on the day itself"
       }
     ],
     "offering": "Wine, flowers, incense, cakes, and a garland. Never blood.",
@@ -8052,8 +6198,7 @@ h3.sec{
         "Material: the Pompeian lararia"
       ]
     },
-    "greek": "Daimon",
-    "greekNone": "named"
+    "greek": "Daimon"
   },
   {
     "id": "manes",
@@ -8124,45 +6269,19 @@ h3.sec{
     "festivals": [
       {
         "name": "Parentalia",
-        "date": "13-21 February",
-        "cal": "roman"
+        "date": "13-21 February"
       },
       {
         "name": "Feralia",
-        "date": "21 February",
-        "cal": "roman"
-      },
-      {
-        "name": "Argei procession (first)",
-        "date": "16 March",
-        "cal": "roman"
+        "date": "21 February"
       },
       {
         "name": "Lemuria",
-        "date": "9, 11 and 13 May",
-        "cal": "roman"
+        "date": "9, 11 and 13 May"
       },
       {
         "name": "Mundus patet",
-        "date": "24 August, 5 October, 8 November",
-        "cal": "roman"
-      },
-      {
-        "name": "Larentalia",
-        "date": "23 December",
-        "cal": "roman"
-      },
-      {
-        "name": "Genesia",
-        "date": "Boedromion 5",
-        "cal": "greek",
-        "city": "Athenian (Attic)"
-      },
-      {
-        "name": "Nekysia — rites for the dead",
-        "date": "Nekysios (day not attested)",
-        "cal": "greek",
-        "city": "Cretan"
+        "date": "24 August, 5 October, 8 November"
       }
     ],
     "offering": "Wine, milk, honey, water, grain, salt, bread soaked in wine, and violets. Poured out low and left; nothing offered to the dead is eaten.",
@@ -8177,8 +6296,7 @@ h3.sec{
       "sources": [
         "Ovid, Fasti 2.533-570"
       ]
-    },
-    "greekNone": false
+    }
   },
   {
     "id": "concordia",
@@ -8241,23 +6359,20 @@ h3.sec{
     ],
     "festivals": [
       {
-        "name": "Concordia Augusta",
-        "date": "11 January and 30 March",
-        "cal": "roman"
+        "name": "Concordia in the Forum",
+        "date": "16 January"
       },
       {
-        "name": "Concordia in the Forum",
-        "date": "16 January",
-        "cal": "roman"
+        "name": "Concordia Augusta",
+        "date": "11 January and 30 March"
       },
       {
         "name": "With Pax and Salus at the Caristia",
-        "date": "22 February",
-        "cal": "roman"
+        "date": "22 February"
       }
     ],
     "offering": "Incense, wine, cakes, flowers. Appropriate when a quarrel has been settled, and at the Caristia, where quarrelling kin are told to stay away from the table.",
-    "notes": "Among the twenty-one virtues of this path. Cicero explains the whole class at De Natura Deorum 2.79: these qualities were given temples so that people would understand that the things themselves are in their own souls.",
+    "notes": "Among the additional virtues of this path. Cicero explains the whole class at De Natura Deorum 2.79: these qualities were given temples so that people would understand that the things themselves are in their own souls.",
     "tags": [],
     "features": {
       "hair": "No color identified in any surviving ancient text.",
@@ -8267,8 +6382,7 @@ h3.sec{
       "conflict": null,
       "sources": []
     },
-    "greek": "Harmonia",
-    "greekNone": "named"
+    "greek": "Harmonia"
   },
   {
     "id": "fides",
@@ -8325,8 +6439,7 @@ h3.sec{
     "festivals": [
       {
         "name": "Fides on the Capitol",
-        "date": "1 October",
-        "cal": "roman"
+        "date": "1 October"
       }
     ],
     "offering": "Incense, wine, cakes, fruit. Performed with the right hand wrapped in white cloth.",
@@ -8340,8 +6453,7 @@ h3.sec{
       "conflict": null,
       "sources": []
     },
-    "greek": "Pistis",
-    "greekNone": "named"
+    "greek": "Pistis"
   },
   {
     "id": "salus",
@@ -8411,20 +6523,12 @@ h3.sec{
     ],
     "festivals": [
       {
-        "name": "Salus, Pax and Concordia",
-        "date": "30 March",
-        "cal": "roman"
-      },
-      {
         "name": "Salus on the Quirinal",
-        "date": "5 August",
-        "cal": "roman"
+        "date": "5 August"
       },
       {
-        "name": "Hygieia",
-        "date": "Kyklios (day not attested)",
-        "cal": "greek",
-        "city": "Epidaurian"
+        "name": "Salus, Pax and Concordia",
+        "date": "30 March"
       }
     ],
     "offering": "Incense, wine, cakes, honey. Water from a healing spring where one is available.",
@@ -8438,8 +6542,7 @@ h3.sec{
       "conflict": null,
       "sources": []
     },
-    "greek": "Hygieia",
-    "greekNone": false
+    "greek": "Hygieia"
   },
   {
     "id": "spes",
@@ -8499,8 +6602,7 @@ h3.sec{
     "festivals": [
       {
         "name": "Spes in the Forum Holitorium",
-        "date": "1 August",
-        "cal": "roman"
+        "date": "1 August"
       }
     ],
     "offering": "Flowers, especially buds not yet open; incense, wine, cakes.",
@@ -8514,8 +6616,7 @@ h3.sec{
       "conflict": null,
       "sources": []
     },
-    "greek": "Elpis",
-    "greekNone": "named"
+    "greek": "Elpis"
   },
   {
     "id": "pietas",
@@ -8582,12 +6683,11 @@ h3.sec{
     "festivals": [
       {
         "name": "Pietas in the Forum Holitorium",
-        "date": "1 December",
-        "cal": "roman"
+        "date": "1 December"
       }
     ],
     "offering": "Incense on a lit altar, wine, cakes. The observance proper to her is the obligation itself, discharged.",
-    "notes": "The central Roman virtue and the first of the twenty-one on this path in practical weight. Strong religious feeling combined with neglected obligations is the exact failure this god names.",
+    "notes": "The central Roman virtue and, in practical weight, the first of the additional virtues on this path. Strong religious feeling combined with neglected obligations is the exact failure this god names.",
     "tags": [],
     "features": {
       "hair": "No color identified in any surviving ancient text.",
@@ -8597,8 +6697,7 @@ h3.sec{
       "conflict": null,
       "sources": []
     },
-    "greek": "Eusebeia",
-    "greekNone": "named"
+    "greek": "Eusebeia"
   },
   {
     "id": "honos",
@@ -8658,17 +6757,15 @@ h3.sec{
     "festivals": [
       {
         "name": "Honos and Virtus, the twin temples",
-        "date": "29 May",
-        "cal": "roman"
+        "date": "29 May"
       },
       {
         "name": "Honos and Virtus at the Porta Capena",
-        "date": "17 July",
-        "cal": "roman"
+        "date": "17 July"
       }
     ],
     "offering": "Incense, wine, cakes, laurel.",
-    "notes": "Both are among the twenty-one virtues on this path. The temple arrangement is the doctrine in stone and is worth citing whenever the relationship between the virtues is in question.",
+    "notes": "Both belong to the virtues on this path; Virtus answers to Courage, one of the four core virtues. The temple arrangement is the doctrine in stone and is worth citing whenever the relationship between the virtues is in question.",
     "also": "",
     "tags": [],
     "features": {
@@ -8678,8 +6775,7 @@ h3.sec{
       "build": null,
       "conflict": null,
       "sources": []
-    },
-    "greekNone": "roman"
+    }
   },
   {
     "id": "consus",
@@ -8713,13 +6809,11 @@ h3.sec{
     "festivals": [
       {
         "name": "Consualia (summer)",
-        "date": "21 August",
-        "cal": "roman"
+        "date": "21 August"
       },
       {
         "name": "Consualia (winter)",
-        "date": "15 December",
-        "cal": "roman"
+        "date": "15 December"
       }
     ],
     "offering": "First-fruits of the stored harvest. On his days horses, mules and asses do no work at all and are garlanded with flowers and led through the streets.",
@@ -8733,8 +6827,7 @@ h3.sec{
       "build": null,
       "conflict": null,
       "sources": []
-    },
-    "greekNone": "roman"
+    }
   },
   {
     "id": "portunus",
@@ -8768,8 +6861,7 @@ h3.sec{
     "festivals": [
       {
         "name": "Portunalia",
-        "date": "17 August",
-        "cal": "roman"
+        "date": "17 August"
       }
     ],
     "offering": "Keys were thrown into the fire on his day; incense, wine and cakes are appropriate.",
@@ -8783,8 +6875,7 @@ h3.sec{
       "build": null,
       "conflict": null,
       "sources": []
-    },
-    "greekNone": "roman"
+    }
   },
   {
     "id": "vertumnus",
@@ -8824,8 +6915,7 @@ h3.sec{
     "festivals": [
       {
         "name": "Vertumnalia",
-        "date": "13 August",
-        "cal": "roman"
+        "date": "13 August"
       }
     ],
     "offering": "The first-fruits of an orchard, flowers, and a garland — the offering changing with the season, which is the point of him.",
@@ -8839,8 +6929,7 @@ h3.sec{
       "build": null,
       "conflict": null,
       "sources": []
-    },
-    "greekNone": "roman"
+    }
   },
   {
     "id": "anna-perenna",
@@ -8881,8 +6970,7 @@ h3.sec{
     "festivals": [
       {
         "name": "Anna Perenna",
-        "date": "15 March",
-        "cal": "roman"
+        "date": "15 March"
       }
     ],
     "offering": "Wine. Ovid records that the people pray for as many years of life as cups they can drink, which is reported here as attested and not as instruction.",
@@ -8896,8 +6984,7 @@ h3.sec{
       "build": null,
       "conflict": null,
       "sources": []
-    },
-    "greekNone": "roman"
+    }
   },
   {
     "id": "summanus",
@@ -8930,8 +7017,7 @@ h3.sec{
     "festivals": [
       {
         "name": "Summanus, temple by the Circus Maximus",
-        "date": "20 June",
-        "cal": "roman"
+        "date": "20 June"
       }
     ],
     "offering": "Festus records wheel-shaped cakes (summanalia) made of flour offered to him. Wine and incense besides.",
@@ -8945,8 +7031,7 @@ h3.sec{
       "build": null,
       "conflict": null,
       "sources": []
-    },
-    "greekNone": "roman"
+    }
   },
   {
     "id": "robigus",
@@ -8984,8 +7069,7 @@ h3.sec{
     "festivals": [
       {
         "name": "Robigalia",
-        "date": "25 April",
-        "cal": "roman"
+        "date": "25 April"
       }
     ],
     "offering": "Incense, wine and a cake burnt at the fifth milestone on the Via Claudia. The ancient rite offered the entrails of a dog and a sheep; the Virtuous Path substitutes the cake.",
@@ -8999,8 +7083,7 @@ h3.sec{
       "build": null,
       "conflict": null,
       "sources": []
-    },
-    "greekNone": "roman"
+    }
   },
   {
     "id": "matuta",
@@ -9047,8 +7130,7 @@ h3.sec{
     "festivals": [
       {
         "name": "Matralia",
-        "date": "11 June",
-        "cal": "roman"
+        "date": "11 June"
       }
     ],
     "offering": "Toasted cakes baked in old-fashioned earthenware pots. Only women married once may make the offering.",
@@ -9063,8 +7145,7 @@ h3.sec{
       "conflict": null,
       "sources": []
     },
-    "greek": "Leukothea",
-    "greekNone": "named"
+    "greek": "Leukothea"
   },
   {
     "id": "carna",
@@ -9103,8 +7184,7 @@ h3.sec{
     "festivals": [
       {
         "name": "Carnaria / Kalends of June",
-        "date": "1 June",
-        "cal": "roman"
+        "date": "1 June"
       }
     ],
     "offering": "Beans and bacon-fat were the traditional food of her day, and a porridge of spelt and beans. The Virtuous Path offers the bean-and-spelt dish without the fat.",
@@ -9118,8 +7198,7 @@ h3.sec{
       "build": null,
       "conflict": null,
       "sources": []
-    },
-    "greekNone": "roman"
+    }
   },
   {
     "id": "angerona",
@@ -9159,8 +7238,7 @@ h3.sec{
     "festivals": [
       {
         "name": "Divalia / Angeronalia",
-        "date": "21 December",
-        "cal": "roman"
+        "date": "21 December"
       }
     ],
     "offering": "Incense and wine, offered in silence.",
@@ -9174,8 +7252,7 @@ h3.sec{
       "build": null,
       "conflict": null,
       "sources": []
-    },
-    "greekNone": "roman"
+    }
   },
   {
     "id": "larentia",
@@ -9215,8 +7292,7 @@ h3.sec{
     "festivals": [
       {
         "name": "Larentalia",
-        "date": "23 December",
-        "cal": "roman"
+        "date": "23 December"
       }
     ],
     "offering": "Chthonic in form, offered at her supposed tomb in the Velabrum: poured out low and not shared. Wineless offerings of honey, milk and water are appropriate.",
@@ -9230,8 +7306,7 @@ h3.sec{
       "build": null,
       "conflict": null,
       "sources": []
-    },
-    "greekNone": "roman"
+    }
   },
   {
     "id": "maia",
@@ -9271,13 +7346,11 @@ h3.sec{
     "festivals": [
       {
         "name": "Kalends of May",
-        "date": "1 May",
-        "cal": "roman"
+        "date": "1 May"
       },
       {
         "name": "Mercury and Maia",
-        "date": "15 May",
-        "cal": "roman"
+        "date": "15 May"
       }
     ],
     "offering": "A pregnant sow was the ancient offering, made by the Flamen Volcanalis; the Virtuous Path offers first-fruits, grain and milk on the day.",
@@ -9292,8 +7365,7 @@ h3.sec{
       "conflict": null,
       "sources": []
     },
-    "greek": "Maia",
-    "greekNone": "named"
+    "greek": "Maia"
   },
   {
     "id": "tiberinus",
@@ -9338,19 +7410,12 @@ h3.sec{
     ],
     "festivals": [
       {
-        "name": "Argei, the rush figures cast from the bridge",
-        "date": "14 May",
-        "cal": "roman"
-      },
-      {
-        "name": "Ludi Piscatorii",
-        "date": "7 June",
-        "cal": "roman"
-      },
-      {
         "name": "Tiberinalia",
-        "date": "8 December",
-        "cal": "roman"
+        "date": "8 December"
+      },
+      {
+        "name": "Argei, the rush figures cast from the bridge",
+        "date": "14 May"
       }
     ],
     "offering": "Poured libations made into the water itself; garlands cast in. Vergil has Aeneas fill a vessel from the river and pray with it in his hands.",
@@ -9364,8 +7429,7 @@ h3.sec{
       "build": null,
       "conflict": null,
       "sources": []
-    },
-    "greekNone": "roman"
+    }
   },
   {
     "id": "volturnus",
@@ -9396,14 +7460,8 @@ h3.sec{
     ],
     "festivals": [
       {
-        "name": "Ludi Piscatorii",
-        "date": "7 June",
-        "cal": "roman"
-      },
-      {
         "name": "Volturnalia",
-        "date": "27 August",
-        "cal": "roman"
+        "date": "27 August"
       }
     ],
     "offering": "No offering is attested. By the general Roman treatment of river gods: poured libations into the water, and garlands.",
@@ -9417,8 +7475,7 @@ h3.sec{
       "build": null,
       "conflict": null,
       "sources": []
-    },
-    "greekNone": "roman"
+    }
   },
   {
     "id": "furrina",
@@ -9450,8 +7507,7 @@ h3.sec{
     "festivals": [
       {
         "name": "Furrinalia",
-        "date": "25 July",
-        "cal": "roman"
+        "date": "25 July"
       }
     ],
     "offering": "No offering is attested. Her grove on the Janiculum had springs, and the general treatment of spring nymphs would apply, but that is inference and is marked as such.",
@@ -9465,8 +7521,7 @@ h3.sec{
       "build": null,
       "conflict": null,
       "sources": []
-    },
-    "greekNone": "roman"
+    }
   },
   {
     "id": "sancus",
@@ -9506,8 +7561,7 @@ h3.sec{
     "festivals": [
       {
         "name": "Semo Sancus Dius Fidius",
-        "date": "5 June",
-        "cal": "roman"
+        "date": "5 June"
       }
     ],
     "offering": "Incense, wine and cakes, offered under the open sky and not under a roof.",
@@ -9521,8 +7575,7 @@ h3.sec{
       "build": null,
       "conflict": null,
       "sources": []
-    },
-    "greekNone": "roman"
+    }
   },
   {
     "id": "moneta",
@@ -9562,8 +7615,7 @@ h3.sec{
     "festivals": [
       {
         "name": "Iuno Moneta on the Capitol",
-        "date": "1 June",
-        "cal": "roman"
+        "date": "1 June"
       }
     ],
     "offering": "Incense, wine, cakes, flowers, as for Juno.",
@@ -9578,8 +7630,7 @@ h3.sec{
       "conflict": null,
       "sources": []
     },
-    "greek": "Mnemosyne",
-    "greekNone": "named"
+    "greek": "Mnemosyne"
   },
   {
     "id": "eros",
@@ -9631,19 +7682,11 @@ h3.sec{
     "festivals": [
       {
         "name": "Erotidia at Thespiai",
-        "date": "every four years; month not securely attested",
-        "cal": "roman"
+        "date": "every four years; month not securely attested"
       },
       {
         "name": "With Venus, 4th of every month",
-        "date": "monthly",
-        "cal": "roman"
-      },
-      {
-        "name": "Aphrodisia",
-        "date": "Hekatombaion 4",
-        "cal": "greek",
-        "city": "Athenian (Attic)"
+        "date": "monthly"
       }
     ],
     "offering": "Flowers, especially roses; wine, honey, incense.",
@@ -9668,8 +7711,7 @@ h3.sec{
         "Hesiod, Theogony 120-122"
       ]
     },
-    "greek": "Eros",
-    "greekNone": false
+    "greek": "Eros"
   },
   {
     "id": "hebe",
@@ -9714,20 +7756,12 @@ h3.sec{
     ],
     "festivals": [
       {
-        "name": "The taking of the toga virilis",
-        "date": "usually at the Liberalia, 17 March",
-        "cal": "roman"
-      },
-      {
         "name": "Iuventas on the Capitol",
-        "date": "19 December",
-        "cal": "roman"
+        "date": "19 December"
       },
       {
-        "name": "Olympia",
-        "date": "Parthenios (day not attested)",
-        "cal": "greek",
-        "city": "Elean"
+        "name": "The taking of the toga virilis",
+        "date": "usually at the Liberalia, 17 March"
       }
     ],
     "offering": "Wine poured, flowers, cakes. Dionysius records that a coin was paid into her treasury for each youth reaching manhood, which served as a census.",
@@ -9748,8 +7782,7 @@ h3.sec{
         "Homer, Iliad 4.2-3"
       ]
     },
-    "greek": "Hebe",
-    "greekNone": false
+    "greek": "Hebe"
   },
   {
     "id": "eileithyia",
@@ -9795,25 +7828,11 @@ h3.sec{
     "festivals": [
       {
         "name": "Matronalia (Juno Lucina)",
-        "date": "1 March",
-        "cal": "roman"
+        "date": "1 March"
       },
       {
         "name": "Nonae Caprotinae",
-        "date": "7 July",
-        "cal": "roman"
-      },
-      {
-        "name": "Eileithyiaia",
-        "date": "Posideon (day not attested)",
-        "cal": "greek",
-        "city": "Delian"
-      },
-      {
-        "name": "Eileithyia and Sosipolis at Olympia",
-        "date": "Athanaios (day not attested)",
-        "cal": "greek",
-        "city": "Elean"
+        "date": "7 July"
       }
     ],
     "offering": "Flowers, incense, wine, cakes. Women dedicated their garments after a safe delivery, which is attested both in tragedy and in inscribed temple inventories.",
@@ -9834,8 +7853,7 @@ h3.sec{
         "Homer, Iliad 11.269-272"
       ]
     },
-    "greek": "Eileithyia",
-    "greekNone": false
+    "greek": "Eileithyia"
   },
   {
     "id": "prometheus",
@@ -9875,8 +7893,7 @@ h3.sec{
     "festivals": [
       {
         "name": "Prometheia, with a torch race from the Academy",
-        "date": "month not securely attested",
-        "cal": "roman"
+        "date": "month not securely attested"
       }
     ],
     "offering": "Fire itself, and the first portion of a meal. The torch race is the attested observance.",
@@ -9898,8 +7915,7 @@ h3.sec{
         "Hesiod, Theogony 507-616"
       ]
     },
-    "greek": "Prometheus",
-    "greekNone": "named"
+    "greek": "Prometheus"
   },
   {
     "id": "osiris",
@@ -9945,19 +7961,12 @@ h3.sec{
     ],
     "festivals": [
       {
-        "name": "Navigium Isidis",
-        "date": "5 March",
-        "cal": "roman"
-      },
-      {
         "name": "Isia, the search and finding of Osiris",
-        "date": "28 October - 3 November",
-        "cal": "roman"
+        "date": "28 October - 3 November"
       },
       {
-        "name": "Hilaria (Isiac conclusion)",
-        "date": "3 November",
-        "cal": "roman"
+        "name": "Navigium Isidis",
+        "date": "5 March"
       }
     ],
     "offering": "Water above all, carried in the situla; also milk, incense, lamps, and grain. Corn-mummies — beds of soil sown with grain in the shape of the god and watered until they sprouted — are attested archaeologically.",
@@ -9981,8 +7990,7 @@ h3.sec{
         "Material: Egyptian representation of Osiris"
       ]
     },
-    "greek": "Osiris",
-    "greekNone": "named"
+    "greek": "Osiris"
   },
   {
     "id": "bendis",
@@ -10022,8 +8030,7 @@ h3.sec{
     "festivals": [
       {
         "name": "Bendideia, at the Piraeus",
-        "date": "Thargelion 19",
-        "cal": "greek"
+        "date": "Thargelion 19"
       }
     ],
     "offering": "The attested observance is the procession and the torch race on horseback, which Plato says had never been seen before at Athens.",
@@ -10045,8 +8052,7 @@ h3.sec{
         "Material: the Piraeus reliefs of Bendis"
       ]
     },
-    "greek": "Bendis",
-    "greekNone": false
+    "greek": "Bendis"
   },
   {
     "id": "britomartis",
@@ -10093,14 +8099,7 @@ h3.sec{
     "festivals": [
       {
         "name": "Diktynnaia, in Crete",
-        "date": "month not securely attested",
-        "cal": "roman"
-      },
-      {
-        "name": "Britomartia",
-        "date": "Artemision (day not attested)",
-        "cal": "greek",
-        "city": "Delian"
+        "date": "month not securely attested"
       }
     ],
     "offering": "Offerings at mountain and coastal sanctuaries; no detailed procedure survives.",
@@ -10121,8 +8120,7 @@ h3.sec{
         "Callimachus, Hymn 3.189-205"
       ]
     },
-    "greek": "Britomartis",
-    "greekNone": false
+    "greek": "Britomartis"
   },
   {
     "id": "trophonios",
@@ -10156,14 +8154,7 @@ h3.sec{
     "festivals": [
       {
         "name": "The oracle was consulted year-round, not on a fixed festival",
-        "date": "—",
-        "cal": "roman"
-      },
-      {
-        "name": "Trophoneia at Lebadeia",
-        "date": "Prostaterios (day not attested)",
-        "cal": "greek",
-        "city": "Boeotian"
+        "date": "—"
       }
     ],
     "offering": "Pausanias records honey-cakes carried in both hands during the descent, given to the serpents below. Before descending, the enquirer lodges for days in a building, bathes in the river Herkyna, and drinks from two springs, Lethe and Mnemosyne, to forget what he knew and remember what he will see.",
@@ -10184,8 +8175,7 @@ h3.sec{
         "Pausanias 9.39.5-14"
       ]
     },
-    "greek": "Trophonios",
-    "greekNone": false
+    "greek": "Trophonios"
   },
   {
     "id": "theseus",
@@ -10218,30 +8208,20 @@ h3.sec{
     ],
     "festivals": [
       {
-        "name": "Synoikia",
-        "date": "Hekatombaion 16",
-        "cal": "greek"
+        "name": "Theseia",
+        "date": "Pyanopsion 8"
       },
       {
-        "name": "Kybernesia",
-        "date": "Boedromion (day not attested)",
-        "cal": "greek",
-        "city": "Athenian (Attic)"
+        "name": "Synoikia",
+        "date": "Hekatombaion 16"
       },
       {
         "name": "Oschophoria",
-        "date": "Pyanopsion 7",
-        "cal": "greek"
+        "date": "Pyanopsion 7"
       },
       {
         "name": "Pyanopsia",
-        "date": "Pyanopsion 7",
-        "cal": "greek"
-      },
-      {
-        "name": "Theseia",
-        "date": "Pyanopsion 8",
-        "cal": "greek"
+        "date": "Pyanopsion 7"
       }
     ],
     "offering": "Offerings on the eighth of each month, which was his day as it was Poseidon's. Plutarch says the eighth was chosen because he was reckoned a son of Poseidon.",
@@ -10262,8 +8242,7 @@ h3.sec{
         "Plutarch, Theseus"
       ]
     },
-    "greek": "Theseus",
-    "greekNone": false
+    "greek": "Theseus"
   },
   {
     "id": "hyakinthos",
@@ -10296,8 +8275,7 @@ h3.sec{
     "festivals": [
       {
         "name": "Hyakinthia",
-        "date": "Hekatombeus (Spartan), three days",
-        "cal": "greek"
+        "date": "Hekatombeus (Spartan), three days"
       }
     ],
     "offering": "Pausanias records that offerings to the hero were passed through a bronze door in the side of the altar-base before the offerings to Apollo were made above — the hero fed below, the god above, at the same structure and in a fixed order.",
@@ -10317,8 +8295,7 @@ h3.sec{
         "Pausanias 3.19.3-5"
       ]
     },
-    "greek": "Hyakinthos",
-    "greekNone": false
+    "greek": "Hyakinthos"
   },
   {
     "id": "palaimon",
@@ -10357,20 +8334,12 @@ h3.sec{
     ],
     "festivals": [
       {
-        "name": "Matralia, at Rome, with Mater Matuta",
-        "date": "11 June",
-        "cal": "roman"
-      },
-      {
         "name": "Isthmia",
-        "date": "biennially, in the second and fourth years of each Olympiad",
-        "cal": "roman"
+        "date": "biennially, in the second and fourth years of each Olympiad"
       },
       {
-        "name": "Palaimonia",
-        "date": "Artemisios (day not attested)",
-        "cal": "greek",
-        "city": "Corinthian"
+        "name": "Matralia, at Rome, with Mater Matuta",
+        "date": "11 June"
       }
     ],
     "offering": "Pausanias records night offerings in an underground chamber, and that an oath sworn there was held to be inescapable. Excavation has recovered large numbers of lamps from the pit, consistent with nocturnal rites.",
@@ -10391,8 +8360,7 @@ h3.sec{
         "Pausanias 2.1.3"
       ]
     },
-    "greek": "Palaimon",
-    "greekNone": false
+    "greek": "Palaimon"
   },
   {
     "id": "ajax",
@@ -10438,8 +8406,7 @@ h3.sec{
     "festivals": [
       {
         "name": "Aianteia, on Salamis",
-        "date": "month not securely attested",
-        "cal": "roman"
+        "date": "month not securely attested"
       }
     ],
     "offering": "Hero offerings: made low, at night, and destroyed rather than shared. Herodotus records that before Salamis the Greeks sent a ship to Aigina to fetch Aiakos and the Aiakidai, and prayed to the Aiantes on the spot.",
@@ -10459,8 +8426,7 @@ h3.sec{
         "Homer, Iliad 2.527-530, 3.226-229"
       ]
     },
-    "greek": "Aias",
-    "greekNone": "named"
+    "greek": "Aias"
   },
   {
     "id": "iolaos",
@@ -10494,14 +8460,7 @@ h3.sec{
     "festivals": [
       {
         "name": "Iolaeia at Thebes, with athletic contests",
-        "date": "month not securely attested",
-        "cal": "roman"
-      },
-      {
-        "name": "Herakleia (Iolaeia) at Thebes",
-        "date": "Agrionios (day not attested)",
-        "cal": "greek",
-        "city": "Boeotian"
+        "date": "month not securely attested"
       }
     ],
     "offering": "Hero offerings at the tomb. The attested observance is the games and the swearing of oaths of loyalty.",
@@ -10521,8 +8480,7 @@ h3.sec{
         "Pausanias 9.23.1"
       ]
     },
-    "greek": "Iolaos",
-    "greekNone": false
+    "greek": "Iolaos"
   },
   {
     "id": "asklepiadai",
@@ -10561,8 +8519,7 @@ h3.sec{
     "festivals": [
       {
         "name": "Honoured at Asklepieia with their father",
-        "date": "—",
-        "cal": "roman"
+        "date": "—"
       }
     ],
     "offering": "Hero offerings at their shrines. Pausanias records incubation at the sanctuary of Machaon at Gerenia.",
@@ -10582,8 +8539,7 @@ h3.sec{
         "Homer, Iliad 4.193-219"
       ]
     },
-    "greek": "Asklepiadai",
-    "greekNone": "named"
+    "greek": "Asklepiadai"
   },
   {
     "id": "sosipolis",
@@ -10614,8 +8570,7 @@ h3.sec{
     "festivals": [
       {
         "name": "Honoured at Olympia with Eileithyia; oaths were sworn by him",
-        "date": "—",
-        "cal": "roman"
+        "date": "—"
       }
     ],
     "offering": "Pausanias records the rule precisely: barley cakes kneaded with honey are set out for the snake, and the priestess who serves him must veil her head and face with a white cloth, and may not drink wine nor eat certain foods.",
@@ -10636,8 +8591,7 @@ h3.sec{
         "Pausanias 6.20.2-6"
       ]
     },
-    "greek": "Sosipolis",
-    "greekNone": "named"
+    "greek": "Sosipolis"
   },
   {
     "id": "tlapolemos",
@@ -10669,8 +8623,7 @@ h3.sec{
     "festivals": [
       {
         "name": "Tlapolemeia, with athletic games at Rhodes",
-        "date": "month not securely attested",
-        "cal": "roman"
+        "date": "month not securely attested"
       }
     ],
     "offering": "Hero offerings and games. Pindar names a procession of victims, for which this path substitutes cakes and poured offerings.",
@@ -10690,8 +8643,7 @@ h3.sec{
         "Homer, Iliad 2.653-670"
       ]
     },
-    "greek": "Tlepolemos",
-    "greekNone": "named"
+    "greek": "Tlepolemos"
   },
   {
     "id": "panhellenic",
@@ -10737,62 +8689,8 @@ h3.sec{
     ],
     "festivals": [
       {
-        "name": "Amburbium",
-        "date": "movable, in a year of prodigies",
-        "cal": "roman"
-      },
-      {
         "name": "Invoked at the close of any rite",
-        "date": "—",
-        "cal": "roman"
-      },
-      {
-        "name": "Greater Panathenaia — the great day",
-        "date": "Hekatombaion 28",
-        "cal": "greek",
-        "city": "Athenian (Attic)"
-      },
-      {
-        "name": "Greater Eleusinia",
-        "date": "Metageitnion (day not attested)",
-        "cal": "greek",
-        "city": "Athenian (Attic)"
-      },
-      {
-        "name": "Delia (Great Delian Panegyris)",
-        "date": "Thargelion 15–16",
-        "cal": "greek",
-        "city": "Delian"
-      },
-      {
-        "name": "Panionia at Mykale",
-        "date": "Boedromion (day not attested)",
-        "cal": "greek",
-        "city": "Ionian (Milesian)"
-      },
-      {
-        "name": "Theoxenia — the gods are hosted at table",
-        "date": "Theoxenios (day not attested)",
-        "cal": "greek",
-        "city": "Delphic"
-      },
-      {
-        "name": "Great Daidala at Plataia",
-        "date": "Panamos (day not attested)",
-        "cal": "greek",
-        "city": "Boeotian"
-      },
-      {
-        "name": "Theodaisia",
-        "date": "Theodaisios (day not attested)",
-        "cal": "greek",
-        "city": "Cretan"
-      },
-      {
-        "name": "Panaitolika",
-        "date": "Dadaphorios (day not attested)",
-        "cal": "greek",
-        "city": "Aetolian"
+        "date": "—"
       }
     ],
     "offering": "Whatever has already been offered; the clause is spoken over it rather than requiring anything additional.",
@@ -10819,8 +8717,7 @@ h3.sec{
       "conflict": null,
       "sources": []
     },
-    "greek": "Theoi Pantes",
-    "greekNone": false
+    "greek": "Theoi Pantes"
   },
   {
     "id": "bona-dea",
@@ -10885,14 +8782,12 @@ h3.sec{
     ],
     "festivals": [
       {
-        "name": "Bona Dea on the Aventine",
-        "date": "1 May",
-        "cal": "roman"
+        "name": "Bona Dea, the December rite at the house of a magistrate",
+        "date": "early December, the night of 3-4"
       },
       {
-        "name": "Bona Dea, the December rite at the house of a magistrate",
-        "date": "early December, the night of 3-4",
-        "cal": "roman"
+        "name": "Bona Dea on the Aventine",
+        "date": "1 May"
       }
     ],
     "offering": "Wine called milk, poured from a jar called a honey-pot; vine branches and every flower except myrtle; incense.",
@@ -10904,8 +8799,7 @@ h3.sec{
       "build": null,
       "conflict": null,
       "sources": []
-    },
-    "greekNone": "roman"
+    }
   }
 ]
 </script>
@@ -11163,32 +9057,12 @@ h3.sec{
       h += '</ol>';
     }
 
-    /* Days, in two groups: the Roman calendar, and the Greek city calendars with
-       each date given in its own month and city. */
-    var romanDays = (d.festivals || []).filter(function(f){ return f.cal !== 'greek'; });
-    var greekDays = (d.festivals || []).filter(function(f){ return f.cal === 'greek'; });
-    if (romanDays.length || greekDays.length || d.greekNone) {
-      h += '<h3 class="sec">Days</h3>';
-      if (romanDays.length) {
-        h += '<h4 class="fsub">Roman calendar</h4><ul class="fests">';
-        romanDays.forEach(function(f){
-          h += '<li><span>' + esc(f.name) + '</span><span>' + esc(f.date) + '</span></li>';
-        });
-        h += '</ul>';
-      }
-      h += '<h4 class="fsub">Greek calendars</h4>';
-      if (greekDays.length) {
-        h += '<ul class="fests">';
-        greekDays.forEach(function(f){
-          h += '<li><span>' + esc(f.name) + '</span><span>' + esc(f.date) +
-               (f.city ? '<em class="fcity">' + esc(f.city) + '</em>' : '') + '</span></li>';
-        });
-        h += '</ul>';
-      } else {
-        h += '<p class="fnone">' + (d.greekNone === 'named'
-          ? 'No dated festival for this deity survives in the Greek city calendars.'
-          : 'A Roman deity with no Greek counterpart, and so no Greek festival day.') + '</p>';
-      }
+    if (d.festivals && d.festivals.length) {
+      h += '<h3 class="sec">Days</h3><ul class="fests">';
+      d.festivals.forEach(function(f){
+        h += '<li><span>' + esc(f.name) + '</span><span>' + esc(f.date) + '</span></li>';
+      });
+      h += '</ul>';
     }
 
     if (d.offering) h += '<h3 class="sec">Offering</h3><p class="offer">' + esc(d.offering) + '</p>';
